@@ -22,7 +22,8 @@ const DUNIA = [
 let MW = 0, MH = 0, map = new Uint8Array(0), houses = [], ZONES = {}, area = null, areaId = "";
 function seeded(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 // Di luar batas peta dianggap "tepi" area: pohon untuk desa/alam, dinding untuk gua.
-const tileAt = (tx, ty) => (tx < 0 || ty < 0 || tx >= MW || ty >= MH ? area.tepi : map[ty * MW + tx]);
+// di luar peta = petak tepi area (area.tepi); area.tepiTimur mengganti tepi di sisi kanan (mis. sungai lebar di Lembah Tugu)
+const tileAt = (tx, ty) => (tx < 0 || ty < 0 || tx >= MW || ty >= MH ? (tx >= MW && area.tepiTimur != null ? area.tepiTimur : area.tepi) : map[ty * MW + tx]);
 const setT = (tx, ty, v) => { if (tx >= 0 && ty >= 0 && tx < MW && ty < MH) map[ty * MW + tx] = v; };
 const inZone = (z, tx, ty) => tx >= z.x0 && tx <= z.x1 && ty >= z.y0 && ty <= z.y1;
 const fillRect = (x0, y0, x1, y1, v) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) setT(x, y, v); };

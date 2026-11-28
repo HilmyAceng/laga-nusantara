@@ -160,7 +160,7 @@ Object.assign(AREAS, {
   },
   lembahTugu: {
     dunia: 5, nama: "Lembah Tugu", sub: "Ratusan batu tegak yang konon bernyanyi · Lv 60+", namaEn: "Valley of Pillars", subEn: "Hundreds of standing stones said to sing · Lv 60+",
-    lagu: "gua", tepi: ROCK, w: 52, h: 40, sabana: true, alasBatu: "#a8936a",
+    lagu: "gua", tepi: ROCK, tepiTimur: WATER, w: 52, h: 40, sabana: true, alasBatu: "#a8936a",   // timur: sungai lebar sampai luar peta
     zona: { lembahSelatan: { x0: 3, y0: 26, x1: 48, y1: 36 }, lembahUtara: { x0: 3, y0: 3, x1: 20, y1: 12 } },
     gerbang: [
       { x0: 0, y0: 19, x1: 0, y1: 21, ke: "kampungBatu", masuk: { x: 37.5, y: 14.5 }, label: "← Kampung", labelEn: "← Village" },
@@ -198,7 +198,7 @@ Object.assign(AREAS, {
       // ceruk tugu rahasia (timur laut), masuk lewat celah sempit
       fillRect(36, 3, 47, 13, ROCK); fillRect(37, 4, 46, 12, RUMPUT_KERING); fillRect(41, 13, 41, 18, RUMPUT_KERING);
       // sungai di timur (rakit menunggu di tepinya)
-      fillRect(49, 2, 50, MH - 3, WATER); fillRect(49, 18, 50, 20, BRIDGE);   // petak rakit (digambar sebagai rakit di sungai, 99zr-rupa-gerbang.js)
+      fillRect(49, 0, MW - 1, MH - 1, WATER); fillRect(49, 18, 50, 20, BRIDGE);   // sungai sampai tepi timur peta (berlanjut di luar peta: tepiTimur)   // petak rakit (digambar sebagai rakit di sungai, 99zr-rupa-gerbang.js)
       bersihkan([[2, 20], [49, 19], [25, 2], [13, 22], [41, 15]], RUMPUT_KERING);
     },
   },
