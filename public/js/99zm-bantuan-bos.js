@@ -22,7 +22,7 @@ UPDATE_TAMBAHAN.push((dt) => {
   if (!aktif) { if (bantuanBos) { NPCS = NPCS.filter((n) => n !== bantuanBos.ent); bantuanBos = null; } return; }
   if (!bantuanBos || bantuanBos.l !== aktif.l || !NPCS.includes(bantuanBos.ent)) {
     const a = npcById(aktif.l.bantuan);
-    const ent = { id: "bantu-" + aktif.l.bantuan, aktor: true, bantuan: true, name: a.name, x: P.x - 50, y: P.y + 10, face: 0, color: a.color, accent: a.accent, hat: a.hat, hair: a.hair };
+    const ent = { id: "bantu-" + aktif.l.bantuan, aslinya: aktif.l.bantuan, aktor: true, bantuan: true, name: a.name, x: P.x - 50, y: P.y + 10, face: 0, color: a.color, accent: a.accent, hat: a.hat, hair: a.hair };
     NPCS.push(ent); spark(ent.x, ent.y - 20, "#ffe066", 14);
     bantuanBos = { ent, l: aktif.l, jeda: 1.2, seruT: 3, i: 0 };
     toast(Lx([`${a.name} ikut bertarung bersamamu!`, `${a.name} fights at your side!`]), true);
