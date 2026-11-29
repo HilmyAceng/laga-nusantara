@@ -16,6 +16,7 @@
 //   Rajawali Petir  : Badai Petir (6 sambaran mengejar) · Sambar (menukik lurus)
 //   Penjaga Menara  : Lonceng Kala (satu dari empat penjuru aman — lihat yang hijau)
 //   Prabu Kalamurka : Cermin Bayang (3 bayangan menerjang bergantian)
+// Bos arc 2 (Bab 11–20): 59b-jurus-khas-arc2.js
 // Jeda antar-jurus di KHAS_JEDA; di Cermin Gaib tingkat 5+ lebih sering.
 // =====================================================================
 "use strict";
@@ -280,9 +281,10 @@ for (const jenis of ["buayaPutih", "kelabang", "kalamurka"]) {
 GAMBAR_TANAH.push(function (time) {
   for (const k of kolam) {
     const muncul = Math.min(1, Math.max(0, (k.t + 0.8) / 0.8)), aktif = k.t >= 0;
-    ctx.fillStyle = aktif ? `rgba(123,214,74,${0.32 + 0.06 * Math.sin(time * 5 + k.x)})` : `rgba(123,214,74,${0.15 * muncul})`;
+    const rgb = k.rgb || "123,214,74", hex = k.warna || "#7bd64a";   // warna kolam (bawaan: racun hijau)
+    ctx.fillStyle = aktif ? `rgba(${rgb},${0.32 + 0.06 * Math.sin(time * 5 + k.x)})` : `rgba(${rgb},${0.15 * muncul})`;
     ctx.beginPath(); ctx.ellipse(k.x, k.y, k.r * muncul, k.r * 0.62 * muncul, 0, 0, 6.28); ctx.fill();
-    if (aktif && Math.random() < 0.15) parts.push({ x: k.x + rand(-k.r, k.r) * 0.6, y: k.y + rand(-k.r, k.r) * 0.3, z: 0, vz: 40, vx: 0, vy: 0, life: 0.5, max: 0.5, color: "#7bd64a", s: 5, float: true });
+    if (aktif && Math.random() < 0.15) parts.push({ x: k.x + rand(-k.r, k.r) * 0.6, y: k.y + rand(-k.r, k.r) * 0.3, z: 0, vz: 40, vx: 0, vy: 0, life: 0.5, max: 0.5, color: hex, s: 5, float: true });
   }
   // lonceng kala: empat penjuru, satu hijau (aman)
   if (penjuruKala) {

@@ -23,6 +23,14 @@ const ADEGAN_BOS = {
   rajawaliPetir: { sub: ["Penguasa Istana Awan", "Lord of the Cloud Palace"], kata: ["Langit adalah wilayahku. Rasakan amukan petir!", "The sky is my domain. Feel the fury of thunder!"] },
   penjagaMenara: { sub: ["Penjaga Menara Kala", "Warden of Kala Tower"], kata: ["Waktu berhenti di menara ini. Begitu pula hidupmu.", "Time stands still in this tower. So will your life."] },
   kalamurka: { sub: ["Raja Negeri Bayang", "King of the Shadow Realm"], kata: ["Akhirnya kau datang. Kabut ini... adalah duka yang tak pernah kau pahami.", "At last you've come. This mist... is a grief you could never understand."] },
+  // ----- Arc 2 "Benang Sepi" (Bab 11–20): para bos yang diikat benang Dalang Sepi -----
+  juraganTopeng: { sub: ["Penyelundup Topeng Labuhan", "Smuggler of Labuhan's Masks"], kata: ["Barang-barangku tidak untuk dilihat. Ki Dalang butuh suara... dan suaramu boleh juga.", "My goods aren't for prying eyes. Ki Dalang needs voices... and yours will do nicely."] },
+  kudaSembrani: { sub: ["Kuda Bersayap yang Terbelenggu", "The Fettered Winged Horse"], kata: ["...Hhhrrr... (Benang hitam mengikat sayapnya. Matanya kosong, seperti tak mengenali siapa pun.)", "...Hhhrrr... (Black thread binds its wings. Its eyes are empty, as if it knows no one.)"] },
+  watuGede: { sub: ["Raksasa Batu Tugu Agung", "Stone Colossus of the Great Pillar"], kata: ["GRRRMMM... BATU... TIDAK... BERNYANYI... LAGI...", "GRRRMMM... STONES... SING... NO MORE..."] },
+  weweGombel: { sub: ["Penunggu Beringin Tua", "Haunter of the Old Banyan"], kata: ["Hihihi... anak hilang, anak sepi... sini, biar kupeluk dan kusembunyikan selamanya...", "Hee-hee... lost child, lonely child... come, let me hold you and hide you forever..."] },
+  yaksaEs: { sub: ["Penjaga Gua Es Bernyanyi", "Guardian of the Singing Ice Cave"], kata: ["Dingin... benang ini dingin... Pergi sebelum aku membekukan napasmu!", "Cold... this thread is cold... Leave before I freeze your breath!"] },
+  macanPutih: { sub: ["Sang Penjaga Puncak", "Guardian of the Summit"], kata: ["Auman leluhurku sudah dicuri. Yang tersisa hanya taring... dan taring tidak bicara.", "My ancestors' roar was stolen. All that's left are fangs... and fangs don't speak."] },
+  dalangSepi: { sub: ["Penenun Benang Sepi", "Weaver of the Silent Thread"], kata: ["Duduklah, penonton. Lakon terakhir dimulai... dan semua suara di negeri ini adalah wayangku.", "Take your seat, audience. The final play begins... and every voice in this land is my puppet."] },
 };
 
 function mainkanAdeganBos(m) {

@@ -49,7 +49,7 @@ Object.assign(TEKA_BARU, {
     ["Tenunan teka-teki para leluhur:\n1. Tak ada dua tugu bertetangga (kiri-kanan atau atas-bawah) yang memandang ke arah yang sama.\n2. Tugu tengah atas memandang ke utara, ke arah leluhur.\n3. Tugu tengah bawah memunggungi tugu di atasnya.\n4. Tugu kiri atas memandang ke dalam, ke arah tengah.\n5. Tugu kanan atas memandang ke arah tugu kiri atas.\n6. Tak satu pun tugu bawah memandang ke utara.",
       "The ancestors' woven riddle:\n1. No two neighbouring pillars (left-right or up-down) face the same way.\n2. The top-middle pillar faces north, toward the ancestors.\n3. The bottom-middle pillar turns its back on the pillar above it.\n4. The top-left pillar looks inward, toward the middle.\n5. The top-right pillar looks toward the top-left pillar.\n6. None of the bottom pillars faces north."],
   ] },
-  rahasiaSabana: { jenis: "lantai", opsional: true, tekan: [[0, 0], [1, 2], [2, 4], [3, 1], [4, 3], [2, 2], [0, 4], [4, 0], [3, 3]], hadiah: { gold: 3000, serpih: 6 } },
+  rahasiaSabana: { jenis: "lantai", opsional: true, tekan: [[0, 0], [1, 2], [2, 4], [3, 1], [4, 3], [2, 2], [0, 4], [4, 0], [3, 3]], hadiah: { jimat: "cakramSabana", gold: 3000, serpih: 6 } },
   jamurBeringin: { jenis: "lantai", tekan: [[1, 0], [3, 1], [0, 2], [2, 3], [1, 2], [3, 3]] },
   esSeluncur: { jenis: "seluncur", mulai: [22, 35], prasasti: [
     ["Papan kayu beku: \"Lantai es ini licin. Sekali melangkah, kau meluncur sampai menabrak batu atau sampai di salju. Capai salju di seberang utara.\"",
@@ -117,6 +117,11 @@ GAMBAR_OBJEK.prasastiTeka = function (n, time) {
   for (let i = 0; i < 4; i++) { ctx.fillStyle = `rgba(30,20,40,${0.35 + 0.2 * Math.sin(time * 2 + i)})`; ctx.fillRect(x - 7, y - 32 + i * 6, 14 - (i % 2) * 5, 2); }
   labelObjek(n, "#ffe7a8", 50);
 };
+
+// Koleksi jimat: jimat hadiah puzzle menunjukkan asalnya (bukan teks umum "dari bos")
+Object.assign(TEKS.id, { "koleksi.sumber.teka": "Hadiah teka-teki tersembunyi." });
+Object.assign(TEKS.en, { "koleksi.sumber.teka": "Reward from a hidden puzzle." });
+for (const J of Object.values(JIMAT)) if (J.hadiahTeka && !J.sumber) J.sumber = "koleksi.sumber.teka";
 
 // ---------- Puzzle opsional: hadiah & bawa pulang ----------
 const tekaOpsionalTersedia = (id) => TEKA_BARU[id] && TEKA_BARU[id].opsional;

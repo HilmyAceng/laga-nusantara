@@ -95,5 +95,6 @@ Object.assign(JIMAT, {
   wayangSepi:    { name: "Wayang Sepi", rarity: "legenda", bos: "dalangSepi", efek: { bos: 0.15, cd: 0.12, tenaga: 0.3, wayangBayangan: 1 }, en: { name: "Silent Puppet" } },
   // legenda dari puzzle opsional tersulit (tidak dijatuhkan bos)
   tuguLeluhur:   { name: "Tugu Mini Leluhur", rarity: "legenda", hadiahTeka: "tuguRahasia", efek: { exp: 0.2, hp: 0.1, tahan: 0.06, pulihDiam: 1 }, en: { name: "Ancestral Mini Pillar" } },
+  cakramSabana:  { name: "Cakram Matahari Sabana", rarity: "legenda", hadiahTeka: "rahasiaSabana", efek: { koin: 0.15, exp: 0.15, gerak: 0.08, kritis: 0.05 }, en: { name: "Savanna Sun Disc" } },
   kalungSalju:   { name: "Kalung Salju Abadi", rarity: "legenda", hadiahTeka: "esDalam", efek: { kebal: ["lambat", "lumpuh"], hindarCd: 0.25, gerak: 0.1, jejakEs: 1 }, en: { name: "Everlasting Snow Necklace" } },
 });
