@@ -138,7 +138,7 @@ const tekaOpsionalTersedia = (id) => TEKA_BARU[id] && TEKA_BARU[id].opsional;
       const h = P0.hadiah, bagian = [];
       if (h.gold) { S.gold += h.gold; bagian.push(`+${h.gold} ${Lx(["koin", "coins"])}`); }
       if (h.serpih) { S.jimat.serpih += h.serpih; bagian.push(`+${h.serpih} ${Lx(["Serpih Pusaka", "Heirloom Shards"])}`); }
-      if (h.jimat && JIMAT[h.jimat]) { beriJimat(h.jimat); bagian.push("✦ " + namaJimat(h.jimat)); }
+      if (h.jimat && JIMAT[h.jimat]) { beriJimat(h.jimat); bagian.push("✦ " + namaJimat(h.jimat)); (S.jimatTeka = S.jimatTeka || {})[id] = h.jimat; }
       setTimeout(() => { toast(Lx(["🧩 Teka-teki tersembunyi terpecahkan!", "🧩 Hidden puzzle solved!"]), true); notifItem(bagian.join(" · ")); }, 400);
       tambahStat("tekaRahasia");
       if (h.jimat && typeof momenBagikan === "function") momenBagikan({ judul: [`Jimat legenda: ${namaJimat(h.jimat)}`, `Legendary charm: ${namaJimat(h.jimat)}`], sub: ["Teka-teki tersembunyi · Laga Nusantara", "Hidden puzzle · Laga Nusantara"], warna: "#f4b942" });
@@ -147,3 +147,22 @@ const tekaOpsionalTersedia = (id) => TEKA_BARU[id] && TEKA_BARU[id].opsional;
     saveSoon();
   };
 }
+
+// Hadiah jimat susulan: puzzle yang sudah dipecahkan SEBELUM jimatnya ditambahkan ke hadiah
+// (mis. Lantai Rahasia Sabana → Cakram Matahari Sabana). Hanya jimatnya; koin & serpih tidak diulang.
+// S.jimatTeka[id] mencatat jimat yang sudah diberikan, jadi tiap puzzle hanya sekali.
+function jimatTekaSusulan() {
+  if (!S || !S.teka) return;
+  S.jimatTeka = S.jimatTeka || {};
+  for (const [id, P0] of Object.entries(TEKA_BARU)) {
+    const j = P0.opsional && P0.hadiah && P0.hadiah.jimat;
+    if (!j || !JIMAT[j] || !S.teka[id] || S.jimatTeka[id]) continue;
+    S.jimatTeka[id] = j;
+    if (bintangJimat(j) > 0) continue;   // sudah punya (mis. dari Cermin Gaib): tidak diberi lagi
+    beriJimat(j); saveSoon();
+    setTimeout(() => { toast(Lx(["🎁 Hadiah susulan teka-teki tersembunyi!", "🎁 Bonus reward for a hidden puzzle!"]), true); notifItem("✦ " + namaJimat(j)); }, 1500);
+  }
+}
+let jimatSusulanCek = false;
+UPDATE_TAMBAHAN.push(() => { if (!jimatSusulanCek && S && mode === "play") { jimatSusulanCek = true; jimatTekaSusulan(); } });
+SAAT_MASUK_AREA.push(() => { jimatSusulanCek = false; });
