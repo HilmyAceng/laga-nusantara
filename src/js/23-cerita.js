@@ -117,14 +117,23 @@ function ceritaDrop(m) {
 // Judul episode untuk kotak misi & daftar misi: "Ep 3 · Hutan yang Beringas"
 const judulEpisode = (l) => (l.ep ? t("cerita.ep", { n: l.ep }) + (l.judul ? " · " + l.judul : "") : l.bab);
 
-// Simpanan dari versi lama (cerita 18 langkah) → pindahkan ke langkah yang sama di cerita baru.
+// Simpanan versi lama → pindahkan ke langkah yang sama di cerita sekarang.
+//  - v1 (cerita 18 langkah): lewat `lama` di tiap langkah.
+//  - v2 (sebelum langkah tambahan `baru: true` di Bab 1-10): lewat nomor `v2` (cerita/semua.js).
+const VERSI_CERITA = 3;
 function migrasiCerita() {
   S.buka = S.buka || {}; S.cermin = S.cermin || {};
-  if (S.ceritaV === 2) return;
+  if (S.ceritaV === VERSI_CERITA) return;
   const lama = S.cerita.idx;
-  const i = lama >= 18 ? CERITA.findIndex((c) => c.lama === 17) + 1 : CERITA.findIndex((c) => c.lama === lama);
-  if (i >= 0) S.cerita.idx = i;
-  S.ceritaV = 2;
+  let i = -1;
+  if (S.ceritaV === 2) {
+    i = CERITA.findIndex((c) => c.v2 === lama);
+    if (i < 0) i = CERITA.length;   // sudah tamat semua langkah v2
+  } else {
+    i = lama >= 18 ? CERITA.findIndex((c) => c.lama === 17) + 1 : CERITA.findIndex((c) => c.lama === lama);
+  }
+  if (i >= 0) { S.cerita.idx = i; S.cerita.prog = 0; }
+  S.ceritaV = VERSI_CERITA;
 }
 
 // ---------- Kotak misi & tanda NPC ----------

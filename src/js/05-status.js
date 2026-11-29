@@ -112,7 +112,7 @@ function newSave(cls) {
     dikunjungi: { desa: true },     // area yang pernah didatangi (peta dunia & teleport)
     buka: {},                       // gerbang yang sudah dibuka cerita (kapal, kuil, pelangi)
     cermin: {},                     // tingkat tantangan bos tertinggi yang sudah dimenangkan (34-tantangan-bos.js)
-    ceritaV: 2,                     // versi cerita (lihat migrasi di 23-cerita.js)
+    ceritaV: 3,                     // versi cerita (lihat migrasi di 23-cerita.js)
   };
 }
 // Simpan progres + posisi terakhir (area, titik, nyawa) supaya "Lanjutkan" mulai di tempat tadi.

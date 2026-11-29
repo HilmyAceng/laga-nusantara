@@ -7,13 +7,15 @@
 // mainkanAdegan(langkah, selesai) — langkah = daftar objek, dijalankan berurutan:
 //   { kamera: "pemain" | "bos" | { x, y } (piksel) | { tx, ty } (petak), lama }  geser kamera
 //   { tunggu: detik }
-//   { teks: "isi", nama: "pembicara", lama }       teks di bawah (ketuk = lanjut)
+//   { teks: "isi", nama: "pembicara", lama }       teks di bawah (menunggu pemain mengetuk untuk lanjut)
 //   { judul: "besar", sub: "kecil", lama }         judul di tengah layar
 //   { gelap: 0..1, lama }                          layar menggelap / terang kembali
 //   { guncang: kekuatan }  { kilat: true }  { lakukan: fungsi }   (langsung lanjut)
 // Lewati: tombol "Lewati", Esc, atau tahan ketuk. Ketuk / Enter / Spasi = langkah berikutnya.
 // =====================================================================
 "use strict";
+Object.assign(TEKS.id, { "adegan.lanjut": "ketuk ▸" });
+Object.assign(TEKS.en, { "adegan.lanjut": "tap ▸" });
 
 let adegan = null;   // { langkah, i, t, lama, selesai, kamera, modeLama }
 
@@ -46,7 +48,7 @@ function langkahBerikut() {
       $("adeganNama").textContent = L.nama || ""; $("adeganNama").hidden = !L.nama;
       $("adeganIsi").textContent = L.teks;
       $("adeganTeks").hidden = false;
-      if (!A.lama) A.lama = Math.max(2.4, L.teks.length * 0.055);   // lama baca otomatis
+      A.lama = Infinity;   // teks percakapan tidak maju sendiri: menunggu pemain mengetuk (Enter / Spasi / klik)
       return;
     }
     if (L.judul != null) {
@@ -79,8 +81,14 @@ function akhiriAdegan() {
   if (P) P.inv = Math.max(P.inv, 0.8);    // jeda aman sebentar setelah adegan
   if (A.selesai) A.selesai();
 }
-// lanjut ke langkah berikutnya (ketuk) / lewati semua
-function majuAdegan() { if (adegan) langkahBerikut(); }
+// lanjut ke langkah berikutnya (ketuk) / lewati semua.
+// Pengaman ketukan ganda: teks yang baru muncul (< 0,2 detik) tidak ikut terlewati.
+function majuAdegan() {
+  const A = adegan; if (!A) return;
+  const L = A.langkah[A.i];
+  if (L && L.teks != null && A.t < 0.2) return;
+  langkahBerikut();
+}
 function lewatiAdegan() {
   if (!adegan) return;
   // langkah "lakukan" yang belum jalan tetap dijalankan (mis. menandai bos sudah dikenalkan)

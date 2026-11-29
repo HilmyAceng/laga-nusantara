@@ -120,6 +120,26 @@ const CERITA_BAB6 = [
         "The shadows of the trees, of the scarecrows, they all stretch east. Then... some of them stand up. Peel right off the ground.",
         "The sun's almost down. See for yourself if you don't believe me. Me? I'll be inside the hut. With the door locked. Twice.",
       ] } },
+  { bab: "Bab 6 · Bayang di Kampung Halaman", ep: 3, judul: "Bayangan Senja", tipe: "buntuti", baru: true,
+    aktor: { id: "bayangPematang", nama: ["Sosok Bayangan", "Shadow Figure"] }, area: "sawah",
+    jalur: [[19, 20], [25, 20], [30, 20], [30, 16], [35, 15]],
+    ketahuan: ["Sosok bayangan itu berhenti dan berbalik. Ia tak berwajah, tapi kau tahu ia melihatmu. Ia meleleh ke tanah dan lenyap. Jaga jarak dan coba lagi.", "The shadow figure stops and turns. It has no face, but you know it sees you. It melts into the ground and vanishes. Keep your distance and try again."],
+    hilang: ["Senja makin pekat, dan sosok itu luruh di antara bayangan pohon. Kau kehilangan jejaknya. Coba lagi dari awal.", "Dusk deepens, and the figure dissolves among the shadows of the trees. You've lost it. Try again from the start."],
+    tujuan: "Buntuti sosok bayangan di pematang tanpa ketahuan",
+    teks: [
+      ["narasi", "Sosok bayangan itu berhenti di ujung timur sawah, di depan jalan yang tertutup batu menuju makam. Ia menempelkan tangannya yang pipih ke batu itu, lama sekali, seperti sedang mendengarkan sesuatu di baliknya."],
+      ["narasi", "Di rumah kecil dekat situ, pelita tiba-tiba padam. Di sepanjang pematang, bayangan-bayangan lain bangkit dari tanah. Satu, tiga, enam."],
+      ["narasi", "Serentak, kepala-kepala tanpa wajah itu menoleh ke arahmu."],
+      ["hero", "(Mereka tidak sekadar berkeliaran. Mereka berkumpul, seperti prajurit yang menunggu perintah.)"],
+    ],
+    hadiah: { exp: 650, gold: 70 },
+    en: { bab: "Chapter 6 · Shadows over Home", judul: "Dusk Shadows", tujuan: "Tail the shadow figure along the dikes without being seen",
+      teks: [
+        "The shadow figure stops at the eastern end of the paddies, before the rock-blocked path to the tomb. It presses its flat hand against the stone for a long time, as if listening to something on the other side.",
+        "In the little house nearby, a lamp suddenly goes out. All along the dikes, other shadows rise from the ground. One, three, six.",
+        "All at once, those faceless heads turn toward you.",
+        "(They're not just wandering. They're gathering, like soldiers awaiting orders.)",
+      ] } },
   { bab: "Bab 6 · Bayang di Kampung Halaman", ep: 3, judul: "Bayangan Senja", tipe: "kill", target: "bayangan", need: 6,
     tujuan: "Kalahkan 6 Bayangan yang muncul di Sawah saat senja",
     teks: [
@@ -417,3 +437,98 @@ const CERITA_BAB6 = [
         "And far beyond the Shadow Gate, upon a dark throne, someone opens their eyes and smiles.",
       ] } },
 ];
+
+// Cutscene & pertanyaan tambahan Bab 6 (digabung di cerita/arc1-tambahan.js).
+// Kunci sama seperti adegan.js / tanya.js: "akhir<n>", "b<n>e<m>:<tipe>", "b<n>e<m>:<npc>".
+const ADEGAN_BAB6 = {
+  "b6e7:teka": [
+    { gelap: 0.6, lama: 0.8 },
+    { narasi: ["Gema gong belum juga reda. Di tengah dengungnya, obor-obor meredup, dan lorong makam seakan terisi sosok-sosok tembus pandang.", "The gong's echo still hasn't faded. Amid its hum, the torches dim, and the tomb's passage seems to fill with translucent figures."] },
+    { narasi: ["Barisan prajurit berbaju zirah, bertameng lambang matahari, berlutut di hadapan seorang raja muda. Wajah sang raja tegas, tapi matanya letih.", "Rows of armored soldiers, their shields marked with the sun, kneel before a young king. The king's face is firm, but his eyes are tired."] },
+    { narasi: ["'Kita sudah menang,' kata raja itu, 'tapi kemenangan ini belum selesai. Siapa yang mau berjaga bersamaku, sampai tulang kita menjadi batu?'", "'We have won,' the king says, 'but this victory isn't finished. Who will keep watch with me, until our bones turn to stone?'"] },
+    { narasi: ["Tak seorang pun prajurit berdiri untuk pergi.", "Not a single soldier rises to leave."] },
+    { gelap: 0, lama: 1 },
+    { emosi: "pemain", ikon: "…" },
+    { kata: "hero", teks: ["Prabu Wirabumi dan pasukannya... mereka memilih tinggal di sini. Selamanya.", "King Wirabumi and his army... they chose to stay here. Forever."] },
+    { kata: "hero", teks: ["Dan sekarang bayangan Kalamurka memakai kesetiaan itu untuk melawan mereka sendiri. Itu yang paling kejam.", "And now Kalamurka's shadow is turning that loyalty against them. That's the cruelest part."] },
+  ],
+  "b6e9:bos": [
+    { gelap: 0.5, lama: 0.8 },
+    { narasi: ["Makam menjadi sunyi. Untuk pertama kalinya dalam ratusan tahun, tak ada bisikan di antara dinding-dindingnya.", "The tomb falls silent. For the first time in hundreds of years, there are no whispers between its walls."] },
+    { gelap: 0, lama: 0.8 },
+    { kamera: [0, -4], lama: 1.4 },
+    { narasi: ["Di balik singgasana yang kini kosong, kau melihat sebuah gerbang batu hitam. Tanpa ukiran, tanpa gagang. Permukaannya seolah menelan cahaya obor.", "Behind the now-empty throne, you see a gate of black stone. No carvings, no handle. Its surface seems to swallow the torchlight."] },
+    { narasi: ["Dari celahnya merembes hawa dingin, naik turun pelan... seperti napas seseorang yang sedang tidur di balik pintu.", "Cold air seeps from its cracks, rising and falling slowly... like the breathing of someone asleep behind a door."] },
+    { kamera: "pemain", lama: 1 },
+    { emosi: "pemain", ikon: "!" },
+    { kata: "hero", teks: ["Pecahan Segel Bumi ini terasa makin berat di tanganku... Ia tahu apa yang ada di balik gerbang itu.", "This Earth Seal Shard feels heavier in my hand... It knows what lies beyond that gate."] },
+    { guncang: 0.3 },
+    { narasi: ["Sesaat terdengar ketukan dari sisi lain gerbang. Satu kali. Pelan. Lalu sunyi kembali.", "For a moment, a knock sounds from the other side of the gate. Once. Softly. Then silence again."] },
+    { kata: "hero", teks: ["...Mbah Juru harus tahu soal ini.", "...Mbah Juru needs to hear about this."] },
+  ],
+};
+const TANYA_BAB6 = {
+  "b6e1:resi": [
+    { tanya: ["Resi bermimpi apa sebenarnya semalam?", "What exactly did you dream last night, Resi?"], jawab: [
+      ["resi", ["Aku berdiri di tengah sawah saat senja. Bayanganku memanjang ke timur, makin panjang, makin panjang, sampai ujungnya tak terlihat lagi.", "I stood in the middle of the paddies at dusk. My shadow stretched east, longer and longer, until I couldn't see its end."]],
+      ["resi", ["Lalu bayangan itu menoleh padaku, Nak. Padahal aku tidak bergerak. Aku terbangun dengan tangan sedingin air sumur.", "Then the shadow turned to look at me, child. Though I hadn't moved. I woke with hands as cold as well water."]],
+    ] },
+    { tanya: ["Apa Mustika Kencana bisa membahayakan saya?", "Could the Kencana Gem put me in danger?"], jawab: [
+      ["resi", ["Mustika itu sendiri tidak. Ia hangat dan jujur, seperti pemiliknya. Tapi benda yang berharga selalu mengundang tangan-tangan yang lapar.", "The gem itself, no. It's warm and honest, like its owner. But precious things always attract hungry hands."]],
+      ["resi", ["Simpan dekat dadamu. Kalau ia mendingin lagi, jangan abaikan. Itu caranya berteriak.", "Keep it close to your chest. If it turns cold again, don't ignore it. That's its way of shouting."]],
+    ] },
+  ],
+  "b6e1:lurah": [
+    { tanya: ["Ki Lurah kenal Pak Parmin sejak lama?", "Have you known Pak Parmin long, Ki?"], jawab: [
+      ["lurah", ["Sejak kami sama-sama ingusan! Dia anak paling penakut se-Wanasari. Takut ayam, takut gelap, takut cacing. Tapi soal padi, tak ada yang bisa mengalahkannya.", "Since we both had runny noses! He was the most timid kid in Wanasari. Scared of chickens, scared of the dark, scared of worms. But when it comes to rice, nobody beats him."]],
+      ["lurah", ["Sawahnya selalu panen paling banyak. Katanya karena dia bicara dengan padinya tiap pagi. Aku tidak percaya. Tapi diam-diam aku juga mencobanya di pekaranganku.", "His paddies always yield the most. He says it's because he talks to his rice every morning. I don't believe it. But I secretly tried it in my own yard."]],
+    ] },
+    { tanya: ["Bagaimana pesta semalam, Ki?", "How was last night's festival, Ki?"], jawab: [
+      ["lurah", ["Luar biasa! Pidatoku mendapat tepuk tangan meriah. ...Ya, mungkin karena akhirnya selesai. Tapi tepuk tangan tetap tepuk tangan, Nak!", "Wonderful! My speech got a rousing round of applause. ...Well, maybe because it finally ended. But applause is applause, child!"]],
+    ] },
+  ],
+  "b6e2:parmin": [
+    { tanya: ["Bapak sudah lama bertani di sini?", "Have you farmed here long, Pak?"], jawab: [
+      ["parmin", ["Tiga turunan, Nak. Kakekku membuat petak-petak ini dengan tangannya sendiri, satu per satu, menuruni bukit. Butuh dua puluh tahun.", "Three generations, child. My grandfather carved these terraces with his own hands, one by one, down the hill. It took twenty years."]],
+      ["parmin", ["Jadi kalau tikus-tikus itu menghabisi padinya, rasanya seperti mereka menggerogoti kakekku. Aku memang penakut, tapi soal ini aku marah.", "So when those rats chew up the rice, it feels like they're gnawing at my grandfather. I may be a coward, but this makes me angry."]],
+    ] },
+    { tanya: ["Istri Bapak tidak takut tikus?", "Isn't your wife afraid of rats?"], jawab: [
+      ["parmin", ["Istriku? Hah! Dia pernah memukul ular sanca dengan bakul nasi. Di rumah kami, dialah pendekarnya. Aku bagian memasak.", "My wife? Ha! She once whacked a python with a rice basket. In our house, she's the warrior. I handle the cooking."]],
+    ] },
+  ],
+  "b6e4:joko": [
+    { tanya: ["Apa serpih ini berbahaya bagi warga?", "Are these shards dangerous to the villagers?"], jawab: [
+      ["joko", ["Kalau disimpan lama di dekat orang, mungkin. Dinginnya bukan dingin biasa. Ia membuat orang murung, malas, lalu lupa kenapa dulu bahagia.", "If kept near people for long, maybe. Its cold isn't ordinary cold. It makes people gloomy, listless, until they forget why they were ever happy."]],
+      ["joko", ["Bungkus dengan kain putih dan jangan tidur di dekatnya. Itu saran tabib. Saran sahabat: cepat-cepat berikan pada orang yang tahu cara memusnahkannya.", "Wrap them in white cloth and don't sleep near them. That's a healer's advice. A friend's advice: hand them quickly to someone who knows how to destroy them."]],
+    ] },
+    { tanya: ["Apa yang dikatakan nenek Pak Joko soal raja itu?", "What did your grandmother say about that king?"], jawab: [
+      ["joko", ["Katanya, kalau anak-anak tidak pulang sebelum magrib, raja itu akan mengambil bayangan mereka. Anak tanpa bayangan tidak bisa tumbuh besar.", "She said if children didn't come home before dusk, that king would take their shadows. A child without a shadow can't grow up."]],
+      ["joko", ["Dulu kukira itu cuma cara nenek menyuruh kami pulang. Sekarang... aku tidak yakin lagi.", "I used to think it was just Grandma's way of getting us home. Now... I'm not so sure."]],
+    ] },
+  ],
+  "b6e5:juru": [
+    { tanya: ["Mbah sendiri yang menjaga makam itu?", "Do you guard the tomb all by yourself, Mbah?"], jawab: [
+      ["juru", ["Sejak istriku meninggal, ya. Anak-anakku merantau ke kota. Mereka bilang aku harus ikut, tapi siapa yang akan menyapu daun di depan gerbang?", "Since my wife passed, yes. My children moved to the city. They say I should go with them, but who would sweep the leaves before the gate?"]],
+      ["juru", ["Juru kunci itu bukan pekerjaan, Nak. Itu janji. Dan janji keluargaku sudah berumur tujuh turunan. Aku tidak mau jadi yang pertama mengingkarinya.", "Being a tomb keeper isn't a job, child. It's a promise. And my family's promise is seven generations old. I won't be the first to break it."]],
+    ] },
+    { tanya: ["Benarkah Prabu Kalamurka masih hidup?", "Is King Kalamurka really still alive?"], jawab: [
+      ["juru", ["Hidup bukan kata yang tepat. Ia tidak makan, tidak tidur, tidak menua. Ia hanya... menunggu. Dendam yang menunggu itu lebih awet daripada daging dan tulang.", "Alive isn't the right word. He doesn't eat, doesn't sleep, doesn't age. He only... waits. A grudge that waits lasts longer than flesh and bone."]],
+    ] },
+  ],
+  "b6e5:resi": [
+    { tanya: ["Resi kenal Mbah Juru sejak kecil?", "Have you known Mbah Juru since you were young, Resi?"], jawab: [
+      ["resi", ["Dia yang mengejarku keluar makam waktu aku mengambil kemenyan untuk percobaan. Aku ingin tahu kenapa asapnya wangi. Jawabannya: karena juru kunci akan memukulmu kalau kau mencurinya.", "He's the one who chased me out of the tomb when I took incense for an experiment. I wanted to know why its smoke smelled sweet. The answer: because the keeper will thrash you if you steal it."]],
+      ["resi", ["Tapi sejak itu kami bersahabat. Diam-diam. Jangan bilang padanya aku bilang begitu.", "But we've been friends ever since. Quietly. Don't tell him I said so."]],
+    ] },
+    { tanya: ["Bagaimana menyegel seseorang tanpa menyakiti siapa pun?", "How do you seal someone away without hurting anyone?"], jawab: [
+      ["resi", ["Aku belum tahu, Nak. Jujur saja. Tapi aku tahu dari mana harus mulai: dari pecahan-pecahan segel lama, dan dari orang-orang yang dulu dikorbankan demi segel itu.", "I don't know yet, child. Honestly. But I know where to start: with the shards of the old seal, and with the people who were sacrificed for it."]],
+      ["resi", ["Jawaban yang benar jarang datang sekaligus. Ia datang sedikit-sedikit, seperti air mengisi sawah.", "The right answer rarely comes all at once. It comes little by little, like water filling a paddy."]],
+    ] },
+  ],
+  "b6e10:juru": [
+    { tanya: ["Apa yang akan Mbah lakukan sekarang?", "What will you do now, Mbah?"], jawab: [
+      ["juru", ["Menyapu makam, seperti biasa. Menyalakan dupa untuk Prabu Wirabumi dan prajuritnya. Sekarang mereka benar-benar beristirahat, mereka pantas dapat dupa yang paling wangi.", "Sweep the tomb, as usual. Light incense for King Wirabumi and his soldiers. Now that they're truly at rest, they deserve the sweetest incense."]],
+      ["juru", ["Dan menjaga gerbang hitam itu sampai kau pulang membawa dua pecahan lagi. Cepatlah, Nak. Tulangku tidak semuda tekadku.", "And guard that black gate until you return with two more shards. Hurry, child. My bones aren't as young as my resolve."]],
+    ] },
+  ],
+};

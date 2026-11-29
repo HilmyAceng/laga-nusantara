@@ -71,6 +71,39 @@ const CERITA_BAB7 = [
         "She lives in the last stilt house, the one with shells over the door. Ask her. She knows the way into the cave.",
       ] } },
 
+  // [baru] pandu: Pak Sanip mengantar ke rumah Wulan lewat titian papan (BRIDGE) Desa Apung
+  { bab: "Bab 7 · Gua Laut", ep: 2, judul: "Desa di Atas Air", tipe: "pandu", npc: "sanip", area: "desaApung", baru: true,
+    mulai: [22, 14],
+    ajak: ["Ayo, kuantar ke tempat Wulan. Jalannya memutar sedikit, ada titian yang lapuk. Sambil jalan, siapa tahu kau berminat beli ikan asin.", "Come, I'll take you to Wulan. The way loops around a little, some planks are rotten. And while we walk, maybe you'll fancy some salted fish."],
+    titik: [
+      { di: [18, 6], baris: [
+        ["sanip", ["Ini titian utara. Dulu tiap sore para penyelam duduk di sini menghitung mutiara sambil bercanda. Sekarang lihat, sepi. Mutiara tidak masuk keranjang sendiri.", "This is the north walkway. Every evening the divers used to sit here counting pearls and joking. Look at it now, empty. Pearls don't jump into baskets by themselves."]],
+        ["sanip", ["Kalau desa ini tak bisa menyelam, kami tak bisa berdagang. Kalau tak bisa berdagang... ya, aku cuma lelaki gendut yang banyak omong.", "If this village can't dive, we can't trade. And if we can't trade... well, I'm just a chubby man who talks too much."]],
+      ] },
+      { di: [7, 6], baris: [
+        ["sanip", ["Kau tahu, ibu Wulan, mendiang Mak Kenanga, dulu penyelam paling ulung se-Segara. Suaranya juga merdu sekali. Anaknya... yah, kau dengar sendiri nanti.", "You know, Wulan's mother, the late Mak Kenanga, was the finest diver in all Segara. A lovely voice, too. Her daughter... well, you'll hear for yourself."]],
+        ["sanip", ["Tiap purnama ia bernyanyi dari ujung dermaga, menghadap ke gua. Kami kira ia bernyanyi untuk ikan. Mana ada ikan yang paham tembang?", "Every full moon she sang from the end of the pier, facing the cave. We thought she was singing to the fish. What fish understands a song?"]],
+        ["hero", ["Apa yang terjadi padanya?", "What happened to her?"]],
+        ["sanip", ["Sakit, tiga musim lalu. Demam yang tak mau turun. Sejak itu Wulan menyelam sendirian, dan tak pernah lagi bernyanyi. Sebulan kemudian, bayangan itu datang.", "She fell ill, three seasons ago. A fever that wouldn't break. Since then Wulan dives alone, and never sings anymore. A month later, the shadows came."]],
+      ] },
+      { di: [10, 14], baris: [
+        ["sanip", ["Nah, itu dia anaknya. Jangan tersinggung kalau disambut galak. Terakhir kali aku menawarinya mutiara, ia menceburkanku ke laut.", "Well, there's the girl. Don't take offense if she greets you sharply. The last time I offered her a pearl, she tossed me into the sea."]],
+        ["sanip", ["Mutiaranya memang palsu, sih. Tapi tetap saja.", "The pearl was fake, mind you. But still."]],
+      ] },
+    ],
+    tujuan: "Ikuti Pak Sanip menemui Wulan",
+    teks: [
+      ["narasi", "Pak Sanip berhenti di ujung titian dan mengatur napas. Tak jauh dari situ, seorang gadis berkulit legam menambal jaring dengan gerakan cepat dan kesal."],
+      ["sanip", "Aku kembali ke lapak dulu. Kalau Wulan bertanya, bilang aku sudah tobat. ...Bilang saja begitu, walau belum."],
+      ["hero", "(Ibunya bernyanyi menghadap gua, lalu pergi. Lalu gua itu jadi sunyi, dan bayangan datang. Apa itu kebetulan?)"],
+    ],
+    hadiah: { exp: 650, gold: 60 },
+    en: { bab: "Chapter 7 · The Sea Cave", judul: "Village on the Water", tujuan: "Follow Pak Sanip to Wulan",
+      teks: [
+        "Pak Sanip stops at the end of the walkway to catch his breath. Not far off, a sun-darkened girl is patching a net with quick, irritated movements.",
+        "I'll head back to my stall. If Wulan asks, tell her I've repented. ...Just say that, even if I haven't.",
+        "(Her mother sang toward the cave, then passed away. Then the cave went silent, and the shadows came. Is that a coincidence?)",
+      ] } },
   // ===== EP 3 · Penyelam Mutiara =====
   { bab: "Bab 7 · Gua Laut", ep: 3, judul: "Penyelam Mutiara", tipe: "bicara", npc: "wulan",
     tujuan: "Temui Wulan si penyelam mutiara di Desa Apung",
@@ -377,3 +410,86 @@ const CERITA_BAB7 = [
         "And be careful. Kalamurka has lost two shards. A greedy king is most dangerous precisely when he starts to lose.",
       ] } },
 ];
+
+// Cutscene & pertanyaan tambahan Bab 7 (digabung di cerita/arc1-tambahan.js).
+// Kunci sama seperti adegan.js / tanya.js: "akhir<n>", "b<n>e<m>:<tipe>", "b<n>e<m>:<npc>".
+const ADEGAN_BAB7 = {
+  "b7e8:teka": [
+    { gelap: 0.5, lama: 0.8 },
+    { narasi: ["Gemuruh tawa Batu Bertanya mereda. Dalam sunyi yang tersisa, gua itu menggemakan sesuatu yang lain: senandung pelan seorang perempuan.", "The Asking Stone's rumbling laughter fades. In the silence left behind, the cave echoes something else: a woman's soft humming."] },
+    { narasi: ["Nadanya sama dengan urutan cahaya di lempeng karang tadi. Senandung itu berputar di dinding, lalu turun ke lorong yang baru terbuka, seperti mengajak.", "Its melody matches the sequence of lights on the coral plates. The humming circles the walls, then drifts down into the newly opened passage, as if beckoning."] },
+    { gelap: 0, lama: 0.8 },
+    { emosi: "pemain", ikon: "…" },
+    { kata: "hero", teks: ["Lagu itu tertinggal di batu-batu ini... seperti gema yang tak mau pulang.", "That song lingers in these stones... like an echo that won't go home."] },
+    { kata: "hero", teks: ["Kalau ibu Wulan bernyanyi untuk Datu Gurita, berarti yang merintih di bawah sana bukan monster. Ia sahabat yang sedang sakit.", "If Wulan's mother sang to Datu Gurita, then whatever is moaning down there isn't a monster. It's a friend who is sick."] },
+    { guncang: 0.3 },
+    { narasi: ["Dari kedalaman, rintihan itu terdengar lagi. Kali ini, samar-samar, ia seperti mencoba menirukan senandung tadi.", "From the depths, the moaning comes again. This time, faintly, it seems to be trying to hum along."] },
+    { emosi: "pemain", ikon: "!" },
+  ],
+  "b7e9:bos": [
+    { gelap: 0.6, lama: 0.8 },
+    { narasi: ["Air kolam yang hitam pekat perlahan menjernih. Untuk pertama kalinya, cahaya pelita mutiara menembus sampai ke dasar.", "The pitch-black pool slowly clears. For the first time, the pearl lamp's glow reaches all the way to the bottom."] },
+    { narasi: ["Di dasar kolam, di antara karang, tersusun rapi benda-benda kecil: sisir kerang, gelang manik, selendang yang warnanya sudah pudar.", "On the pool floor, among the coral, small things lie neatly arranged: a shell comb, a bead bracelet, a shawl whose color has long faded."] },
+    { gelap: 0, lama: 0.8 },
+    { kata: "guritaRaksasa", teks: ["Pemberian para penyanyi. Dari ibu ke anak perempuannya, ratusan tahun. Kusimpan semuanya. Delapan lengan ini tidak pandai melepaskan.", "Gifts from the singers. Mother to daughter, for hundreds of years. I kept them all. These eight arms are not good at letting go."] },
+    { kata: "guritaRaksasa", teks: ["Penyanyi terakhir berhenti datang tiga musim lalu. Sejak itu hanya ada sunyi... dan suara raja itu, yang mengisi sunyi dengan benci.", "The last singer stopped coming three seasons ago. Since then there was only silence... and that king's voice, filling the silence with hate."] },
+    { kata: "hero", teks: ["Ia sakit, Datu. Ia tidak meninggalkanmu. Anaknya, Wulan, yang membuat pelita ini.", "She fell ill, Datu. She didn't abandon you. Her daughter, Wulan, made this lamp."] },
+    { emosi: "pemain", ikon: "…" },
+    { kata: "guritaRaksasa", teks: ["Hmmm... Jadi ia tidak melupakanku. Kabar itu... lebih ringan daripada pecahan segel mana pun.", "Hmmm... So she did not forget me. That news... is lighter than any seal shard."] },
+    { guncang: 0.3 },
+    { narasi: ["Sebuah lengan raksasa terangkat pelan dari air dan menyentuh pelita di pinggangmu, lembut sekali, seperti seorang kakek mengusap kepala cucunya.", "A giant arm rises slowly from the water and touches the lamp at your waist, ever so gently, like a grandfather stroking his grandchild's head."] },
+  ],
+};
+const TANYA_BAB7 = {
+  "b7e1:bahar": [
+    { tanya: ["Datuk pernah melihat bayangan itu sendiri?", "Have you seen the shadow yourself, Datuk?"], jawab: [
+      ["bahar", ["Sekali, dari ujung dermaga. Malam tak berbulan, laut licin seperti minyak. Ada yang berenang melawan arus, tapi airnya tidak beriak sedikit pun.", "Once, from the end of the pier. A moonless night, the sea slick as oil. Something swam against the current, yet the water didn't ripple at all."]],
+      ["bahar", ["Empat puluh tahun aku melaut, Kisanak. Aku tahu bentuk hiu, paus, bahkan buaya muara. Yang itu bukan ikan. Yang itu... kosong.", "Forty years I've sailed, Kisanak. I know the shape of sharks, whales, even estuary crocodiles. That was no fish. That was... empty."]],
+    ] },
+    { tanya: ["Bayu tampak lebih besar sekarang.", "Bayu seems to have grown."], jawab: [
+      ["bahar", ["Badannya, iya. Akalnya, belum. Kemarin ia menantang ombak berduel. Ombaknya menang.", "His body, yes. His sense, not yet. Yesterday he challenged a wave to a duel. The wave won."]],
+      ["bahar", ["Tapi sejak kau pergi, ia berlatih tiap pagi sebelum subuh. Katanya ingin jadi sepertimu. Jangan bilang padanya aku memberitahumu.", "But since you left, he's trained every morning before dawn. Says he wants to be like you. Don't tell him I told you."]],
+    ] },
+  ],
+  "b7e2:sanip": [
+    { tanya: ["Peta harta karun itu sungguhan?", "Is that treasure map real?"], jawab: [
+      ["sanip", ["Petanya sungguhan. Kertasnya sungguhan, tintanya sungguhan. Hartanya... nah, itu soal keyakinan.", "The map is real. Real paper, real ink. The treasure... well, that's a matter of faith."]],
+      ["sanip", ["Dengar, Kisanak. Desa ini kecil. Kalau aku tidak pandai menjual, anak-anak di sini tidak bisa beli kain untuk Lebaran. Jadi aku menjual apa saja. Termasuk mimpi.", "Listen, Kisanak. This village is small. If I'm no good at selling, the children here can't buy cloth for the holidays. So I sell anything. Including dreams."]],
+    ] },
+    { tanya: ["Kenapa desa ini dibangun di atas air?", "Why is this village built on the water?"], jawab: [
+      ["sanip", ["Leluhur kami orang laut. Kata nenekku, tanah itu milik raja, tapi laut milik semua orang. Jadi kami membangun rumah di tempat yang tidak bisa ditagih pajaknya.", "Our ancestors were sea folk. My grandmother said land belongs to kings, but the sea belongs to everyone. So we built our homes where nobody could tax them."]],
+    ] },
+  ],
+  "b7e4:laras": [
+    { tanya: ["Bagaimana Nyi bisa mendengar ombak berbicara?", "How can you hear the waves speak?"], jawab: [
+      ["laras", ["Bukan berbicara, Kisanak. Bercerita. Ombak membawa kabar dari pantai yang jauh: jala yang robek, perahu yang pulang, tangis anak yang ayahnya belum kembali.", "Not speak, Kisanak. Tell. Waves carry news from distant shores: torn nets, boats returning, the cry of a child whose father hasn't come home."]],
+      ["laras", ["Nenekku mengajariku mendengarkan sejak aku belum bisa berjalan. Katanya, laut itu pendongeng tua yang kesepian. Siapa yang mau mendengar, akan diberi cerita.", "My grandmother taught me to listen before I could walk. She said the sea is a lonely old storyteller. Whoever is willing to listen will be given stories."]],
+    ] },
+    { tanya: ["Kenapa leluhur Nyi memilih seekor gurita?", "Why did your ancestors choose an octopus?"], jawab: [
+      ["laras", ["Karena gurita tidak pernah melepas apa yang dipeluknya, dan ia cukup cerdik untuk menolak bujukan. Penjaga yang kuat bisa dikalahkan. Penjaga yang setia jauh lebih sulit.", "Because an octopus never releases what it holds, and it's clever enough to refuse temptation. A strong guardian can be defeated. A loyal one is far harder."]],
+      ["laras", ["Tapi kesetiaan juga bisa menjadi beban. Ratusan tahun memeluk sesuatu dalam gelap... aku tak bisa membayangkan sepinya.", "But loyalty can be a burden too. Hundreds of years holding something in the dark... I can't imagine the loneliness."]],
+    ] },
+  ],
+  "b7e4:sari": [
+    { tanya: ["Apa yang terjadi pada Bayu dan belut itu?", "What happened between Bayu and the eel?"], jawab: [
+      ["sari", ["Hihi. Ia mau menangkap belut listrik dengan tangan kosong supaya disebut pendekar. Belutnya tidak setuju.", "Hehe. He tried to catch an electric eel bare-handed so people would call him a warrior. The eel disagreed."]],
+      ["sari", ["Tiga hari rambutnya berdiri seperti landak. Anak-anak memanggilnya Bayu Sapu Ijuk. Sampai sekarang ia masih cemberut kalau ada yang menyebut belut.", "For three days his hair stood up like a porcupine's. The kids called him Bayu the Broom. He still sulks whenever anyone mentions eels."]],
+    ] },
+  ],
+  "b7e5:wulan": [
+    { tanya: ["Kenapa kau tetap menyelam ke sana sendirian?", "Why do you keep diving there alone?"], jawab: [
+      ["wulan", ["Karena Ibu selalu menyelam ke sana. Kalau aku berhenti, rasanya seperti aku membiarkan gua itu melupakan Ibu.", "Because Mother always dove there. If I stop, it feels like I'm letting the cave forget her."]],
+      ["wulan", ["Lagi pula, siapa lagi yang mau? Para penyelam lain punya anak di rumah. Aku cuma punya jaring dan kepala batu. Kata Pak Sanip begitu.", "Besides, who else would? The other divers have children at home. I just have nets and a hard head. That's what Pak Sanip says."]],
+    ] },
+    { tanya: ["Kau sendiri bisa bernyanyi?", "Can you sing too?"], jawab: [
+      ["wulan", ["...Bisa. Tapi sumbang. Ibu bilang suaraku seperti camar yang tersedak. Ia tertawa sampai keluar air mata, lalu memelukku.", "...I can. Badly. Mother said my voice sounded like a choking gull. She laughed till she cried, then hugged me."]],
+      ["wulan", ["Sejak Ibu pergi, aku tidak pernah bernyanyi lagi. Tidak ada yang tertawa kalau aku sumbang.", "Since Mother passed, I haven't sung once. There's no one left to laugh when I sing off-key."]],
+    ] },
+  ],
+  "b7e10:laras": [
+    { tanya: ["Apa yang akan Kalamurka lakukan sekarang?", "What will Kalamurka do now?"], jawab: [
+      ["laras", ["Ombak dari barat bergerak gelisah sejak semalam, Kisanak. Seperti orang yang mondar-mandir di kamar karena tidak bisa tidur.", "The waves from the west have been restless since last night, Kisanak. Like someone pacing a room, unable to sleep."]],
+      ["laras", ["Raja yang kehilangan dua dari tiga hal yang diinginkannya akan menggenggam yang ketiga sekuat tenaga. Bersiaplah. Di Negeri Awan, ia tidak akan berbisik. Ia akan menjerit.", "A king who has lost two of the three things he desires will clutch the third with all his strength. Be ready. In the Cloud Land, he won't whisper. He'll scream."]],
+    ] },
+  ],
+};

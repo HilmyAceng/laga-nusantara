@@ -80,6 +80,30 @@ const CERITA_BAB9 = [
         "If you seek Kalamurka, follow the path north. The Shadow Plains. But be careful, the shadows there hunger for light.",
         "(Her shadow... Sekar has no shadow at all.)",
       ] } },
+  // [baru] buntuti: diam-diam mengikuti Sekar keliling tepi perkemahan sampai ke perdu melati mati di utara
+  { bab: "Bab 9 · Negeri Bayang", ep: 2, judul: "Para Penyintas", tipe: "buntuti", npc: "sekar", area: "perkemahan", baru: true,
+    jalur: [[10, 15], [11, 20], [20, 21], [28, 16], [28, 8], [21, 6], [16, 4]],
+    ketahuan: ["Sekar berhenti dan menoleh pelan, menatap lurus ke arahmu. Ia tersenyum tipis, lalu berjalan kembali ke tepi api seolah tak terjadi apa-apa. Tunggu sebentar, lalu coba lagi dengan lebih hati-hati.", "Sekar stops and slowly turns, looking straight at you. She smiles faintly, then walks back to the edge of the fire as if nothing happened. Wait a moment, then try again more carefully."],
+    hilang: ["Selendang putih itu lenyap di balik tenda-tenda. Di negeri ini, orang tanpa bayangan mudah sekali hilang. Coba lagi dari awal.", "The white shawl vanishes behind the tents. In this land, someone without a shadow is very easy to lose. Try again from the start."],
+    tujuan: "Buntuti Sekar diam-diam di Perkemahan Cahaya",
+    teks: [
+      ["narasi", "Sekar berhenti di tepi utara perkemahan, tempat cahaya api unggun hampir tak sampai. Di sana tumbuh serumpun perdu kering, hitam dan rapuh, sisa sebuah taman yang dulu entah seluas apa."],
+      ["narasi", "Ia berlutut dan menyentuh ranting-ranting mati itu dengan hati-hati, seolah takut membangunkannya."],
+      ["sekar", "Dulu kalian berbunga setiap ulang tahunku. Putih semua, harumnya sampai ke jendela... Maaf, aku tidak bisa merawat kalian lagi."],
+      ["sekar", "Tidurlah, Ayah. Kumohon, tetaplah tidur. Jangan keluar..."],
+      ["narasi", "Angin berembus, dan saat kau mengedip, Sekar sudah tidak ada. Hanya ujung selendangnya yang sesaat melambai di tepi pandangan, lalu hilang."],
+      ["hero", "(Suara itu... suara yang kudengar di Istana Awan. Anak perempuan yang memohon agar ayahnya tidak keluar. Jadi itu Sekar?)"],
+    ],
+    hadiah: { exp: 900, gold: 100 },
+    en: { bab: "Chapter 9 · The Shadow Realm", judul: "The Survivors", tujuan: "Secretly tail Sekar around the Camp of Light",
+      teks: [
+        "Sekar stops at the northern edge of the camp, where the campfire's light barely reaches. A clump of dry shrubs grows there, black and brittle, the remains of a garden of who knows what size.",
+        "She kneels and touches the dead twigs carefully, as if afraid to wake them.",
+        "You used to bloom every birthday of mine. All white, your scent reaching all the way to my window... I'm sorry, I can't tend you anymore.",
+        "Sleep, Father. Please, stay asleep. Don't come out...",
+        "The wind blows, and when you blink, Sekar is gone. Only the end of her shawl flutters for a moment at the edge of your sight, then disappears.",
+        "(That voice... the voice I heard in the Cloud Palace. The girl begging for her father not to come out. So that was Sekar?)",
+      ] } },
 
   // ===== EP 3 =====
   { bab: "Bab 9 · Negeri Bayang", ep: 3, judul: "Padang Abu", tipe: "datang", area: "padangBayang",
@@ -415,3 +439,73 @@ const CERITA_BAB9 = [
         "Climb, my daughter. Climb, child of light. Father has waited a long time for you both.",
       ] } },
 ];
+
+// Cutscene & pertanyaan tambahan Bab 9 (digabung di cerita/arc1-tambahan.js).
+// Kunci sama seperti adegan.js / tanya.js: "akhir<n>", "b<n>e<m>:<tipe>", "b<n>e<m>:<npc>".
+const ADEGAN_BAB9 = {
+  "b9e7:collect": [
+    { gelap: 0.6, lama: 0.8 },
+    { narasi: ["Gema tangis itu belum habis ketika balai kota mendadak dingin. Lilin-lilin mati di sepanjang dinding menyala sendiri, satu per satu, dengan api berwarna ungu.", "The echo of weeping hasn't faded when the city hall turns suddenly cold. Dead candles along the walls light themselves, one by one, with purple flames."] },
+    { gelap: 0.2, lama: 0.6 },
+    { kata: "kalamurka", teks: ["Sekar... Sekar, anakku. Di mana kau bersembunyi? Pulanglah. Ayah cuma ingin melindungimu.", "Sekar... Sekar, my child. Where are you hiding? Come home. Father only wants to protect you."] },
+    { emosi: "pemain", ikon: "!" },
+    { kata: "kalamurka", teks: ["Di luar sana semua orang ingin merebut milik kita. Hanya di dalam bayang-bayang kita aman. Kemarilah, Nak...", "Out there, everyone wants to take what is ours. Only within the shadows are we safe. Come here, child..."] },
+    { guncang: 0.4 },
+    { narasi: ["Wajah sang raja di lukisan seakan menoleh ke arahmu. Lalu semua lilin padam bersamaan.", "The king's face in the painting seems to turn toward you. Then every candle goes out at once."] },
+    { gelap: 0, lama: 0.8 },
+    { kata: "hero", teks: ["Suaranya lembut... tapi dinginnya sampai ke tulang. Seperti selimut yang ditenun dari es.", "His voice is gentle... but its cold reaches the bone. Like a blanket woven from ice."] },
+    { kata: "hero", teks: ["Kalau Sekar putrinya, berarti selama ini ia bersembunyi dari ayahnya sendiri. Entah sudah berapa lama.", "If Sekar is his daughter, then all this time she's been hiding from her own father. Who knows for how long."] },
+  ],
+};
+const TANYA_BAB9 = {
+  "b9e1:cahya": [
+    { tanya: ["Sudah berapa lama Ki di sini?", "How long have you been here, Ki?"], jawab: [
+      ["cahya", ["Waktu aku tiba, rambutku masih hitam dan aku masih bisa makan jagung bakar tanpa sakit gigi. Selebihnya aku berhenti menghitung. Menghitung hari tanpa matahari hanya membuat orang gila.", "When I arrived, my hair was still black and I could eat roasted corn without a toothache. After that I stopped counting. Counting days without a sun only drives a person mad."]],
+      ["cahya", ["Seseorang menuntunku ke tempat ini waktu aku hampir menyerah. Ceritanya panjang. Mungkin lain kali, kalau kau sudah lebih lama di sini.", "Someone led me here when I was about to give up. It's a long story. Maybe another time, once you've been here longer."]],
+    ] },
+    { tanya: ["Bagaimana orang bisa hidup tanpa matahari?", "How can people live without a sun?"], jawab: [
+      ["cahya", ["Dengan susah payah. Kami makan jamur abu, ubi kecil yang tumbuh di dekat api, dan ikan buta dari sungai di bawah tanah. Rasanya seperti lumpur, tapi mengenyangkan.", "With great difficulty. We eat ash mushrooms, little tubers that grow near the fire, and blind fish from an underground river. It tastes like mud, but it fills you up."]],
+      ["cahya", ["Dan kami bercerita. Setiap malam, eh, setiap waktu yang kami sebut malam. Cerita tentang matahari, sawah, hujan. Supaya anak-anak seperti Lintang tahu apa yang mereka tunggu.", "And we tell stories. Every night, well, every time we call night. Stories of the sun, rice fields, rain. So children like Lintang know what they're waiting for."]],
+    ] },
+  ],
+  "b9e2:lintang": [
+    { tanya: ["Seperti apa kakekmu?", "What was your grandfather like?"], jawab: [
+      ["lintang", ["Keras kepala, suka membual, dan tidak pernah kalah main dakon. Katanya waktu tersesat ke sini, ia ditolong raksasa berzirah hitam yang menunjuk ke arah api unggun tanpa berkata apa-apa.", "Stubborn, a braggart, and never lost a game of dakon. He said that when he got lost here, a giant in black armor helped him by pointing toward the campfire without a word."]],
+      ["lintang", ["Semua orang bilang Kakek mengigau. Tapi Kakek tidak pernah mengubah ceritanya, sampai napas terakhir. Aku percaya padanya. Pedagang harus percaya pada sesuatu, kan?", "Everyone said Grandpa was rambling. But he never changed his story, right up to his last breath. I believe him. A trader has to believe in something, right?"]],
+    ] },
+    { tanya: ["Apa saja yang kau jual?", "What do you sell?"], jawab: [
+      ["lintang", ["Sandal bekas, kancing, tali, jamur kering, dan barang-barang yang kutemukan di padang. Kemarin aku menemukan sendok perak! Bengkok sedikit, tapi perak!", "Used sandals, buttons, rope, dried mushrooms, and things I find on the plain. Yesterday I found a silver spoon! A bit bent, but silver!"]],
+      ["lintang", ["Pelanggan tetapku cuma tujuh orang. Dua di antaranya tembus pandang dan tidak pernah bayar. Tapi mereka teman ngobrol yang baik.", "I've only got seven regular customers. Two of them are see-through and never pay. But they're good company."]],
+    ] },
+  ],
+  "b9e2:sekar": [
+    { tanya: ["Kenapa kau tidak punya bayangan?", "Why don't you have a shadow?"], jawab: [
+      ["sekar", ["Kau memperhatikan, ya. Kebanyakan orang tidak berani bertanya.", "You noticed. Most people don't dare to ask."]],
+      ["sekar", ["Bayanganku kutinggalkan di suatu tempat, lama sekali. Suatu hari nanti mungkin aku akan menjemputnya. Atau mungkin dia yang menjemputku.", "I left my shadow somewhere, a long time ago. Someday I may go back for it. Or maybe it will come for me."]],
+    ] },
+    { tanya: ["Kau tahu banyak tentang Kalamurka?", "Do you know much about Kalamurka?"], jawab: [
+      ["sekar", ["Lebih banyak dari yang ingin kuingat, Kisanak. Sayangnya.", "More than I'd like to remember, Kisanak. Unfortunately."]],
+    ] },
+  ],
+  "b9e4:cahya": [
+    { tanya: ["Kota Mati itu dulu seperti apa?", "What was the Dead City like?"], jawab: [
+      ["cahya", ["Kata para tetua yang datang sebelum aku, kota itu dulu paling terang di seluruh negeri. Lampion dinyalakan tiap malam, pasarnya ramai sampai subuh, dan anak-anak bermain di alun-alun.", "The elders who came before me said that city was once the brightest in the land. Lanterns were lit every night, the market bustled until dawn, and children played in the square."]],
+      ["cahya", ["Lalu sang prabu menikam naga itu. Langit robek, dan seluruh kota tertarik ke bawah seperti air masuk ke lubang. Sejak itu tidak pernah ada fajar lagi.", "Then the king stabbed that dragon. The sky tore, and the whole city was pulled down like water into a hole. Since then, there has never been another dawn."]],
+    ] },
+  ],
+  "b9e8:sekar": [
+    { tanya: ["Seperti apa ibumu?", "What was your mother like?"], jawab: [
+      ["sekar", ["Ibu tidak pernah meninggikan suara. Kalau aku nakal, ia cuma menatapku sampai aku sendiri yang minta maaf. Itu jauh lebih menakutkan daripada dimarahi.", "Mother never raised her voice. When I misbehaved, she just looked at me until I apologized on my own. That was far scarier than being scolded."]],
+      ["sekar", ["Malam sebelum Ayah berangkat berburu naga, Ibu menyisir rambutku lama sekali tanpa bicara. Sekarang aku tahu, ia sedang berpamitan.", "The night before Father left to hunt the dragon, Mother combed my hair for a long time without saying a word. Now I know she was saying goodbye."]],
+    ] },
+    { tanya: ["Kau tidak takut bertemu ayahmu lagi?", "Aren't you afraid to face your father again?"], jawab: [
+      ["sekar", ["Takut. Sangat. Tapi aku lebih takut lagi kalau aku tidak pernah mencoba. Ratusan tahun bersembunyi itu sudah cukup lama, Kisanak.", "Afraid. Very. But I'm even more afraid of never trying. Centuries of hiding is long enough, Kisanak."]],
+    ] },
+  ],
+  "b9e8:cahya": [
+    { tanya: ["Bagaimana Sekar menuntun Ki ke sini?", "How did Sekar lead you here?"], jawab: [
+      ["cahya", ["Aku tersesat di padang dan bayanganku sudah mulai menipis. Lalu datang seorang gadis bercahaya pucat, membawa sebutir bara di telapak tangannya. Tangannya tidak terbakar.", "I was lost on the plain and my shadow had begun to thin. Then a pale, glowing girl came, carrying an ember in her palm. Her hand didn't burn."]],
+      ["cahya", ["Ia menaruh bara itu di tanah, di antara perdu-perdu mati, dan berkata: 'Jaga ini. Orang-orang akan datang.' Lalu ia pergi. Ia benar. Mereka datang.", "She set the ember on the ground, among the dead shrubs, and said: 'Guard this. People will come.' Then she left. She was right. They came."]],
+    ] },
+  ],
+};

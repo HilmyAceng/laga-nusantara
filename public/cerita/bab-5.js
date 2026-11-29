@@ -56,6 +56,36 @@ const CERITA_BAB5 = [
         "Of course not, friend, it's a figure of speech. Stone Eagles snatched them! Those birds used to be tame, now their eyes are all red.",
         "Their nests are in the Stone Forest, north of the village. Please drive them off before my goats are nothing but a memory... and some fluff.",
       ] } },
+  { bab: "Bab 5 · Naga Kencana", ep: 2, judul: "Gembala Kambing Awan", tipe: "pandu", npc: "angon", area: "awan", baru: true,
+    ajak: ["Ayo, kutunjukkan jalannya. Sekalian kau lihat padang kambingku. Jangan injak awan yang tipis, nanti kakimu kedinginan.", "Come, I'll show you the way. You can see my goat pasture too. Don't step on the thin clouds, your feet will get cold."],
+    titik: [
+      { di: [28, 13], baris: [
+        ["angon", ["Di sinilah kambing-kambingku biasa merumput. Rumput awan, manisnya seperti tebu. Lihat bekas cakar di tanah itu? Sebesar telapak tanganku.", "This is where my goats usually graze. Cloud grass, sweet as sugarcane. See those claw marks in the ground? As big as my palm."]],
+        ["angon", ["Dulu Elang Batu cuma mengambil satu kambing tiap musim, itu pun yang sudah tua. Kami menyebutnya pajak langit. Sekarang mereka rakus seperti pemungut pajak sungguhan.", "Stone Eagles used to take just one goat a season, and only an old one. We called it the sky tax. Now they're as greedy as real tax collectors."]],
+      ] },
+      { di: [17, 13], baris: [
+        ["angon", ["Rumah Eyang Sukma di utara sana. Kalau ada yang aneh di kampung ini, beliau yang paling dulu tahu. Kadang malah sebelum kejadiannya.", "Eyang Sukma's house is up north there. When something odd happens in this village, she knows first. Sometimes even before it happens."]],
+        ["hero", ["Eyang Sukma bisa melihat masa depan?", "Eyang Sukma can see the future?"]],
+        ["angon", ["Entahlah. Mungkin beliau cuma sudah hidup cukup lama sampai semua kejadian terasa pernah terjadi. Hehe.", "Who knows. Maybe she's just lived long enough that everything feels like it's happened before. Heh."]],
+      ] },
+      { di: [17, 6], baris: [
+        ["angon", ["Nah, ini gerbang utara. Di baliknya Hutan Batu. Pilar-pilarnya setinggi menara, dan elang-elang itu bersarang di puncaknya.", "Well, here's the north gate. Beyond it lies the Stone Forest. Its pillars are tall as towers, and those eagles nest at the very top."]],
+        ["angon", ["Aku sampai sini saja. Bukan takut, lho. Cuma... kambing-kambingku perlu dihitung lagi. Siapa tahu bertambah.", "I'll stop here. Not because I'm scared, mind you. It's just... my goats need counting again. Who knows, maybe there are more now."]],
+      ] },
+    ],
+    tujuan: "Ikuti Ki Angon ke gerbang utara Kampung Awan",
+    teks: [
+      ["narasi", "Dari gerbang utara, kau melihat Hutan Batu: ratusan pilar kelabu menjulang dari lautan awan. Bayangan-bayangan bersayap berputar di atasnya."],
+      ["narasi", "Sesekali seekor elang menukik, lalu naik lagi sambil memekik. Pekikannya serak, seperti burung yang lupa cara bernyanyi."],
+      ["angon", "Itu mereka. Hati-hati, Kisanak. Dan kalau kau lihat kambing belang yang perutnya buncit, namanya Si Gembul. Dia paling hobi kabur."],
+    ],
+    hadiah: { exp: 420, gold: 40 },
+    en: { bab: "Chapter 5 · The Golden Dragon", judul: "The Cloud Goatherd", tujuan: "Follow Ki Angon to Cloud Village's north gate",
+      teks: [
+        "From the north gate, you see the Stone Forest: hundreds of gray pillars rising from a sea of clouds. Winged shadows circle above them.",
+        "Now and then an eagle dives, then climbs again with a shriek. Its cry is hoarse, like a bird that has forgotten how to sing.",
+        "That's them. Be careful, friend. And if you spot a spotted goat with a round belly, his name is Gembul. He loves running off.",
+      ] } },
   { bab: "Bab 5 · Naga Kencana", ep: 2, judul: "Gembala Kambing Awan", tipe: "kill", target: "elangBatu", need: 6,
     tujuan: "Kalahkan 6 Elang Batu di Hutan Batu",
     teks: [
@@ -423,3 +453,86 @@ const CERITA_BAB5 = [
         "Above the clouds, the Golden Dragon dreamed sweetly. But as the feast ended, Resi Wening froze: a black shadow crept along the rice fields, then vanished...",
       ] } },
 ];
+
+// Cutscene & pertanyaan tambahan Bab 5 (digabung di cerita/arc1-tambahan.js).
+// Kunci sama seperti adegan.js / tanya.js: "akhir<n>", "b<n>e<m>:<tipe>", "b<n>e<m>:<npc>".
+const ADEGAN_BAB5 = {
+  "b5e5:bicara": [
+    { gelap: 0.75, lama: 1 },
+    { narasi: ["Eyang Sukma menaburkan sejumput abu ke tungku kecil di depannya. Asapnya naik, berpilin, lalu membentuk rupa seekor naga emas yang tidur melingkar di atas awan.", "Eyang Sukma sprinkles a pinch of ash into the small brazier before her. The smoke rises, twists, and takes the shape of a golden dragon sleeping coiled upon the clouds."] },
+    { narasi: ["Asap itu bergeser, membentuk sosok lain: seorang lelaki bermahkota tinggi, mengendap-endap dengan keris terhunus di tangan.", "The smoke shifts into another figure: a man in a tall crown, creeping forward with a drawn kris in his hand."] },
+    { kilat: true }, { guncang: 0.4 },
+    { narasi: ["Lalu asap itu buyar. Yang tersisa hanya bau hangus, dan napas Eyang Sukma yang tiba-tiba terdengar sangat tua.", "Then the smoke scatters. All that remains is a scorched smell, and Eyang Sukma's breathing, which suddenly sounds very old."] },
+    { gelap: 0, lama: 0.8 },
+    { kata: "sukma", teks: ["Nenekku menunjukkan asap ini waktu aku masih kecil. Aku menangis tiga hari. Bukan karena takut, Nak, tapi karena kasihan pada naganya.", "My grandmother showed me this smoke when I was little. I cried for three days. Not from fear, child, but from pity for the dragon."] },
+    { kata: "hero", teks: ["Raja itu... siapa namanya, Eyang?", "That king... what was his name, Eyang?"] },
+    { kata: "sukma", teks: ["Nenekku tak pernah mau menyebutnya. Katanya, nama orang serakah jangan sering diucapkan. Nanti ia merasa dirindukan.", "My grandmother never would say it. She said a greedy man's name shouldn't be spoken often. Or he'll think he's missed."] },
+    { emosi: "pemain", ikon: "…" },
+  ],
+  "b5e6:bos": [
+    { gelap: 0.45, lama: 0.8 },
+    { narasi: ["Angin panas dari celah berembus pelan, membawa abu halus. Di dinding batu dekat sarang, kau melihat goresan-goresan pisau, berderet rapi seperti hitungan hari.", "Hot wind drifts from the pass, carrying fine ash. On the rock wall near the nest, you notice knife scratches in neat rows, like a count of days."] },
+    { gelap: 0, lama: 0.8 },
+    { emosi: "pemain", ikon: "…" },
+    { narasi: ["Di ujung deretan itu terukir gambar kecil: seekor elang, dan seorang anak perempuan berkepang dua. Pahatannya kasar, tapi dibuat dengan sabar.", "At the end of the rows a small picture is carved: an eagle, and a little girl with two braids. The carving is rough, but patiently made."] },
+    { kata: "hero", teks: ["Ayah Kirana bertahan di sini cukup lama... dan setiap hari ia memikirkan putrinya.", "Kirana's father held out here for a long time... and every day he thought of his daughter."] },
+    { kata: "hero", teks: ["Pisau ini akan kubawa pulang, Pak. Jalan pulangnya sudah terbuka sekarang.", "I'll bring this knife home, sir. The way home is open now."] },
+    { guncang: 0.5 },
+    { narasi: ["Dari arah puncak terdengar raungan panjang, berat dan serak, seperti gunung yang mengerang dalam tidurnya. Lalu sunyi lagi.", "From the direction of the peak comes a long roar, heavy and hoarse, like a mountain groaning in its sleep. Then silence again."] },
+  ],
+};
+const TANYA_BAB5 = {
+  "b5e1:sukma": [
+    { tanya: ["Bagaimana Eyang mengenal Resi Wening?", "How do you know Resi Wening, Eyang?"], jawab: [
+      ["sukma", ["Dulu, waktu Tangga Pelangi masih sering dibuka, gurunya Wening suka berkunjung ke sini. Wening kecil selalu ikut, membawa tas yang lebih besar dari badannya.", "Long ago, when the Rainbow Stair still opened often, Wening's teacher used to visit. Little Wening always tagged along, carrying a bag bigger than he was."]],
+      ["sukma", ["Gurunya bertukar kitab denganku. Wening bertukar... yah, jambuku dengan perutnya. Hohoho! Anak yang manis, sebenarnya. Pendiam, tapi matanya selalu bertanya.", "His teacher traded books with me. Wening traded... well, my guavas for his belly. Hohoho! A sweet child, really. Quiet, but his eyes were always asking questions."]],
+    ] },
+    { tanya: ["Kenapa kampung ini dibangun di atas awan?", "Why was this village built on the clouds?"], jawab: [
+      ["sukma", ["Leluhur kami dulu penjaga sang naga. Mereka ingin tinggal dekat dengannya, supaya bisa mendengar kalau ia sakit atau sedih.", "Our ancestors were the dragon's keepers. They wanted to live close to it, so they could hear if it was ill or sad."]],
+      ["sukma", ["Sayangnya, lama-lama kami lupa cara mendengarkan. Kami terlalu sibuk menghitung kambing dan menempa besi. Itulah yang paling kusesali.", "Sadly, over time we forgot how to listen. We got too busy counting goats and forging iron. That's what I regret most."]],
+    ] },
+  ],
+  "b5e5:sukma": [
+    { tanya: ["Kenapa raja itu begitu menginginkan mustika naga?", "Why did that king want the dragon's gem so badly?"], jawab: [
+      ["sukma", ["Kata orang, ia takut mati. Kerajaannya kaya, istananya megah, tapi ia tahu suatu hari semua itu akan ditinggalkannya.", "They say he feared death. His kingdom was rich, his palace grand, but he knew one day he would have to leave it all."]],
+      ["sukma", ["Orang yang takut kehilangan bisa jadi lebih berbahaya daripada orang yang ingin memiliki, Nak. Ingat itu kalau kau bertemu orang seperti dia.", "Someone afraid of losing can be more dangerous than someone who wants to own, child. Remember that if you meet someone like him."]],
+    ] },
+    { tanya: ["Apa anak-anak naga itu bisa diselamatkan?", "Can the dragon's children be saved?"], jawab: [
+      ["sukma", ["Mereka seperti anak kecil yang ibunya demam. Menangis, menggigit, menendang. Kalau induknya pulih, mereka pun akan tenang.", "They're like little children whose mother has a fever. Crying, biting, kicking. If their mother recovers, they'll calm down too."]],
+      ["sukma", ["Jadi pukul mereka secukupnya saja, Nak. Usir, jangan habisi. Mereka masih punya banyak tahun untuk belajar menjadi penjaga.", "So strike them only as much as you must, child. Drive them off, don't finish them. They still have many years to learn to be guardians."]],
+    ] },
+  ],
+  "b5e7:gora": [
+    { tanya: ["Sudah berapa lama Empu menempa besi?", "How long have you been forging, Empu?"], jawab: [
+      ["gora", ["Sejak tanganku cukup kuat mengangkat palu. Keluargaku pandai besi turun-temurun. Buyutku, kakekku, ayahku. Semuanya keras kepala. Itu juga warisan.", "Since my hands were strong enough to lift a hammer. My family's been smiths for generations. My great-grandfather, my grandfather, my father. All stubborn. That's an inheritance too."]],
+      ["gora", ["Besi itu jujur, Nak. Kalau kau terburu-buru, ia retak. Kalau kau sabar, ia menurut. Manusia saja yang suka pura-pura.", "Iron is honest, child. Rush it, and it cracks. Be patient, and it obeys. Only people like to pretend."]],
+    ] },
+    { tanya: ["Apa jubah ini benar-benar tahan lava?", "Can this cloak really withstand lava?"], jawab: [
+      ["gora", ["Tahan panasnya, ya. Tahan kalau kau berenang di lava? Tidak. Jubah ini untuk orang yang pintar, bukan untuk orang yang nekat.", "Withstand the heat, yes. Withstand you swimming in lava? No. This cloak is for clever people, not reckless ones."]],
+    ] },
+  ],
+  "b5e7:angon": [
+    { tanya: ["Si Gembul sudah pulang, Ki?", "Has Gembul come home, Ki?"], jawab: [
+      ["angon", ["Sudah! Ia pulang sendiri tadi pagi, perutnya makin buncit. Entah makan apa di Hutan Batu. Mungkin lumut. Mungkin harga dirinya.", "He has! Came back on his own this morning, belly rounder than ever. Who knows what he ate in the Stone Forest. Moss, maybe. Maybe his pride."]],
+    ] },
+    { tanya: ["Ki Angon tidak pernah ingin turun ke bawah?", "Have you never wanted to go down below, Ki?"], jawab: [
+      ["angon", ["Pernah, sekali, waktu muda. Aku ingin lihat laut. Tapi lalu kupikir, siapa yang menghitung kambingku kalau aku pergi? Kambing tidak bisa berhitung, Kisanak.", "Once, when I was young. I wanted to see the sea. But then I thought, who'd count my goats if I left? Goats can't count, friend."]],
+      ["angon", ["Kalau kau sudah pulang nanti, ceritakan saja padaku seperti apa laut itu. Asin, katanya? Seasin keju kambingku?", "When you're back, just tell me what the sea is like. Salty, they say? As salty as my goat cheese?"]],
+    ] },
+  ],
+  "b5e7:sukma": [
+    { tanya: ["Bagaimana kalau aku gagal, Eyang?", "What if I fail, Eyang?"], jawab: [
+      ["sukma", ["Maka kau akan kembali ke sini, kami obati, kami beri makan, lalu kau coba lagi. Begitulah cara semua orang hebat menjadi hebat, Nak.", "Then you'll come back here, we'll tend your wounds, feed you, and you'll try again. That's how every great person became great, child."]],
+      ["sukma", ["Yang benar-benar gagal itu hanya orang yang berhenti mencoba, atau orang yang berhasil dengan cara yang salah.", "The only ones who truly fail are those who stop trying, or those who succeed the wrong way."]],
+    ] },
+  ],
+  "b5e10:resi": [
+    { tanya: ["Resi benar-benar mencuri jambu Eyang Sukma?", "Did you really steal Eyang Sukma's guavas, Resi?"], jawab: [
+      ["resi", ["...Mencuri itu kata yang kasar, Nak. Aku cuma memetik jambu yang jatuh. Sebelum jatuh.", "...Steal is a harsh word, child. I only picked guavas that had fallen. Before they fell."]],
+      ["resi", ["Sukma mengejarku keliling kampung pakai sapu lidi. Aku bersembunyi di kandang kambing seharian. Sampai sekarang aku tak suka bau kambing.", "Sukma chased me around the village with a broom. I hid in the goat pen all day. To this day I can't stand the smell of goats."]],
+    ] },
+    { tanya: ["Apa yang akan Resi lakukan sekarang kabut sudah hilang?", "What will you do now that the mist is gone, Resi?"], jawab: [
+      ["resi", ["Tidur, Nak. Tidur panjang tanpa mimpi buruk. Lalu mungkin menanam pohon jambu sendiri. Supaya tidak perlu... memetik punya orang lagi.", "Sleep, child. A long sleep without nightmares. Then maybe plant my own guava tree. So I won't have to... pick other people's anymore."]],
+    ] },
+  ],
+};

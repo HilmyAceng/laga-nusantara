@@ -175,6 +175,23 @@ const CERITA_BAB1 = [
         "Ahem. Yes, yes, I'll pay it later. Now listen. I need to know how far this mist has spread.",
         "The wild boars on the southern meadow are usually timid. If they've turned savage too, the mist is close to the village. Go and see.",
       ] } },
+  { bab: "Bab 1 · Kabut Pertama", ep: 5, judul: "Peringatan Pak Joko", tipe: "jejak", area: "alam", baru: true,
+    titik: [[12, 24], [16, 29], [13, 33], [19, 36], [25, 35]],
+    tujuan: "Ikuti jejak babi hutan dari jalan desa ke padang selatan",
+    teks: [
+      ["narasi", "Jejak kuku belah itu dalam dan berantakan, seolah babi-babi itu berlari tanpa tahu ke mana. Di beberapa tempat, rumput di sekitarnya layu kemerahan."],
+      ["narasi", "Jejak itu berakhir di sebuah kubangan di tepi padang. Airnya keruh, dan di permukaannya mengapung kabut merah tipis yang tak mau tertiup angin."],
+      ["narasi", "Di sekeliling kubangan, babi-babi hutan mendengus dan menggaruk tanah. Mata mereka berkilat merah, seperti kera dan kelelawar."],
+      ["hero", "Kabutnya mengendap di kubangan ini, dan mereka meminumnya... Aku harus mendekat untuk memastikan."],
+    ],
+    hadiah: { exp: 60, gold: 20 },
+    en: { bab: "Chapter 1 · The First Mist", judul: "Pak Joko's Warning", tujuan: "Follow the wild boar tracks from the village road to the southern meadow",
+      teks: [
+        "The split-hoof tracks are deep and messy, as if the boars ran without knowing where. Here and there, the grass around them has wilted a reddish color.",
+        "The tracks end at a wallow on the edge of the meadow. Its water is murky, and a thin red mist floats on the surface, refusing to blow away.",
+        "Around the wallow, wild boars snort and paw at the ground. Their eyes glint red, like the monkeys and the bats.",
+        "The mist has settled in this wallow, and they're drinking it... I have to get closer to be sure.",
+      ] } },
   { bab: "Bab 1 · Kabut Pertama", ep: 5, judul: "Peringatan Pak Joko", tipe: "kill", target: "babi", need: 5,
     tujuan: "Kalahkan 5 Babi Hutan di padang selatan",
     teks: [
@@ -388,3 +405,51 @@ const CERITA_BAB1 = [
         "The first mist has parted, but Mount Geni's peak in the north still glows red.",
       ] } },
 ];
+
+// Cutscene & pertanyaan tambahan Bab 1 (digabung di cerita/arc1-tambahan.js).
+// Kunci sama seperti adegan.js / tanya.js: "akhir<n>", "b<n>e<m>:<tipe>", "b<n>e<m>:<npc>".
+const ADEGAN_BAB1 = {
+  "b1e8:bos": [
+    { gelap: 0.5, lama: 0.8 },
+    { guncang: 0.3 },
+    { narasi: ["Kepala arca yang tersisa berguling pelan di antara puing. Sepasang matanya berkedip merah sekali lagi, lemah, seperti pelita kehabisan minyak.", "The statue's remaining head rolls slowly among the rubble. Its eyes flicker red once more, faintly, like a lamp running out of oil."] },
+    { gelap: 0, lama: 0.6 },
+    { emosi: "pemain", ikon: "!" },
+    { kata: "dwarapala", teks: ["MAAF... KAN... TANGAN YANG MEMUKULMU... BUKAN... TANGANKU...", "FOR... GIVE... THE HANDS THAT STRUCK YOU... WERE NOT... MINE..."] },
+    { kata: "dwarapala", teks: ["ADA YANG... MENIUP KABUT... KE DALAM BATUKU... IA LAPAR... IA AKAN... DATANG LAGI... JAGA... MUSTIKA ITU...", "SOMETHING... BLEW MIST... INTO MY STONE... IT HUNGERS... IT WILL... COME AGAIN... GUARD... THAT GEM..."] },
+    { narasi: ["Cahaya merah di matanya padam. Untuk pertama kalinya, wajah batu yang garang itu tampak tenang, seperti orang tua yang akhirnya boleh tidur.", "The red light in its eyes goes out. For the first time, that fierce stone face looks peaceful, like an old man finally allowed to sleep."] },
+    { kata: "hero", teks: ["Tidurlah, Penjaga. Mulai sekarang, biar aku yang menjaganya.", "Rest now, Guardian. From here on, I'll keep it safe."] },
+    { emosi: "pemain", ikon: "…" },
+  ],
+};
+const TANYA_BAB1 = {
+  "b1e4:dagang": [
+    { tanya: ["Mbok pernah melihat luka seperti ini sebelumnya?", "Have you ever seen a wound like this before, Mbok?"], jawab: [
+      ["dagang", ["Sekali, waktu Mbok masih kecil. Seorang pemburu pulang dari lereng Geni dengan lengan hitam begini. Ibuku merawatnya tiga hari tiga malam.", "Once, when I was little. A hunter came back from Geni's slopes with an arm black like this. My mother tended him three days and three nights."]],
+      ["dagang", ["Dia sembuh, tapi sejak itu tak pernah mau naik gunung lagi. Katanya ia mendengar gunung itu bernapas. Dulu Mbok kira dia mengigau.", "He recovered, but never climbed the mountain again. He said he'd heard it breathing. Back then I thought he was raving."]],
+    ] },
+    { tanya: ["Pak Joko itu tabib yang hebat?", "Is Pak Joko a good healer?"], jawab: [
+      ["dagang", ["Hebat, tapi pelupa. Pelupa bayar utang, terutama. Hehe. Tapi tangannya dingin, Nak. Orang sakit yang disentuhnya langsung tenang.", "Good, but forgetful. Forgetful about paying debts, mostly. Heh. But his hands are gentle, child. The sick calm down the moment he touches them."]],
+    ] },
+  ],
+  "b1e9:joko": [
+    { tanya: ["Kitab guru Bapak menyebut apa lagi soal mustika?", "What else does your teacher's book say about the gems?"], jawab: [
+      ["joko", ["Halamannya banyak yang dimakan rayap, Nak. Tapi ada satu kalimat yang selalu kuingat: 'Mustika tidak bisa dipaksa. Ia memilih tangan yang menjaganya.'", "Termites ate a lot of the pages, child. But there's one line I always remember: 'A gem cannot be forced. It chooses the hand that keeps it.'"]],
+      ["joko", ["Kalau benar begitu, berarti batu itu sudah memilihmu. Hangatnya tadi, kau rasakan? Ia tidak sehangat itu di tanganku.", "If that's true, then the stone has chosen you. That warmth, did you feel it? It wasn't nearly as warm in my hands."]],
+    ] },
+    { tanya: ["Apa retakan itu berbahaya bagi yang membawanya?", "Is the crack dangerous for whoever carries it?"], jawab: [
+      ["joko", ["Selama minyak cendana itu belum kering, tidak. Tapi kalau kau mimpi buruk tentang api, jangan diabaikan. Itu tandanya kutukan mulai merembes.", "Not while the sandalwood oil is still wet. But if you dream of fire, don't ignore it. That means the curse is starting to seep through."]],
+      ["joko", ["Dan minum jamu sebelum tidur. Itu bukan resep kitab, itu resepku sendiri. Berlaku untuk semua penyakit.", "And drink jamu before bed. That's not from the book, that's my own prescription. Works for every ailment."]],
+    ] },
+  ],
+  "b1e10:lurah": [
+    { tanya: ["Apa yang terjadi pada ayah Ki Lurah di Rawa Kabut?", "What happened to your father in the Misty Swamp, Ki?"], jawab: [
+      ["lurah", ["Dia mengejar ayam jago yang lepas. Ayam itu masuk rawa, ayahku ikut masuk. Tiga hari kemudian dia pulang, tanpa ayam, penuh lintah.", "He was chasing a runaway rooster. The rooster went into the swamp, so did my father. Three days later he came home, no rooster, covered in leeches."]],
+      ["lurah", ["Katanya ada kakek tua di sana yang memberinya singkong bakar dan menunjukkan jalan pulang. Kalau kakek itu masih hidup, sampaikan terima kasih keluarga kami.", "He said an old man there gave him roasted cassava and showed him the way home. If that old man's still alive, give him our family's thanks."]],
+    ] },
+    { tanya: ["Ki Lurah tidak takut ditinggal sendiri menjaga desa?", "Aren't you afraid to guard the village alone, Ki?"], jawab: [
+      ["lurah", ["Takut? Tentu saja. Tapi lurah yang takut harus pura-pura berani, supaya warganya bisa tidur. Itu separuh pekerjaanku.", "Afraid? Of course. But a frightened village head has to pretend to be brave, so his people can sleep. That's half my job."]],
+      ["lurah", ["Separuhnya lagi menandatangani surat. Jujur saja, aku lebih takut pada tumpukan surat daripada babi hutan.", "The other half is signing letters. Honestly, I'm more scared of a pile of paperwork than of wild boars."]],
+    ] },
+  ],
+};

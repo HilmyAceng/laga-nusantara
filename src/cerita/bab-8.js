@@ -142,6 +142,24 @@ const CERITA_BAB8 = [
       ] } },
 
   // ===== EP 4 =====
+  // [baru] jejak: jalur rumput yang selalu rebah, dari kincir Bujang ke batu Ratri di kaki jembatan awan
+  { bab: "Bab 8 · Istana Angin", ep: 4, judul: "Dayang yang Menangis", tipe: "jejak", area: "lembahAngin", baru: true,
+    titik: [[31, 12], [26, 17], [17, 16], [14, 10], [19, 7]],
+    tujuan: "Ikuti jejak rumput yang tak mau bangun di Lembah Angin",
+    teks: [
+      ["narasi", "Di Lembah Angin semua rumput rebah ke kiri lalu ke kanan, kecuali di satu jalur sempit. Di sana rumput tetap rebah, seolah ada yang lewat setiap hari, bertahun-tahun, tanpa pernah berhenti."],
+      ["narasi", "Jalur itu memutar dari kincir Bujang, menyusuri lereng barat, lalu menanjak ke utara. Sepanjang jalan udara terasa dingin dan harum, seperti kamar tua yang lama tak dibuka."],
+      ["narasi", "Jejak itu berakhir di sebuah batu besar di kaki jembatan awan yang runtuh. Seseorang berselendang putih duduk di sana, membelakangimu."],
+      ["hero", "(Tangisnya tidak terbawa angin. Padahal angin di sini bisa menerbangkan kambing.)"],
+    ],
+    hadiah: { exp: 750, gold: 70 },
+    en: { bab: "Chapter 8 · Palace of the Winds", judul: "The Weeping Maid", tujuan: "Follow the trail of grass that won't rise in the Valley of Winds",
+      teks: [
+        "In the Valley of Winds all the grass bends left, then right, except along one narrow trail. There the grass stays flattened, as if someone walked it every day, for years, without ever stopping.",
+        "The trail loops from Bujang's windmill, runs along the western slope, then climbs north. All along it the air feels cold and fragrant, like an old room left closed for a long time.",
+        "The trail ends at a large rock at the foot of the ruined cloud bridge. Someone in a white shawl sits there, her back to you.",
+        "(Her weeping isn't carried off by the wind. Yet the wind here could blow away a goat.)",
+      ] } },
   { bab: "Bab 8 · Istana Angin", ep: 4, judul: "Dayang yang Menangis", tipe: "bicara", npc: "ratri",
     tujuan: "Temui perempuan berselendang putih di utara lembah",
     teks: [
@@ -459,3 +477,85 @@ const CERITA_BAB8 = [
         "(Don't let Father out... That girl's voice. Could she be over there?)",
       ] } },
 ];
+
+// Cutscene & pertanyaan tambahan Bab 8 (digabung di cerita/arc1-tambahan.js).
+// Kunci sama seperti adegan.js / tanya.js: "akhir<n>", "b<n>e<m>:<tipe>", "b<n>e<m>:<npc>".
+const ADEGAN_BAB8 = {
+  "b8e6:datang": [
+    { kamera: [0, -4], lama: 1.6 },
+    { narasi: ["Di puncak istana yang miring, seekor burung raksasa bertengger di menara yang patah. Setiap kali ia mengepakkan sayap, kilat ungu membelah langit.", "Atop the tilted palace, a giant bird perches on a broken tower. Each time it beats its wings, purple lightning splits the sky."] },
+    { suara: "thunder" }, { kilat: true }, { guncang: 0.4 },
+    { kata: "rajawaliPetir", teks: ["KRIIIIAAAK!", "SKRIIIIAAAK!"] },
+    { kamera: "pemain", lama: 1 },
+    { gelap: 0.5, lama: 0.6 },
+    { narasi: ["Di sela pekik itu, sesaat saja, angin membawa suara lain. Lirih, gemetar, seperti datang dari tempat yang sangat jauh di bawah.", "Between its shrieks, just for a moment, the wind carries another voice. Faint, trembling, as if from somewhere very far below."] },
+    { narasi: ["'Jangan... jangan biarkan Ayah keluar... kumohon...'", "'Don't... don't let Father out... please...'"] },
+    { gelap: 0, lama: 0.6 },
+    { emosi: "pemain", ikon: "?" },
+    { kata: "hero", teks: ["Anak perempuan yang didengar Nyai Ratri... Siapa kau? Dan siapa ayahmu?", "The girl Nyai Ratri heard... Who are you? And who is your father?"] },
+    { narasi: ["Tak ada jawaban. Hanya lonceng-lonceng angin yang berdenting, mengulang lagu yang tak pernah sampai ujung.", "No answer. Only the wind chimes ringing, repeating a song that never reaches its end."] },
+  ],
+  "b8e9:bos": [
+    { gelap: 0.5, lama: 0.8 },
+    { narasi: ["Sunyi turun di balairung. Untuk pertama kalinya sejak kau tiba, tak ada kilat dan tak ada pekik. Hanya debu emas yang melayang pelan.", "Silence falls over the throne hall. For the first time since you arrived, there's no lightning and no shriek. Only golden dust drifting slowly."] },
+    { gelap: 0, lama: 0.8 },
+    { narasi: ["Lalu seberkas angin hangat masuk dari jendela yang pecah. Angin itu berputar mengelilingi Rajawali Petir, mengusap bulu-bulunya yang kembali keemasan.", "Then a warm breeze slips in through a broken window. It circles the Thunder Eagle, stroking its feathers as they turn golden again."] },
+    { kata: "rajawaliPetir", teks: ["Krrr... krrr...", "Krrr... krrr..."] },
+    { narasi: ["Burung raksasa itu memejamkan mata dan menyandarkan kepalanya pada angin, seperti anak kecil yang menemukan pangkuan ibunya.", "The giant bird closes its eyes and leans its head into the wind, like a small child finding its mother's lap."] },
+    { kata: "ratri", teks: ["Angin ini... harum cendana. Harum selendang Gusti Ratu. Mungkinkah... selama ini beliau tidak pernah benar-benar pergi?", "This wind... it smells of sandalwood. The scent of Her Majesty's shawl. Could it be... that all this time she never truly left?"] },
+    { emosi: "pemain", ikon: "♥" },
+    { kata: "hero", teks: ["Entahlah, Ratri. Tapi lihat dia. Rajawali itu mengenalinya.", "I don't know, Ratri. But look at him. The Eagle recognizes it."] },
+    { guncang: 0.3 },
+    { narasi: ["Rajawali Petir membentangkan sayap dan memekik sekali, nyaring dan merdu. Ia melesat keluar menembus atap, dan langit di atas istana terbelah biru.", "The Thunder Eagle spreads its wings and cries once, clear and sweet. It bursts out through the roof, and the sky above the palace splits open into blue."] },
+  ],
+};
+const TANYA_BAB8 = {
+  "b8e1:sukma": [
+    { tanya: ["Seperti apa Ratu Angin dalam dongeng itu?", "What was the Wind Queen like in the tale?"], jawab: [
+      ["sukma", ["Kata nenekku, rambutnya putih seperti awan pagi dan tawanya membuat kincir berputar. Kalau ia marah, hujan turun miring. Kalau ia sedih, angin berhenti sama sekali.", "My grandmother said her hair was white as morning clouds and her laughter turned the windmills. When she was angry, rain fell sideways. When she was sad, the wind stopped altogether."]],
+      ["sukma", ["Dan ia selalu ditemani seekor rajawali besar. Nenekku bersumpah pernah melihatnya waktu kecil, terbang di depan bulan. Kami semua mengira Nenek mengigau.", "And she was always accompanied by a great eagle. Grandmother swore she saw it as a girl, flying across the moon. We all thought she was rambling."]],
+    ] },
+    { tanya: ["Kenapa kilat di barat tidak bersuara?", "Why does the lightning in the west make no sound?"], jawab: [
+      ["sukma", ["Hmm. Badai yang sehat selalu berteriak, cucu Wening. Badai yang diam itu seperti orang yang menangis tanpa suara. Sakitnya disimpan di dalam.", "Hmm. A healthy storm always shouts, Wening's grandchild. A silent storm is like someone weeping without a sound. The pain stays inside."]],
+    ] },
+  ],
+  "b8e2:kirana": [
+    { tanya: ["Kenapa kau ingin sekali menembus badai itu?", "Why do you want to get through that storm so badly?"], jawab: [
+      ["kirana", ["Ayah dulu bilang, dari atas Istana Awan kita bisa melihat seluruh Negeri Awan sekaligus. Setiap kampung, setiap sungai awan, setiap jalan pulang.", "Father used to say that from the top of the Cloud Palace you can see the whole Cloud Land at once. Every village, every cloud river, every road home."]],
+      ["kirana", ["Aku cuma... ingin melihat apa yang dulu ingin ia tunjukkan padaku. Sudah. Jangan pasang wajah kasihan begitu, orang bawah.", "I just... want to see what he wanted to show me. That's all. Don't make that pitying face, lowlander."]],
+    ] },
+    { tanya: ["Kau benar-benar akan menyusul?", "Will you really follow me?"], jawab: [
+      ["kirana", ["Tentu saja! Setelah... setelah aku memberi makan kambing-kambing Ki Angon. Dan mengasah panah. Dan... pokoknya nanti!", "Of course! After... after I feed Ki Angon's goats. And sharpen my arrows. And... just, later!"]],
+    ] },
+  ],
+  "b8e4:ratri": [
+    { tanya: ["Apa yang terjadi pada malam istana runtuh?", "What happened the night the palace fell?"], jawab: [
+      ["ratri", ["Gusti Ratu menyuruh semua dayang turun ke lembah. Aku menolak. Aku dayangnya sejak umur sembilan, aku tidak mau meninggalkannya sendirian.", "Her Majesty ordered all the maids down to the valley. I refused. I'd been her maid since I was nine, I wouldn't leave her alone."]],
+      ["ratri", ["Lalu angin besar datang dari dalam balairung. Saat aku membuka mata, istana sudah miring, dan Gusti Ratu tidak ada di mana pun. Sejak itu aku menunggu di sini.", "Then a great wind came from inside the throne hall. When I opened my eyes, the palace was tilted, and Her Majesty was nowhere. I've waited here ever since."]],
+    ] },
+    { tanya: ["Kau tidak lelah menunggu ratusan tahun?", "Aren't you tired of waiting for centuries?"], jawab: [
+      ["ratri", ["Lelah itu untuk orang yang punya tubuh, Nak. Yang kurasakan cuma rindu. Rindu tidak pernah lelah, ia hanya makin panjang.", "Tiredness is for those with bodies, child. All I feel is longing. Longing never tires, it only grows longer."]],
+    ] },
+  ],
+  "b8e6:kirana": [
+    { tanya: ["Kau tidak ikut ke istana?", "You're not coming to the palace?"], jawab: [
+      ["kirana", ["Seseorang harus menjaga kampung kalau roh angin turun ke sini. Eyang Sukma sudah tua, dan Bujang cuma bisa melempar layang-layang.", "Someone has to guard the village if the wind spirits come down here. Eyang Sukma is old, and Bujang can only throw kites at them."]],
+      ["kirana", ["Lagi pula, kalau aku ikut, siapa yang menunggumu pulang? ...Lupakan aku bilang begitu. Sungguh. Lupakan.", "Besides, if I come along, who'll be waiting for you to come back? ...Forget I said that. Really. Forget it."]],
+    ] },
+  ],
+  "b8e6:ratri": [
+    { tanya: ["Sejak kapan kau mendengar suara anak itu?", "Since when have you heard that girl's voice?"], jawab: [
+      ["ratri", ["Sejak purnama lalu, saat badai mulai berputar. Suaranya tidak datang dari langit, Nak. Ia datang dari bawah. Jauh di bawah, dari tempat yang tidak punya matahari.", "Since the last full moon, when the storm began to turn. Her voice doesn't come from the sky, child. It comes from below. Far below, from a place that has no sun."]],
+      ["ratri", ["Setiap kali badai menguat, ia berbisik lebih keras. Seakan ia sedang menahan sesuatu yang besar, sendirian, dan hampir kehabisan tenaga.", "Each time the storm grows stronger, she whispers louder. As if she's holding back something huge, all alone, and is nearly out of strength."]],
+    ] },
+  ],
+  "b8e10:juru": [
+    { tanya: ["Apa yang menunggu di balik gerbang itu, Mbah?", "What waits beyond that gate, Mbah?"], jawab: [
+      ["juru", ["Mbah juga belum pernah melihatnya, Le. Kakek buyut Mbah cuma meninggalkan satu pesan: di sana, bayangan lebih tua dari pemiliknya.", "I've never seen it either, lad. My great-grandfather left only one message: there, shadows are older than their owners."]],
+      ["juru", ["Bawa bekal yang cukup, dan jangan makan apa pun yang ditawarkan orang tanpa bayangan. Itu pesan Mbah sendiri. Nenek Mbah yang mengajarkannya.", "Bring enough provisions, and don't eat anything offered by someone without a shadow. That one's my own advice. My grandmother taught me."]],
+    ] },
+    { tanya: ["Kenapa keluarga Mbah menjaga makam ini?", "Why does your family guard this tomb?"], jawab: [
+      ["juru", ["Karena ada yang harus ingat. Raja-raja lupa, kerajaan runtuh, dongeng berubah. Tapi juru kunci tetap di sini, menyapu daun dan mengingat.", "Because someone has to remember. Kings forget, kingdoms fall, tales change. But the keeper stays here, sweeping leaves and remembering."]],
+    ] },
+  ],
+};

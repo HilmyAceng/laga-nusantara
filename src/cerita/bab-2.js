@@ -84,6 +84,39 @@ const CERITA_BAB2 = [
         "There! Take this incense to the Pitutur Stone. Its writing will be clear to read.",
         "One more thing: answer with your heart, not just your head. That old stone doesn't like show-offs.",
       ] } },
+  { bab: "Bab 2 · Tiga Mustika", ep: 2, judul: "Dupa Pengusir Kabut", tipe: "pandu", npc: "tirto", area: "rawa", baru: true,
+    ajak: ["Eh, tunggu dulu, Le. Kabut rawa ini suka memutar-mutar orang. Biar Mbah antar sampai batu itu. Jalanku pelan, tapi aku hafal setiap lumpurnya.",
+      "Hold on, young one. This swamp mist likes to lead folks in circles. Let Mbah walk you to that stone. I walk slow, but I know every patch of mud."],
+    titik: [
+      { di: [20, 9], baris: [
+        ["tirto", ["Di sini dulu ada pohon randu besar. Wening kecil pernah memanjatnya karena dikejar lintah. Lintah, Le! Lintah tidak bisa memanjat!", "There used to be a big kapok tree here. Little Wening once climbed it because a leech was chasing him. A leech, young one! Leeches can't climb!"]],
+        ["tirto", ["Dia menangis di atas sampai sore. Akhirnya aku yang menggendongnya turun. Sekarang dia jadi resi... jangan bilang aku cerita, ya.", "He cried up there till evening. In the end I had to carry him down. Now he's a resi... don't tell him I told you."]],
+      ] },
+      { di: [19, 14], sergap: { monster: "hantuKabut", jumlah: 3 }, baris: [
+        ["tirto", ["Hhh... dupanya membuat mereka marah. Bagus. Berarti dupanya manjur.", "Hhh... the incense made them angry. Good. That means it works."]],
+        ["hero", ["Mbah tidak apa-apa?", "Are you all right, Mbah?"]],
+        ["tirto", ["Aku sudah tinggal di rawa ini enam puluh tahun, Le. Hantu kabut itu cuma tetangga yang tidak sopan. Ayo, batunya sudah dekat.", "I've lived in this swamp sixty years, young one. Mist ghosts are just rude neighbors. Come on, the stone is close."]],
+      ] },
+      { di: [15, 18], baris: [
+        ["narasi", ["Di ujung jalan setapak, sebuah batu tegak setinggi orang berdiri di tepi air. Lumut menutupi separuh tubuhnya, dan tulisan di wajahnya berkabut merah.", "At the end of the path, an upright stone as tall as a man stands at the water's edge. Moss covers half of it, and the writing on its face is fogged red."]],
+        ["tirto", ["Itu dia, Batu Pitutur. Nyalakan dupanya di depannya. Lalu baca pelan-pelan, jangan tergesa-gesa.", "There it is, the Pitutur Stone. Light the incense before it. Then read slowly, don't rush."]],
+      ] },
+    ],
+    tujuan: "Ikuti Mbah Tirto menembus kabut ke Batu Pitutur",
+    teks: [
+      ["narasi", "Mbah Tirto menepuk batu itu dua kali, seperti menyapa kawan lama."],
+      ["tirto", "Sugeng enjang, Mbah Batu. Ini cucu baru yang mau belajar. Jangan galak-galak, ya."],
+      ["hero", "Mbah... bicara dengan batu?"],
+      ["tirto", "Batu ini lebih tua dari kakekku, Le. Sopan sedikit tidak ada ruginya. Nah, dupanya. Aku tunggu di sini."],
+    ],
+    hadiah: { exp: 110, gold: 30 },
+    en: { bab: "Chapter 2 · The Three Gems", judul: "Mist-Banishing Incense", tujuan: "Follow Mbah Tirto through the mist to the Pitutur Stone",
+      teks: [
+        "Mbah Tirto pats the stone twice, as if greeting an old friend.",
+        "Good morning, Grandfather Stone. This is a new grandchild who wants to learn. Don't be too strict, all right?",
+        "Mbah... you talk to stones?",
+        "This stone is older than my grandfather, young one. A little politeness never hurt. Now, the incense. I'll wait here.",
+      ] } },
 
   // ===== EP 3 · Batu Pitutur =====
   { bab: "Bab 2 · Tiga Mustika", ep: 3, judul: "Batu Pitutur", lama: 8, tipe: "teka", id: "pitutur",
@@ -413,3 +446,68 @@ const CERITA_BAB2 = [
         "The west wind blows. For the first time in a long while, the old sail fills completely.",
       ] } },
 ];
+
+// Cutscene & pertanyaan tambahan Bab 2 (digabung di cerita/arc1-tambahan.js).
+// Kunci sama seperti adegan.js / tanya.js: "akhir<n>", "b<n>e<m>:<tipe>", "b<n>e<m>:<npc>".
+const ADEGAN_BAB2 = {
+  "b2e3:teka": [
+    { kamera: [8, 2], lama: 1.4 },
+    { narasi: ["Jembatan batu itu masih meneteskan lumpur. Di sepanjang tepiannya, mata-mata kuning bermunculan satu per satu, berkedip pelan.", "The stone bridge still drips mud. Along its edges, yellow eyes surface one by one, blinking slowly."] },
+    { kamera: "pemain", lama: 1 },
+    { emosi: "pemain", ikon: "!" },
+    { kata: "tirto", teks: ["Itu anak-anak si Putih... buaya-buaya rawa. Biasanya mereka cuma berjemur. Sekarang matanya merah semua.", "Those are Whitey's little ones... the swamp crocodiles. Usually they just sunbathe. Now their eyes are all red."] },
+    { narasi: ["Tulisan emas di Batu Pitutur berubah sekali lagi, membentuk satu kalimat terakhir: 'Yang menjaga bukan yang paling kuat, tapi yang paling setia.'", "The golden writing on the Pitutur Stone shifts once more, forming one last line: 'The keeper is not the strongest, but the most faithful.'"] },
+    { kata: "hero", teks: ["Yang paling setia... Siapa yang dimaksud, Mbah?", "The most faithful... Who does it mean, Mbah?"] },
+    { kata: "tirto", teks: ["Nanti kau tahu sendiri, Le. Mbah berlindung di belakang batu saja. Tulang tua ini bukan santapan enak, tapi buaya lapar tidak pilih-pilih.", "You'll find out yourself, young one. Mbah will take cover behind the stone. These old bones aren't a tasty meal, but hungry crocodiles aren't picky."] },
+    { emosi: "pemain", ikon: "…" },
+  ],
+  "b2e4:bos": [
+    { gelap: 0.4, lama: 0.8 },
+    { narasi: ["Riak air menjauh ke tengah danau. Sekali, kepala putih itu muncul lagi di kejauhan, menatapmu lama, lalu tenggelam tanpa suara.", "Ripples spread toward the middle of the lake. Once, the white head surfaces again in the distance, gazes at you a long while, then sinks without a sound."] },
+    { gelap: 0, lama: 0.6 },
+    { kata: "buayaPutih", teks: ["(Sebuah dengusan panjang dan berat... lalu pelan, hampir seperti ucapan terima kasih.)", "(A long, heavy snort... then a soft one, almost like a thank-you.)"] },
+    { emosi: "pemain", ikon: "…" },
+    { kamera: [5, -2], lama: 1.4 },
+    { narasi: ["Angin bertiup dari timur. Aneh: kabut merah tidak terbawa angin itu menjauh. Ia justru berarak masuk ke rawa, dari arah laut, melawan angin.", "A wind blows from the east. Strange: the red mist isn't carried away by it. Instead it drifts into the swamp, from the direction of the sea, against the wind."] },
+    { kamera: "pemain", lama: 1 },
+    { kata: "hero", teks: ["Kabut ini tidak datang dari Gunung Geni saja... Ada yang lain, jauh di seberang sana.", "This mist isn't only coming from Mount Geni... There's something else, far across the water."] },
+    { emosi: "pemain", ikon: "?" },
+  ],
+};
+const TANYA_BAB2 = {
+  "b2e4:tirto": [
+    { tanya: ["Bagaimana Mbah bisa bersahabat dengan buaya?", "How did you become friends with a crocodile, Mbah?"], jawab: [
+      ["tirto", ["Waktu aku sepuluh tahun, aku jatuh dari rakit. Arusnya kuat, aku hampir tenggelam. Lalu ada punggung putih yang mendorongku ke tepi.", "When I was ten, I fell off a raft. The current was strong, I nearly drowned. Then a white back pushed me to the shore."]],
+      ["tirto", ["Sejak itu setiap pagi kulempar seekor ikan ke danau. Enam puluh tahun, Le. Dia tidak pernah bilang terima kasih, tapi aku tahu dia menunggu.", "Since then, every morning I toss a fish into the lake. Sixty years, young one. He's never said thank you, but I know he waits for it."]],
+    ] },
+    { tanya: ["Siapa yang Mbah maksud meniupkan kabut?", "Who do you think is blowing the mist here?"], jawab: [
+      ["tirto", ["Aku tidak tahu namanya. Tapi rawa ini punya arus bawah tanah yang tersambung ke laut. Akhir-akhir ini airnya terasa asin, dan hangat.", "I don't know its name. But this swamp has underground currents that connect to the sea. Lately the water tastes salty, and warm."]],
+      ["tirto", ["Air rawa tidak pernah hangat, Le. Kecuali ada sesuatu yang sangat besar sedang demam di ujung sana.", "Swamp water is never warm, young one. Unless something very big has a fever at the other end."]],
+    ] },
+  ],
+  "b2e5:jala": [
+    { tanya: ["Sejak kapan keluarga Bapak menjaga Mustika Bayu?", "How long has your family guarded the Wind Gem?"], jawab: [
+      ["jala", ["Tujuh turunan, katanya. Kakek buyutku menerimanya dari seorang pertapa yang datang dari laut. Mustika itu disimpan di tiang rumah, dibungkus kain layar.", "Seven generations, they say. My great-great-grandfather got it from a hermit who came from the sea. It was kept inside the house pillar, wrapped in sailcloth."]],
+      ["jala", ["Setiap badai, kami menyentuhnya, dan anginnya selalu reda sedikit. Mungkin kebetulan. Tapi nelayan butuh percaya pada sesuatu.", "Every storm, we'd touch it, and the wind always eased a little. Maybe coincidence. But fishermen need to believe in something."]],
+    ] },
+    { tanya: ["Kenapa warga takut keluar rumah?", "Why are the villagers afraid to go outside?"], jawab: [
+      ["jala", ["Malam-malam ada yang mengetuk pintu, lalu cekikikan. Waktu dibuka, tidak ada siapa-siapa. Besoknya, uang di kendi hilang.", "At night something knocks on the doors, then giggles. When they open up, no one's there. Next morning, the money in the jar is gone."]],
+      ["jala", ["Orang bisa melawan badai, Nak. Tapi melawan sesuatu yang cekikikan di gelap... itu lain soal.", "People can fight a storm, child. But fighting something that giggles in the dark... that's another matter."]],
+    ] },
+  ],
+  "b2e5:inah": [
+    { tanya: ["Mak Inah kenal Mbah Tirto sejak lama?", "Have you known Mbah Tirto long, Mak?"], jawab: [
+      ["inah", ["Dulu dia sering mampir menjual ikan rawa. Bau lumpurnya bisa tercium dari ujung kampung! Tapi ceritanya lucu, jadi Mak beri dia kopi.", "He used to stop by selling swamp fish. You could smell the mud from the end of the village! But his stories were funny, so I gave him coffee."]],
+      ["inah", ["Utang kopinya itu sebenarnya cuma alasan supaya dia datang lagi. Jangan bilang-bilang. Nanti dia besar kepala.", "That coffee debt is really just an excuse for him to come back. Don't tell him. He'll get a big head."]],
+    ] },
+  ],
+  "b2e10:jala": [
+    { tanya: ["Bapak tidak takut berlayar menembus kabut?", "Aren't you afraid to sail through the mist?"], jawab: [
+      ["jala", ["Takut itu seperti ombak, Nak. Kalau kau melawannya, perahumu terbalik. Kalau kau menungganginya, kau sampai ke seberang.", "Fear is like a wave, child. Fight it and your boat flips. Ride it and you reach the other side."]],
+      ["jala", ["Lagi pula, Mak Inah bilang kalau aku tidak pulang, utang kopiku diwariskan ke Kardi. Kasihan anak itu. Jadi aku harus pulang.", "Besides, Mak Inah says if I don't come home, my coffee debt passes to Kardi. Poor boy. So I have to come back."]],
+    ] },
+    { tanya: ["Apa yang Bapak tahu tentang Kepulauan Segara?", "What do you know about the Segara Isles?"], jawab: [
+      ["jala", ["Bandar Segara itu ramai sekali. Syahbandarnya galak, tapi adil. Ikan bakarnya... ah, aku tidak boleh memuji ikan bakar orang lain di sini.", "Segara Harbor is very busy. The harbor master is stern, but fair. Their grilled fish... ah, I mustn't praise anyone else's grilled fish around here."]],
+    ] },
+  ],
+};

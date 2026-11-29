@@ -149,6 +149,9 @@ UPDATE_TAMBAHAN.push((dt) => {
     if (dekat.length || jarak > 5 * T) { n.moving = false; n.face = Math.atan2(P.y - n.y, P.x - n.x); return; }
     if (jalanKe(n, l.ke, 55, dt)) selesaiGerak();
   } else if (g.tipe === "buntuti") {
+    // sosoknya menunggu sampai pemain cukup dekat untuk mulai membuntuti
+    // (langkah sebelumnya bisa selesai jauh dari titik awal; tanpa ini langsung "kehilangan jejak")
+    if (!g.terlihat) { if (jarak < 8 * T) g.terlihat = true; else { n.moving = false; return; } }
     if (g.t > 0) { g.t -= dt; return; }
     if (g.lihat > 0) {   // menoleh ke belakang
       g.lihat -= dt;

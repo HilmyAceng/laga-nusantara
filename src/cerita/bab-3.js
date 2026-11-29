@@ -311,6 +311,26 @@ const CERITA_BAB3 = [
         "The hissing around you dies down. The remaining snakes slither away, away from the forest's heart.",
         "The woman's humming stops. Then it comes again, closer this time, and the tune is angry.",
       ] } },
+  { bab: "Bab 3 · Layar ke Segara", ep: 8, judul: "Barisan Sisik", tipe: "buntuti", baru: true,
+    aktor: { id: "selendangHijau", nama: ["Perempuan Berselendang Hijau", "Woman in a Green Shawl"] }, area: "larangan",
+    jalur: [[19, 35], [9, 27], [30, 19], [20, 15], [20, 12]],
+    ketahuan: ["Perempuan itu berhenti bersenandung dan menoleh. Matanya berkilat kuning, pupilnya tegak seperti mata ular. Dalam sekejap ia lenyap ke balik pepohonan. Jaga jarak dan coba lagi.", "The woman stops humming and turns. Her eyes flash yellow, the pupils slit like a snake's. In an instant she vanishes behind the trees. Keep your distance and try again."],
+    hilang: ["Senandungnya makin samar, lalu hilang ditelan desis angin. Kau kehilangan jejaknya di antara pohon-pohon yang serupa. Kembali dan ikuti lagi dari awal.", "Her humming fades, then is swallowed by the hiss of the wind. You lose her among trees that all look alike. Go back and follow her again from the start."],
+    tujuan: "Buntuti perempuan bersenandung itu tanpa ketahuan",
+    teks: [
+      ["narasi", "Perempuan itu melangkah ke tanah lapang di jantung hutan. Rumput di sana rebah melingkar, seolah sesuatu yang sangat panjang sering bergelung di situ."],
+      ["narasi", "Ia berhenti, membuka genggamannya, dan sebuah benda kecil berkilau emas di telapak tangannya. Senandungnya berubah lembut, seperti ibu menimang bayi."],
+      ["narasi", "Lalu selendang hijaunya melorot. Di bawah pinggangnya tak ada kaki, melainkan ekor bersisik yang panjang sekali, melingkar-lingkar di rumput. Dalam sekejap ia menyelinap ke liang di balik batu."],
+      ["hero", "Dia yang bernyanyi selama ini... dan benda emas itu pasti yang dicuri dari kuil. Aku harus tahu lebih banyak sebelum masuk ke sana. Kembali ke bandar dulu."],
+    ],
+    hadiah: { exp: 370, gold: 50 },
+    en: { bab: "Chapter 3 · Sail to Segara", judul: "Ranks of Scales", tujuan: "Tail the humming woman without being seen",
+      teks: [
+        "The woman steps into the clearing at the heart of the forest. The grass there lies flattened in circles, as if something very long often coils there.",
+        "She stops, opens her hand, and a small object glints gold in her palm. Her humming turns gentle, like a mother rocking a baby.",
+        "Then her green shawl slips. Below her waist there are no legs, only a scaled tail, very long, coiling round and round in the grass. In a flash she slides into a hollow behind the rocks.",
+        "So she's the one who's been singing... and that golden thing must be what was stolen from the temple. I need to learn more before I go in there. Back to the harbor first.",
+      ] } },
   { bab: "Bab 3 · Layar ke Segara", ep: 8, judul: "Barisan Sisik", tipe: "bicara", npc: "bayu",
     tujuan: "Kembali ke bandar, Bayu mencarimu",
     teks: [
@@ -416,3 +436,65 @@ const CERITA_BAB3 = [
         "Then rest tonight. Tomorrow, see Nyi Laras again. This sea is not finished with you yet.",
       ] } },
 ];
+
+// Cutscene & pertanyaan tambahan Bab 3 (digabung di cerita/arc1-tambahan.js).
+// Kunci sama seperti adegan.js / tanya.js: "akhir<n>", "b<n>e<m>:<tipe>", "b<n>e<m>:<npc>".
+const ADEGAN_BAB3 = {
+  "b3e5:bicara": [
+    { gelap: 0.6, lama: 0.8 },
+    { narasi: ["Ketiga mutiara di meja Nyi Laras tiba-tiba berdenyut bersamaan, seirama, seperti tiga jantung kecil yang dipukul satu genderang.", "The three pearls on Nyi Laras's table suddenly pulse together, in rhythm, like three tiny hearts struck by one drum."] },
+    { guncang: 0.3 },
+    { narasi: ["Sekejap, kau melihat sesuatu di balik matamu: lingkaran sisik emas raksasa di antara awan, dan seberkas retakan merah yang berdenyut di tengahnya.", "For an instant you see something behind your eyes: vast coils of golden scales among the clouds, and a thin red crack pulsing at their center."] },
+    { gelap: 0, lama: 0.6 },
+    { emosi: "pemain", ikon: "!" },
+    { kata: "hero", teks: ["Nyi... barusan, aku melihat...", "Nyi... just now, I saw..."] },
+    { kata: "laras", teks: ["Sisik emas dan retakan merah. Aku tahu. Aku melihatnya setiap malam sebulan ini.", "Golden scales and a red crack. I know. I've seen it every night this past month."] },
+    { kata: "laras", teks: ["Jangan ceritakan ini pada siapa pun dulu, Kisanak. Orang-orang bandar sudah cukup takut. Biarlah yang tahu cuma kita berdua, dan ombak.", "Tell no one of this yet, traveler. The harbor folk are frightened enough. Let it be known only to the two of us, and the waves."] },
+    { emosi: "laras", ikon: "…" },
+  ],
+  "b3e9:bos": [
+    { gelap: 0.5, lama: 0.8 },
+    { narasi: ["Sunyi. Lalu, satu per satu, burung-burung hutan mulai berkicau lagi, seolah baru teringat bahwa mereka punya suara.", "Silence. Then, one by one, the forest birds begin to sing again, as if only now remembering they have voices."] },
+    { gelap: 0, lama: 0.6 },
+    { narasi: ["Dari segala arah terdengar senandung perempuan itu sekali lagi. Tapi kali ini lembut dan jernih, tanpa amarah, lalu perlahan memudar.", "From every direction comes the woman's humming once more. But this time it is soft and clear, without anger, and slowly fades away."] },
+    { aktor: "rimba", di: [-3, 1] },
+    { jalan: "rimba", ke: [-1.3, 0.4], lama: 1.4 },
+    { kata: "rimba", teks: ["Hhh... nyanyiannya berubah, jadi aku lari ke sini. Lututku protes sepanjang jalan.", "Hhh... the singing changed, so I ran here. My knees complained the whole way."] },
+    { kata: "rimba", teks: ["Itu tembang lama penjaga hutan. Nenekku dulu menyanyikannya untuk menidurkan kami. Dia sudah pulang, Nak. Penjaga hutan ini sudah pulang.", "That's the old song of the forest guardian. My grandmother used to sing it to put us to sleep. She's come home, lad. This forest's guardian has come home."] },
+    { kata: "hero", teks: ["Sisik ini berdenyut, Pak. Seperti jantung yang kesakitan.", "This scale is pulsing, Pak. Like a heart in pain."] },
+    { kata: "rimba", teks: ["Kalau begitu jangan lama-lama di sini. Bawa ke Laras, sebelum makhluk lain mencium wanginya.", "Then don't linger here. Take it to Laras, before some other creature catches its scent."] },
+    { hapus: "rimba" },
+  ],
+};
+const TANYA_BAB3 = {
+  "b3e2:sari": [
+    { tanya: ["Mbak Sari menjual senjata juga?", "You sell weapons too, Mbak Sari?"], jawab: [
+      ["sari", ["Jamu untuk yang sakit, golok untuk yang mau bikin orang lain sakit. Dua-duanya laku, Kisanak. Bandar ini keras.", "Tonics for those who are hurt, machetes for those who want to hurt others. Both sell, traveler. This harbor is tough."]],
+      ["sari", ["Tapi aku tidak menjual pada orang yang matanya jahat. Itu aturanku sendiri. Matamu lumayan. Agak lelah, tapi lumayan.", "But I don't sell to anyone with wicked eyes. That's my own rule. Your eyes are all right. A bit tired, but all right."]],
+    ] },
+    { tanya: ["Siapa Nyi Laras sebenarnya?", "Who is Nyi Laras, really?"], jawab: [
+      ["sari", ["Penjaga Kuil Samudra, turun-temurun dari ibunya, neneknya, dan seterusnya. Orang bilang dia bisa mendengar ombak berbicara.", "Keeper of the Sea Temple, passed down from her mother, her grandmother, and so on. People say she can hear the waves talk."]],
+      ["sari", ["Aku sih tidak tahu soal itu. Tapi setiap kali dia bilang jangan melaut, besoknya pasti badai. Jadi para nelayan menurut saja.", "I don't know about that. But every time she says don't go to sea, there's a storm the next day. So the fishermen just listen."]],
+    ] },
+  ],
+  "b3e6:rimba": [
+    { tanya: ["Bagaimana Bapak mengenal Nyi Laras?", "How do you know Nyi Laras?"], jawab: [
+      ["rimba", ["...Dulu ibunya yang mengobati lukaku waktu aku diseruduk babi hutan. Laras masih kecil, memegangi baskom air sambil menangis karena takut darah.", "...Her mother treated me when a wild boar gored me. Laras was little then, holding the water basin and crying because she was scared of blood."]],
+      ["rimba", ["Sekarang dia yang menenangkan seisi pulau. Waktu memang aneh. Sudah, jangan tanya-tanya lagi soal itu.", "Now she's the one who calms the whole island. Time is strange. Enough, don't ask any more about that."]],
+    ] },
+    { tanya: ["Suara perempuan yang Bapak dengar itu seperti apa?", "What did the woman's voice you heard sound like?"], jawab: [
+      ["rimba", ["Merdu. Itu yang membuatnya mengerikan. Lagunya seperti tembang menidurkan anak, tapi kata-katanya terbalik-balik, seperti orang mengigau.", "Sweet. That's what makes it terrible. The tune is like a lullaby, but the words are jumbled, like someone talking in their sleep."]],
+      ["rimba", ["Aku pernah mendengar lagu itu dulu, waktu kecil, dari nenekku. Tapi nenekku tidak pernah menyanyikannya dengan nada semarah itu.", "I heard that song once before, as a boy, from my grandmother. But she never sang it in such an angry tone."]],
+    ] },
+  ],
+  "b3e10:laras": [
+    { tanya: ["Apa yang dijanjikan leluhur Nyi kepada sang naga?", "What did your ancestors promise the dragon?"], jawab: [
+      ["laras", ["Tidak menjala ikan di musim bertelur. Tidak menebang bakau sembarangan. Tidak membuang amarah ke laut.", "Not to net fish in spawning season. Not to cut the mangroves carelessly. Not to throw anger into the sea."]],
+      ["laras", ["Yang terakhir paling sulit, Kisanak. Orang mudah menjaga ikan dan pohon. Menjaga hati sendiri, itu lain soal.", "The last is hardest, traveler. People can easily keep fish and trees. Keeping their own hearts, that's another matter."]],
+    ] },
+    { tanya: ["Siapa yang mengutuk Kuil Samudra?", "Who cursed the Sea Temple?"], jawab: [
+      ["laras", ["Aku belum yakin. Tapi lampu-lampu hijau itu bukan cahaya obor. Itu cahaya yang dingin, seperti pendar karang di dasar laut.", "I'm not sure yet. But those green lights aren't torchlight. It's a cold light, like the glow of coral on the seabed."]],
+      ["laras", ["Apa pun yang ada di sana, ia datang dari laut, bukan dari hutan. Beristirahatlah. Besok kau akan membutuhkan seluruh tenagamu.", "Whatever is there came from the sea, not from the forest. Rest. Tomorrow you'll need all your strength."]],
+    ] },
+  ],
+};

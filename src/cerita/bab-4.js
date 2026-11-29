@@ -220,6 +220,23 @@ const CERITA_BAB4 = [
         "That boy... I'm leaving now.",
         "Take these too. If you come back without him, don't expect a discount from me ever again!",
       ] } },
+  { bab: "Bab 4 · Kuil Samudra", ep: 6, judul: "Bayu Hilang", tipe: "jejak", area: "bakau", baru: true,
+    titik: [[11, 23], [11, 16], [18, 14], [26, 14], [33, 14], [37, 14]],
+    tujuan: "Ikuti jejak kaki Bayu di Hutan Bakau",
+    teks: [
+      ["narasi", "Jejak kaki kecil itu bermula dari pantai, tempat sebuah sampan tertambat miring di antara akar bakau. Dayungnya tertinggal satu, patah di tengah."],
+      ["narasi", "Di sepanjang jalan setapak, jejaknya kadang berlari, kadang berhenti dan berputar-putar. Seperti anak yang ragu, tapi terlalu gengsi untuk putar balik."],
+      ["narasi", "Jejak terakhir berhenti di mulut pematang karang. Di sana tergeletak sebungkus nasi yang belum dibuka, dan tulisan besar-besar di pasir: 'BAYU PENDEKAR SEGARA'."],
+      ["hero", "Huruf R-nya terbalik. ...Bertahanlah, Bayu. Aku datang."],
+    ],
+    hadiah: { exp: 450, gold: 50 },
+    en: { bab: "Chapter 4 · Temple of the Sea", judul: "Bayu Is Missing", tujuan: "Follow Bayu's footprints through the Mangrove Forest",
+      teks: [
+        "The small footprints begin on the beach, where a dugout canoe sits moored at a tilt among the mangrove roots. One paddle was left behind, snapped in the middle.",
+        "All along the footpath, the prints sometimes run, sometimes stop and circle around. Like a child who is unsure, but too proud to turn back.",
+        "The last print stops at the mouth of the coral causeway. There lies a parcel of rice, still unopened, and big letters written in the sand: 'BAYU, WARRIOR OF SEGARA'.",
+        "The R is backwards. ...Hold on, Bayu. I'm coming.",
+      ] } },
   { bab: "Bab 4 · Kuil Samudra", ep: 6, judul: "Bayu Hilang", tipe: "kill", target: "hantuBajak", need: 8,
     tujuan: "Selamatkan Bayu: kalahkan 8 Hantu Bajak Laut di kuil",
     teks: [
@@ -407,3 +424,93 @@ const CERITA_BAB4 = [
         "Keep this stone. Without it, the stair will fade beneath your feet. May the sea wind watch over you.",
       ] } },
 ];
+
+// Cutscene & pertanyaan tambahan Bab 4 (digabung di cerita/arc1-tambahan.js).
+// Kunci sama seperti adegan.js / tanya.js: "akhir<n>", "b<n>e<m>:<tipe>", "b<n>e<m>:<npc>".
+const ADEGAN_BAB4 = {
+  "b4e6:kill": [
+    { aktor: "bayu", di: [1.5, 0.5] },
+    { emosi: "bayu", ikon: "…" },
+    { kata: "bayu", teks: ["Kak... parangku sumbing. Tadi kupakai memukul hantu, tapi tembus. Kayak memukul asap dapur.", "Big bro... my machete's chipped. I swung it at the ghosts, but it went right through. Like hitting kitchen smoke."] },
+    { kata: "hero", teks: ["Parangnya tidak salah. Yang penting kau masih utuh. Ayo pulang. Pegang ujung bajuku, jangan dilepas.", "It's not the machete's fault. What matters is you're still in one piece. Let's go home. Hold the edge of my shirt, don't let go."] },
+    { guncang: 0.4 },
+    { narasi: ["Dari bawah lantai kuil terdengar rantai diseret, pelan dan berat. Lalu sebuah suara serak bersenandung: lagu pelaut yang sama dengan yang dibawa angin.", "From beneath the temple floor comes the sound of a chain being dragged, slow and heavy. Then a hoarse voice hums: the same sailors' song the wind carries."] },
+    { emosi: "bayu", ikon: "!" },
+    { kata: "bayu", teks: ["I-itu dia, Kak. Suara Panglima. Dari tadi ia menyanyi terus... tapi lagunya sedih, ya?", "Th-that's him, big bro. The Warlord's voice. He's been singing the whole time... but the song's sad, isn't it?"] },
+    { kata: "hero", teks: ["Ya. Seperti lagu orang yang lupa jalan pulang.", "Yes. Like the song of someone who's forgotten the way home."] },
+    { jalan: "bayu", ke: [-2, 0], lama: 1, bareng: true },
+    { jalan: "pemain", ke: [-1.5, 0], lama: 1 },
+    { hapus: "bayu" },
+  ],
+  "b4e9:bos": [
+    { gelap: 0.5, lama: 0.8 },
+    { narasi: ["Di atas gundukan pasir putih, Batu Pelangi berpendar tujuh warna. Ruang Karang yang tadi kelam kini bermandikan cahaya.", "Atop the mound of white sand, the Rainbow Stone glows in seven colors. The Coral Chamber, so dark a moment ago, is now bathed in light."] },
+    { gelap: 0, lama: 0.8 },
+    { emosi: "pemain", ikon: "…" },
+    { narasi: ["Satu per satu, sosok-sosok pucat muncul di tepi ruangan. Bukan lagi hantu bermata kosong, melainkan lelaki-lelaki kurus berbaju nelayan yang memegang caping di dada.", "One by one, pale figures appear along the chamber's edge. No longer hollow-eyed ghosts, but thin men in fishermen's clothes, holding their hats to their chests."] },
+    { kata: "hantuBajak", teks: ["Panglima sudah berangkat duluan, Kisanak. Sebelum pergi ia bilang... maaf. Untuk semuanya.", "The Warlord set off ahead of us, traveler. Before he left, he said... sorry. For everything."] },
+    { kata: "hantuBajak", teks: ["Aku Dulah. Tolong sampaikan pada orang Segara: kami tidak ikut karena serakah. Kami cuma ingin anak-anak kami makan.", "I'm Dulah. Please tell the people of Segara: we didn't sail out of greed. We only wanted our children to eat."] },
+    { kata: "hero", teks: ["Akan kusampaikan. Datuk Bahar masih menyimpan nama kalian. Pulanglah dengan tenang.", "I'll tell them. Datuk Bahar still keeps your names. Go home in peace."] },
+    { narasi: ["Para arwah membungkuk, lalu memudar seperti buih ombak di pasir. Di kantongmu, Sisik Naga berdenyut sekali, lembut, seolah ikut mengucapkan selamat jalan.", "The spirits bow, then fade like sea foam on sand. In your pouch, the Dragon Scale pulses once, gently, as if it too were saying farewell."] },
+  ],
+};
+const TANYA_BAB4 = {
+  "b4e1:laras": [
+    { tanya: ["Bagaimana rasanya menjaga kuil yang tersegel, Nyi?", "What's it like guarding a sealed temple, Nyi?"], jawab: [
+      ["laras", ["Seperti menjaga pintu kamar orang sakit. Kau tidak boleh masuk, tapi kau juga tidak boleh pergi jauh-jauh.", "Like guarding the door of a sickroom. You may not go in, but you may not wander far either."]],
+      ["laras", ["Tiap bulan purnama, ibuku dulu menaruh bunga di dermaga dan memandang ke timur. Sekarang aku yang melakukannya. Kadang aku lupa untuk apa. Lalu sisik itu berdenyut, dan aku ingat lagi.", "Every full moon, my mother used to lay flowers on the pier and gaze east. Now I do it. Sometimes I forget why. Then that scale pulses, and I remember again."]],
+    ] },
+    { tanya: ["Nyi kenal Resi Wening?", "Do you know Resi Wening?"], jawab: [
+      ["laras", ["Hanya lewat surat. Tulisannya kecil-kecil dan miring, seperti semut berbaris kena angin. Tapi isinya selalu tepat waktu.", "Only through letters. His writing is tiny and slanted, like marching ants caught in the wind. But his letters always arrive right on time."]],
+    ] },
+  ],
+  "b4e1:bahar": [
+    { tanya: ["Apa saja yang tercatat di buku pelabuhan, Datuk?", "What's written in the harbor books, Datuk?"], jawab: [
+      ["bahar", ["Semuanya, Kisanak. Kapal datang, kapal pergi, berapa karung garam, berapa ekor kambing, siapa berutang pada siapa. Bandar ini punya ingatan lebih panjang daripada penghuninya.", "Everything, traveler. Ships arriving, ships leaving, how many sacks of salt, how many goats, who owes whom. This harbor has a longer memory than its people."]],
+      ["bahar", ["Halaman tahun Lancang Merah ditulis kakek buyutku. Tintanya luntur di beberapa tempat. Kata ayahku, itu bekas air mata. Kata ibuku, bekas teh. Aku memilih percaya ayahku.", "The pages for the Lancang Merah's year were written by my great-grandfather. The ink has run in places. My father said those were tears. My mother said tea. I choose to believe my father."]],
+    ] },
+    { tanya: ["Kenapa tidak boleh mengambil barang dari kuil?", "Why mustn't I take anything from the temple?"], jawab: [
+      ["bahar", ["Pelaut tua bilang, laut itu pemaaf, tapi tidak pelupa. Apa yang kau ambil darinya akan ia tagih. Biasanya dengan bunga.", "Old sailors say the sea is forgiving, but never forgetful. Whatever you take from it, it will collect. Usually with interest."]],
+    ] },
+  ],
+  "b4e2:sari": [
+    { tanya: ["Mbak Sari belajar meracik jamu dari siapa?", "Who taught you to brew jamu, Mbak Sari?"], jawab: [
+      ["sari", ["Dari almarhumah nenekku. Dia bisa menebak penyakit orang cuma dari cara orang itu berjalan masuk ke lapak. Aku baru bisa menebak dari cara mereka menawar.", "From my late grandmother. She could guess someone's illness just from the way they walked into the stall. I can only guess from the way they haggle."]],
+      ["sari", ["Yang menawar sampai setengah harga biasanya sehat-sehat saja, Kisanak. Orang sakit sungguhan tidak punya tenaga untuk menawar.", "The ones who haggle down to half price are usually perfectly healthy, traveler. The truly sick don't have the strength to haggle."]],
+    ] },
+    { tanya: ["Bayu sering main ke lapakmu?", "Does Bayu hang around your stall often?"], jawab: [
+      ["sari", ["Setiap hari! Katanya membantu, padahal mencicipi. Tapi anak itu baik. Neneknya sudah tua, ayahnya sering melaut berhari-hari. Jadi ya... aku yang kebagian mengomelinya.", "Every day! He says he's helping, but really he's tasting. Still, he's a good boy. His grandmother's old, and his father's often out at sea for days. So... the scolding falls to me."]],
+    ] },
+  ],
+  "b4e3:rimba": [
+    { tanya: ["Pak Rimba sudah lama jadi pemburu?", "Have you been a hunter long, Pak Rimba?"], jawab: [
+      ["rimba", ["Sejak gigiku masih lengkap, Le. Dulu aku berburu rusa di Hutan Larangan. Sekarang aku lebih sering berburu kacamata yang lupa kutaruh di mana.", "Since I still had all my teeth, lad. I used to hunt deer in the Forbidden Forest. These days I mostly hunt for the spectacles I forgot where I put."]],
+      ["rimba", ["Pemburu yang baik itu bukan yang paling banyak membunuh. Tapi yang tahu kapan harus pulang. Ingat itu.", "A good hunter isn't the one who kills the most. It's the one who knows when to go home. Remember that."]],
+    ] },
+    { tanya: ["Ada cara menghindari bisa Ular Welang?", "Is there a way to avoid the Banded Krait's venom?"], jawab: [
+      ["rimba", ["Ular itu malas mengejar. Ia menunggu. Jadi jangan berdiri lama di satu tempat, apalagi di dekat akar yang berlubang.", "That snake's too lazy to chase. It waits. So don't stand in one spot for long, especially near hollow roots."]],
+      ["rimba", ["Dan kalau sampai tergigit, jangan lari. Lari bikin bisanya cepat naik. Duduk, minum jamu, lalu menyesal pelan-pelan.", "And if you do get bitten, don't run. Running makes the venom climb faster. Sit, drink some jamu, then regret it slowly."]],
+    ] },
+  ],
+  "b4e6:bayu": [
+    { tanya: ["Bagaimana kau bisa sampai ke kuil sendirian?", "How did you get all the way to the temple alone?"], jawab: [
+      ["bayu", ["Aku mendayung sampan ayah menyusuri pantai, Kak. Dayungnya patah satu waktu menabrak akar bakau. Jadi sisanya aku jalan kaki.", "I paddled Father's canoe along the shore, big bro. One paddle snapped when I hit a mangrove root. So I walked the rest of the way."]],
+      ["bayu", ["Di ujung jalan aku sempat takut. Jadi aku tulis namaku besar-besar di pasir, biar berani. ...Kakak lihat, ya? Hurufnya bagus, kan?", "At the end of the path I got scared for a bit. So I wrote my name big in the sand, to feel brave. ...You saw it? The letters were nice, right?"]],
+      ["hero", ["Bagus sekali. Huruf R-nya saja yang menghadap ke belakang.", "Very nice. Only the R was facing backwards."]],
+    ] },
+    { tanya: ["Apa yang paling menakutkan di kuil tadi?", "What was scariest in the temple?"], jawab: [
+      ["bayu", ["Bukan hantunya, Kak. Hantunya malah kelihatan sedih. Yang menakutkan itu... waktu aku sadar aku sendirian dan tidak ada yang tahu aku di sana.", "Not the ghosts, big bro. The ghosts actually looked sad. The scary part was... when I realized I was all alone and nobody knew I was there."]],
+      ["bayu", ["Jadi lain kali aku bilang dulu ke Mbak Sari sebelum kabur. ...Eh, itu namanya bukan kabur lagi, ya?", "So next time I'll tell Mbak Sari before I run off. ...Uh, then it's not really running off, is it?"]],
+    ] },
+  ],
+  "b4e7:laras": [
+    { tanya: ["Seperti apa Negeri Awan itu, Nyi?", "What is the Cloud Realm like, Nyi?"], jawab: [
+      ["laras", ["Aku belum pernah ke sana. Tak seorang pun dari keluargaku pernah. Kami penjaga pintu, bukan tamu.", "I've never been. No one in my family ever has. We are keepers of the door, not guests."]],
+      ["laras", ["Tapi menurut catatan nenek buyutku, di sana ada kampung yang rumahnya berdiri di atas awan, dan seorang perempuan bijak yang tertawa seperti burung kutilang.", "But according to my great-grandmother's notes, there's a village whose houses stand on clouds, and a wise woman who laughs like a songbird."]],
+    ] },
+    { tanya: ["Kenapa manusia menusuk naga yang memberi mereka sisik?", "Why did people stab the dragon that gave them its scales?"], jawab: [
+      ["laras", ["Karena pemberian yang terlalu besar kadang membuat orang lupa berterima kasih, dan malah bertanya: kalau sisiknya saja sehebat ini, bagaimana jantungnya?", "Because a gift that's too great sometimes makes people forget to be grateful, and instead they ask: if its scales are this wondrous, what about its heart?"]],
+      ["laras", ["Keluargaku menjaga kuil ini bukan untuk melindungi naga dari bajak laut saja, Kisanak. Tapi dari pertanyaan itu.", "My family guards this temple not only to protect the dragon from pirates, traveler. But from that question."]],
+    ] },
+  ],
+};

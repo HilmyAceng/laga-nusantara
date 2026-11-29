@@ -250,6 +250,41 @@ const CERITA_BAB10 = [
         "That means you won't come back.",
         "Maybe not. But don't make that face. You said it yourself: even a dragon can sleep in peace. Why not my father?",
       ] } },
+  // [baru] pandu: Sekar berpamitan pada kotanya, jalan pawai (y 18-20) → simpang → jalan ke balai kota (x 22-24)
+  { bab: "Bab 10 · Prabu Kalamurka", ep: 7, judul: "Janji Sekar", tipe: "pandu", npc: "sekar", area: "kotaMati", baru: true,
+    mulai: [4, 20],
+    ajak: ["Sebelum kita naik ke menara... maukah kau berjalan denganku sebentar? Aku ingin melihat kotaku sekali lagi. Dengan seseorang di sampingku.", "Before we climb the tower... will you walk with me a while? I want to see my city one more time. With someone beside me."],
+    titik: [
+      { di: [13, 20], baris: [
+        ["sekar", ["Jalan ini dulu jalan pawai. Setiap panen raya, seluruh kota turun ke sini membawa obor dan gamelan. Pak Kerta menggendongku di pundaknya supaya aku bisa melihat para penari.", "This road was the parade route. Every great harvest, the whole city came down here with torches and gamelan. Pak Kerta carried me on his shoulders so I could see the dancers."]],
+        ["sekar", ["Aku selalu tertidur sebelum pawai selesai. Tapi aku tak pernah terbangun di jalan. Selalu di tempat tidurku, berselimut rapi. Dulu kupikir itu sihir.", "I always fell asleep before the parade ended. But I never woke up on the road. Always in my own bed, neatly tucked in. I used to think it was magic."]],
+      ] },
+      { di: [23, 19], baris: [
+        ["sekar", ["Di simpang ini dulu ada pohon sawo besar. Ayah memanjatnya untukku waktu aku umur enam, padahal ia raja. Para menteri pucat semua. Ibu tertawa sampai menangis.", "At this crossroads there used to be a big sapodilla tree. Father climbed it for me when I was six, even though he was king. The ministers all went pale. Mother laughed till she cried."]],
+        ["hero", ["Kedengarannya ia ayah yang baik.", "He sounds like a good father."]],
+        ["sekar", ["Ia memang ayah yang baik. Itulah yang membuat semuanya begitu menyakitkan, Kisanak. Orang jahat jatuh karena kejahatannya. Ayah jatuh karena terlalu takut kehilangan kami.", "He was a good father. That's what makes it all so painful, Kisanak. Wicked men fall through their wickedness. Father fell because he was too afraid of losing us."]],
+      ] },
+      { di: [23, 28], sergap: { monster: "jerangkong", jumlah: 3 }, baris: [
+        ["sekar", ["Mereka bangun... Ayah sudah tahu kita di sini. Dari dulu ia begitu. Kalau sedang takut, ia membangunkan semua orang.", "They're waking... Father knows we're here. He was always like this. When he's afraid, he wakes everyone."]],
+      ] },
+      { di: [23, 14], baris: [
+        ["sekar", ["Balai kota. Di dalam sana lukisan keluargaku masih tergantung. Aku tidak sanggup masuk. Biar kota ini mengingat kami seperti dalam lukisan itu: utuh.", "The city hall. My family's painting still hangs inside. I can't bear to go in. Let this city remember us as we are in that painting: whole."]],
+        ["sekar", ["Terima kasih sudah menemaniku, Kisanak. Sekarang aku bisa berpamitan pada kotaku dengan layak.", "Thank you for walking with me, Kisanak. Now I can say a proper goodbye to my city."]],
+      ] },
+    ],
+    tujuan: "Temani Sekar menyusuri Kota Mati",
+    teks: [
+      ["narasi", "Sekar berdiri lama di depan tangga balai kota. Ujung selendangnya bergerak pelan, padahal tak ada angin."],
+      ["narasi", "Lalu, dari setiap lorong dan reruntuhan, terdengar bunyi tulang berderak. Satu, dua, lalu puluhan. Seluruh kota seakan bangun dari tidurnya."],
+      ["sekar", "Selamat tinggal, kotaku. Maaf, aku pulang membawa tombak, bukan obor pawai."],
+    ],
+    hadiah: { exp: 1200, gold: 150, potion: 1 },
+    en: { bab: "Chapter 10 · King Kalamurka", judul: "Sekar's Promise", tujuan: "Walk with Sekar through the Dead City",
+      teks: [
+        "Sekar stands for a long time before the city hall steps. The end of her shawl stirs gently, though there is no wind.",
+        "Then, from every alley and ruin, comes the sound of rattling bones. One, two, then dozens. The whole city seems to be waking from its sleep.",
+        "Goodbye, my city. Forgive me for coming home carrying a spear, not a parade torch.",
+      ] } },
   { bab: "Bab 10 · Prabu Kalamurka", ep: 7, judul: "Janji Sekar", tipe: "kill", target: "jerangkong", need: 7,
     tujuan: "Kalahkan 7 Jerangkong yang bangkit lagi di Kota Mati",
     teks: [
@@ -421,3 +456,112 @@ const CERITA_BAB10 = [
         "The mist is gone, the shadow sleeps, and the archipelago breathes easy again. Your adventure ends here... for now. THE END.",
       ] } },
 ];
+
+// Cutscene & pertanyaan tambahan Bab 10 (digabung di cerita/arc1-tambahan.js).
+// Kunci sama seperti adegan.js / tanya.js: "akhir<n>", "b<n>e<m>:<tipe>", "b<n>e<m>:<npc>".
+const ADEGAN_BAB10 = {
+  "b10e4:bos": [
+    { aktor: "sekar", di: [1.5, 0] },
+    { emosi: "sekar", ikon: "…" },
+    { narasi: ["Sekar berlutut di samping debu cahaya itu. Tangannya yang tembus pandang mencoba meraupnya, tetapi debu itu lolos di sela jarinya.", "Sekar kneels beside the glowing dust. Her translucent hands try to gather it, but it slips through her fingers."] },
+    { kata: "sekar", teks: ["Paman Arya Seta yang mengajariku naik kuda. Setiap kali aku jatuh, ia pura-pura ikut jatuh, supaya aku tidak malu.", "Uncle Arya Seta taught me to ride. Every time I fell, he pretended to fall too, so I wouldn't feel ashamed."] },
+    { kata: "sekar", teks: ["Ia satu-satunya yang diam-diam membangkang Ayah demi aku. Tapi sumpahnya pada Ayah tetap ia pegang sampai akhir. Begitulah Paman.", "He was the only one who secretly defied Father for my sake. Yet he kept his oath to Father to the very end. That was Uncle."] },
+    { guncang: 0.4 }, { kilat: true },
+    { kata: "kalamurka", teks: ["Arya Seta... panglimaku yang paling setia. Kau membunuhnya, bocah.", "Arya Seta... my most loyal commander. You killed him, boy."] },
+    { hadap: "sekar", ke: "pemain" },
+    { kata: "sekar", teks: ["Tidak, Ayah. Kaulah yang membunuhnya. Lima ratus tahun lalu, saat kau menyuruhnya berjaga dan tak pernah menyuruhnya pulang.", "No, Father. You killed him. Five hundred years ago, when you ordered him to stand guard and never told him to go home."] },
+    { emosi: "pemain", ikon: "!" },
+    { kata: "hero", teks: ["Ayo, Sekar. Kita turun dulu ke perkemahan dan bersiap. Paman Arya Seta pantas diceritakan pada Ki Cahya.", "Come, Sekar. Let's go down to the camp first and prepare. Uncle Arya Seta deserves to be remembered by Ki Cahya."] },
+    { hapus: "sekar" },
+  ],
+  "b10e7:bicara": [
+    { gelap: 0.4, lama: 0.8 },
+    { narasi: ["Malam di perkemahan sunyi. Lintang tertidur memeluk karung dagangannya, dan Ki Cahya menambahkan kayu ke api tanpa suara.", "Night at the camp is quiet. Lintang has fallen asleep hugging his sack of wares, and Ki Cahya feeds the fire without a sound."] },
+    { aktor: "sekar", di: [1.5, 0] },
+    { hadap: "sekar", ke: "pemain" },
+    { kata: "sekar", teks: ["Kisanak. Ceritakan padaku tentang matahari. Bukan yang ada di dongeng Ki Cahya. Matahari yang kau lihat setiap pagi.", "Kisanak. Tell me about the sun. Not the one in Ki Cahya's stories. The sun you see every morning."] },
+    { kata: "hero", teks: ["Di Wanasari, ia muncul dari balik bukit timur. Mula-mula merah, lalu jingga, lalu kuning. Ayam berkokok, dan Mbok penjual jamu sudah berteriak menawarkan dagangannya.", "In Wanasari, it rises from behind the eastern hills. First red, then orange, then yellow. Roosters crow, and the jamu seller is already shouting out her wares."] },
+    { kata: "sekar", teks: ["Hihi. Kedengarannya berisik.", "Hehe. Sounds noisy."] },
+    { kata: "hero", teks: ["Sangat. Tapi itu berisik yang menyenangkan. Berisik yang berarti semua orang masih hidup.", "Very. But it's a happy kind of noise. The kind that means everyone is still alive."] },
+    { emosi: "sekar", ikon: "♥" },
+    { kata: "sekar", teks: ["Kalau besok aku tidak kembali... ingatlah namaku, ya. Sekar. Bukan Putri Sekar Kedaton. Cukup Sekar.", "If I don't come back tomorrow... remember my name, all right? Sekar. Not Princess Sekar Kedaton. Just Sekar."] },
+    { kata: "hero", teks: ["Aku akan mengingatnya. Dan akan kuceritakan pada semua orang.", "I'll remember it. And I'll tell everyone."] },
+    { gelap: 0, lama: 0.8 },
+    { hapus: "sekar" },
+  ],
+  "b10e9:bos": [
+    { gelap: 0.6, lama: 1 },
+    { narasi: ["Balairung itu sunyi. Tak ada lagi asap, tak ada lagi bisikan. Hanya sebongkah batu putih yang berpendar pelan, seperti sedang bernapas.", "The hall falls silent. No more smoke, no more whispers. Only a block of white stone glowing softly, as if it were breathing."] },
+    { gelap: 0, lama: 1 },
+    { emosi: "pemain", ikon: "…" },
+    { kata: "hero", teks: ["Sekar...?", "Sekar...?"] },
+    { tunggu: 1 },
+    { narasi: ["Lalu, dari dalam batu itu, terdengar sesuatu. Mula-mula pelan, lalu makin keras: tawa seorang lelaki. Lepas, dalam, dan hangat, menggema ke seluruh balairung.", "Then, from inside the stone, comes a sound. Soft at first, then louder: a man's laughter. Free, deep, and warm, echoing through the whole hall."] },
+    { guncang: 0.3 },
+    { narasi: ["Di sela tawa itu terdengar cekikik seorang anak perempuan. Dan entah dari mana, sekawanan burung kecil terbang dari balik pilar-pilar hitam, mengepak riang ke arah langit.", "Between the laughter comes the giggle of a little girl. And from nowhere, a flock of small birds bursts from behind the black pillars, flapping happily toward the sky."] },
+    { kata: "sekar", teks: ["Kau dengar itu, Kisanak? Itu tawa Ayah. Yang asli. Ayahku sudah pulang.", "Do you hear that, Kisanak? That's Father's laugh. The real one. My father has come home."] },
+    { emosi: "pemain", ikon: "♥" },
+    { kata: "hero", teks: ["Aku dengar, Sekar. Keras sekali, persis katamu. Sampai burung-burung beterbangan.", "I hear it, Sekar. So loud, just like you said. Loud enough to send the birds flying."] },
+    { kata: "kalamurka", teks: ["Terima kasih, Nak. Kau mengembalikan putriku padaku... dan mengembalikan aku pada putriku.", "Thank you, child. You gave my daughter back to me... and gave me back to my daughter."] },
+    { kata: "sekar", teks: ["Sekarang pulanglah, Kawan. Banyak sekali orang yang menunggumu di bawah matahari.", "Now go home, friend. So many people are waiting for you under the sun."] },
+    { tunggu: 0.8 },
+    { narasi: ["Tawa itu memudar perlahan, berganti senandung lirih, seperti seorang ayah meninabobokan anaknya. Batu putih itu berhenti berpendar, diam dan tenang, seperti orang yang tidur nyenyak.", "The laughter slowly fades into a soft humming, like a father singing his child to sleep. The white stone stops glowing, still and peaceful, like someone sleeping soundly."] },
+    { narasi: ["Kau memungut mahkota hitam itu. Dingin, dan jauh lebih ringan dari yang kau kira, untuk benda yang pernah membuat seorang raja kehilangan segalanya.", "You pick up the black crown. Cold, and far lighter than you expected, for a thing that once made a king lose everything."] },
+  ],
+};
+const TANYA_BAB10 = {
+  "b10e5:cahya": [
+    { tanya: ["Bagaimana para pendeta menempa tombak ini?", "How did the priests forge this spear?"], jawab: [
+      ["cahya", ["Kata dongeng, saat sang naga ditikam, cahaya jantungnya memancar menembus langit. Para pendeta istana yang menentang sang prabu menangkap secercah sinar itu dengan cermin perunggu.", "The tale says that when the dragon was stabbed, the light of its heart shot through the sky. The palace priests who opposed the king caught a sliver of that light with a bronze mirror."]],
+      ["cahya", ["Mereka menempanya semalaman sambil menangis, karena tahu tombak itu kelak akan diarahkan pada raja mereka sendiri. Senjata yang lahir dari air mata, Nak. Pakailah dengan hati-hati.", "They forged it all night, weeping, knowing that one day it would be pointed at their own king. A weapon born of tears, child. Use it carefully."]],
+    ] },
+    { tanya: ["Ki tidak takut kalau aku gagal?", "Aren't you afraid I'll fail?"], jawab: [
+      ["cahya", ["Takut itu teman lama di negeri ini. Tapi kalau kau gagal, api ini tetap menyala, dan kami tetap menunggu orang berikutnya. Begitulah caranya bertahan.", "Fear is an old friend in this land. But if you fail, this fire keeps burning, and we keep waiting for the next one. That's how we endure."]],
+      ["cahya", ["Hanya saja... aku punya firasat kau tidak akan gagal. Orang yang berjalan bersama Sekar tidak pernah tersesat.", "Only... I have a feeling you won't fail. Those who walk beside Sekar never lose their way."]],
+    ] },
+  ],
+  "b10e5:lintang": [
+    { tanya: ["Kenapa kau memberi semuanya gratis?", "Why are you giving everything away for free?"], jawab: [
+      ["lintang", ["Hitung-hitungan dagang, Kak. Kalau Kakak kalah, tidak ada lagi pelanggan hidup. Kalau Kakak menang, Kakak akan cerita ke semua orang bahwa jamu Lintang yang menyelamatkan dunia. Untung besar!", "Business math, Kak. If you lose, there are no more living customers. If you win, you'll tell everyone that Lintang's jamu saved the world. Huge profit!"]],
+      ["lintang", ["...Lagi pula, Kakek dulu bilang, pedagang sejati tahu kapan harus berhenti menghitung. Mungkin sekarang waktunya.", "...Besides, Grandpa used to say a true trader knows when to stop counting. Maybe now's the time."]],
+    ] },
+  ],
+  "b10e7:sekar": [
+    { tanya: ["Apa yang terjadi pada ibumu?", "What happened to your mother?"], jawab: [
+      ["sekar", ["Ibu ikut terseret ke negeri ini bersama kami. Tapi ia tidak bertahan lama. Ia layu seperti bunga yang dijauhkan dari matahari.", "Mother was dragged into this land with us. But she didn't last long. She wilted like a flower kept from the sun."]],
+      ["sekar", ["Sebelum pergi, ia menggenggam tanganku dan berkata: 'Jangan benci ayahmu. Jaga dia, sampai ia ingat jalan pulang.' Lima ratus tahun aku mencoba menepati janji itu.", "Before she passed, she held my hand and said: 'Don't hate your father. Watch over him, until he remembers the way home.' For five hundred years I've tried to keep that promise."]],
+    ] },
+    { tanya: ["Kau yakin tidak ada cara lain?", "Are you sure there's no other way?"], jawab: [
+      ["sekar", ["Aku sudah mencari lima ratus tahun, Kisanak. Kalau ada cara lain, aku pasti sudah menemukannya.", "I've searched for five hundred years, Kisanak. If there were another way, I'd have found it by now."]],
+      ["sekar", ["Jangan sedih. Ini bukan hukuman. Aku yang memilihnya. Dan pilihan yang dibuat dengan sayang tidak pernah terasa berat.", "Don't be sad. This isn't a punishment. I chose it. And a choice made out of love never feels heavy."]],
+    ] },
+  ],
+  "b10e10:cahya": [
+    { tanya: ["Apa yang akan Ki lakukan sekarang?", "What will you do now, Ki?"], jawab: [
+      ["cahya", ["Tidur. Tidur yang lama sekali, tanpa takut api ini padam. Sudah bertahun-tahun aku tidak tidur lebih dari dua jam.", "Sleep. A very long sleep, without fearing this fire will go out. It's been years since I slept more than two hours."]],
+      ["cahya", ["Setelah itu, mungkin aku akan menanam melati di sekeliling api ini. Kurasa dulu tempat ini memang taman seseorang.", "After that, maybe I'll plant jasmine all around this fire. I believe this place was once someone's garden."]],
+    ] },
+    { tanya: ["Apakah para penyintas akan pulang lewat gerbang?", "Will the survivors go home through the gate?"], jawab: [
+      ["cahya", ["Sebagian, ya. Ada yang masih punya cucu di Wanasari, mungkin. Tapi banyak yang lahir di sini, seperti Lintang. Bagi mereka, inilah rumah.", "Some, yes. Some may still have grandchildren in Wanasari. But many were born here, like Lintang. For them, this is home."]],
+      ["cahya", ["Dan rumah yang baru saja mendapat matahari tidak boleh ditinggalkan, Nak. Sekarang justru saatnya membangun.", "And a home that has only just gotten its sun must not be abandoned, child. Now is the time to build."]],
+    ] },
+  ],
+  "b10e10:juru": [
+    { tanya: ["Mbah akan tetap menjaga makam?", "Will you keep guarding the tomb, Mbah?"], jawab: [
+      ["juru", ["Tentu, Le. Tapi sekarang Mbah menjaga kenangan, bukan kutukan. Itu jauh lebih ringan. Sapunya sama, tapi rasanya beda.", "Of course, lad. But now I guard a memory, not a curse. That's far lighter. Same broom, but it feels different."]],
+    ] },
+    { tanya: ["Mbah yakin aku akan kembali?", "Were you sure I'd come back?"], jawab: [
+      ["juru", ["Tidak. Mbah cuma berdoa setiap subuh. Dan setiap pagi Mbah menyeduh kopi dua gelas. Satu untuk Mbah, satu untukmu, kalau-kalau kau keluar dari gerbang itu.", "No. I just prayed every dawn. And every morning I brewed two cups of coffee. One for me, one for you, in case you came out of that gate."]],
+      ["juru", ["Kopimu dingin terus, Le. Mbah yang menghabiskannya. Perut Mbah sampai kembung. Jadi besok kau harus minum yang panas, ya.", "Your coffee kept going cold, lad. I drank it all myself. My belly's bloated. So tomorrow you must drink a hot one, all right?"]],
+    ] },
+  ],
+  "b10e10:resi": [
+    { tanya: ["Apakah Resi tahu sejak awal aku akan sampai sejauh ini?", "Did you know from the start I'd come this far?"], jawab: [
+      ["resi", ["Tidak, Nak. Saat kau datang tersesat di kabut, aku cuma melihat anak muda yang lapar dan kebingungan.", "No, child. When you came wandering lost in the mist, I only saw a hungry, confused young one."]],
+      ["resi", ["Tapi kau tidak pernah berhenti berjalan. Itu yang tidak bisa diajarkan oleh resi mana pun. Aku cuma beruntung sempat menunjuk arahnya.", "But you never stopped walking. That's something no sage can teach. I was just lucky enough to point the way."]],
+    ] },
+    { tanya: ["Apa yang akan Resi lakukan sekarang?", "What will you do now, Resi?"], jawab: [
+      ["resi", ["Kembali bertapa, mungkin. Atau mungkin naik Tangga Pelangi untuk membalas kiriman jambu Sukma. Dengan pisang. Pisang yang sangat matang. Hohoho.", "Return to meditation, perhaps. Or maybe climb the Rainbow Stairs to repay Sukma's guavas. With bananas. Very ripe bananas. Hohoho."]],
+    ] },
+  ],
+};

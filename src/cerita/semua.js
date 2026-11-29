@@ -16,6 +16,7 @@
 //   hadiah = { gold, exp, potion, item }. buka = kunci gerbang yang dibuka (kapal, kuil, pelangi).
 //   en = terjemahan Inggris { bab, judul, tujuan, teks: [kalimat saja] }.
 //   lama = nomor langkah di versi cerita lama (untuk memindahkan simpanan lama).
+//   baru: true = langkah tambahan setelah cerita versi 2 (simpanan v2 dipindah lewat nomor v2).
 // Langkah terakhir selesai = layar TAMAT.
 // =====================================================================
 "use strict";
@@ -25,5 +26,8 @@ const CERITA = [...CERITA_BAB1, ...CERITA_BAB2, ...CERITA_BAB3, ...CERITA_BAB4, 
   // arc 2 "Benang Sepi" (bab 11-20); simpanan yang sudah tamat bab 10 langsung lanjut ke bab 11
   ...CERITA_BAB11, ...CERITA_BAB12, ...CERITA_BAB13, ...CERITA_BAB14, ...CERITA_BAB15,
   ...CERITA_BAB16, ...CERITA_BAB17, ...CERITA_BAB18, ...CERITA_BAB19, ...CERITA_BAB20];
+// Nomor tetap tiap langkah di cerita versi 2 (sebelum langkah tambahan `baru: true` disisipkan).
+// Dipakai migrasiCerita() (23-cerita.js) supaya simpanan lama tetap di langkah yang sama.
+{ let k = 0; for (const c of CERITA) if (!c.baru) c.v2 = k++; }
 // langkah pertama arc 2 = akhir cerita pertama ("Kabut dari Gunung Geni")
 const AKHIR_ARC1 = CERITA.findIndex((l) => l.bab.startsWith("Bab 11"));
