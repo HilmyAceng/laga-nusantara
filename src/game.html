@@ -280,6 +280,7 @@
         <div class="menu">
           <button class="go" id="btnResume" type="button" data-t="h.lanjut">Lanjut</button>
           <button class="go alt" type="button" data-go="gameplay" data-t="h.gameplay">Gameplay</button>
+          <button class="go alt" type="button" id="btnKeWindah" data-t="gk.menu">Ganti Karakter</button>
           <button class="go alt" type="button" data-go="settings" data-t="h.pengaturan">Pengaturan</button>
           <button class="go alt" type="button" id="btnMasukan" data-t="h.masukan">Kirim Masukan</button>
           <button class="go alt" type="button" data-go="credit" data-t="h.credit">Credit</button>
@@ -547,6 +548,22 @@
   </div>
 
   <!-- Tantangan bos di cermin gaib (js/34-tantangan-bos.js) -->
+  <!-- ganti karakter lewat NPC Windah (js/99zx-ganti-kelas.js) -->
+  <div class="overlay" id="gantiBox" hidden>
+    <div class="panel gk-panel">
+      <div class="head">
+        <div>
+          <p class="eyebrow" data-t="gk.eyebrow">Windah · Ganti Karakter</p>
+          <h1 data-t="gk.judul">Pilih jalan pendekarmu</h1>
+        </div>
+        <button class="icon-btn" id="btnGantiKelasTutup" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <p class="misi-lead" data-t="gk.lead"></p>
+      <div class="heroes gk-heroes" id="gkHeroes"></div>
+      <div class="row"><button class="go" id="btnGantiKelas" type="button" disabled></button></div>
+    </div>
+  </div>
+
   <div class="overlay" id="tantangBox" hidden>
     <div class="panel misi-panel">
       <div class="head">
@@ -812,6 +829,7 @@
 <script src="js/99zl-langkah-gerak.js"></script>
 <script src="js/99zm-bantuan-bos.js"></script>
 <script src="js/99zw-npc-tunggal.js"></script>
+<script src="js/99zx-ganti-kelas.js"></script>
 <script src="js/99zn-jimat-legenda-baru.js"></script>
 <script src="js/99zp-arc2-lain.js"></script>
 <script src="js/99zr-rupa-gerbang.js"></script>
