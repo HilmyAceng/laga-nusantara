@@ -20,6 +20,41 @@ function openDialog(name, text, actions) {
 }
 function closeDialog() { if (mode === "dialog") { mode = "play"; showUI(); } }
 
+// ---------- Menu gabung: tanpa "Urusan lain" bertingkat ----------
+// Beberapa lapis bicara NPC (ajak bertualang, kisah lama, tanya debuff Pak Joko, ...) dulu
+// masing-masing membuka menu sendiri dengan tombol "Urusan lain". Sekarang lapis itu cukup
+// MENITIPKAN pilihannya lalu langsung lanjut ke lapis berikutnya; dialog berikutnya yang terbuka
+// menampilkan semua titipan di atas pilihannya sendiri. Kalau tidak ada dialog berikutnya,
+// dibuat menu sendiri berisi titipan + Tutup.
+let opsiTitipan = null;
+function titipOpsi(npc, opsi, lanjut) {
+  const luar = !opsiTitipan;
+  if (luar) opsiTitipan = [];
+  opsiTitipan.push(...opsi);
+  try { lanjut(); }
+  finally {
+    if (luar) {
+      const sisa = opsiTitipan; opsiTitipan = null;
+      // tidak ada dialog pilihan yang terbuka (dan bukan sedang percakapan cerita) → menu sendiri
+      if (sisa && sisa.length && mode !== "dialog") openDialog(npc.name, t("dlg.sapaUmum"), [...sisa, { label: t("dlg.tutup"), run: closeDialog }]);
+    }
+  }
+}
+{
+  const asli = openDialog;
+  openDialog = function (name, text, actions) {
+    if (opsiTitipan && opsiTitipan.length) {
+      const titip = opsiTitipan; opsiTitipan = [];   // dipakai sekali
+      // lapis yang terpanggil dua kali (mis. lewat talk(npc, true)) jangan menggandakan pilihan
+      const label = new Set();
+      actions = [...titip, ...actions].filter((a) => !label.has(a.label) && label.add(a.label));
+      const tutup = new Set([t("dlg.tutup"), t("dlg.nanti")]);
+      if (!actions.some((a) => a.run === closeDialog || tutup.has(a.label))) actions.push({ label: t("dlg.tutup"), run: closeDialog });
+    }
+    return asli(name, text, actions);
+  };
+}
+
 // Bisa diajak bicara? (NPC "diam" belum bisa; cermin tidak bisa disentuh saat bos sedang ada)
 function bisaBicara(n) {
   if (n.diam) return false;

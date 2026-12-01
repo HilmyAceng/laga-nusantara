@@ -63,10 +63,7 @@ function kisahBicara(npc, lanjutAsli) {
   // kisah baru
   const baru = KISAH.find((k) => k.npc === npc.id && kisahTersedia(k));
   if (baru) {
-    openDialog(npc.name, Lx(["Nak, ada kisah lama yang ingin kuceritakan. Kau punya waktu?", "Child, there's an old tale I'd like to tell you. Do you have time?"]), [
-      { label: "📜 " + Lx(["Dengarkan kisahnya", "Hear the tale"]), primary: true, run: () => { closeDialog(); mulaiKisah(baru); } },
-      { label: Lx(["Urusan lain", "Something else"]), run: () => { closeDialog(); lanjutAsli(); } },
-    ]);
+    titipOpsi(npc, [{ label: "📜 " + Lx(["Dengarkan kisah lama", "Hear an old tale"]), run: () => { closeDialog(); mulaiKisah(baru); } }], lanjutAsli);
     return true;
   }
   return false;

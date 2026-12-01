@@ -9,10 +9,8 @@
 // NPC yang punya menu tanya-jawab sebelum urusan misi/toko/obrolan
 const NPC_INFO = {
   joko(npc) {
-    openDialog(npc.name, t("joko.sapa"), [
-      { label: t("joko.tanya"), primary: true, run: () => jelaskanDebuff(npc) },
-      { label: t("joko.lain"), run: () => { closeDialog(); talk(npc, true); } },
-    ]);
+    // pilihan tanya digabung dengan urusan lain (misi, obrolan) dalam satu menu (12-dialog.js: titipOpsi)
+    titipOpsi(npc, [{ label: "❔ " + t("joko.tanya"), run: () => jelaskanDebuff(npc) }], () => talk(npc, true));
   },
 };
 // Monster yang memberi debuff jenis j (nama, dipisah koma)

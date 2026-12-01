@@ -113,7 +113,7 @@ const TEKS = {
     "fs.tidakBisa": "Browser ini belum mendukung layar penuh. Di iPhone, pasang game lewat Bagikan › Tambahkan ke Layar Utama agar tampil penuh.",
     "fs.ketuk": "Ketuk layar sekali untuk masuk layar penuh lagi.",
     // cerita utama, misi sampingan, teka-teki
-    "joko.sapa": "Ada yang bisa Bapak bantu, Nak?", "joko.tanya": "Tanya soal debuff", "joko.lain": "Urusan lain",
+    "dlg.sapaUmum": "Ada yang bisa kubantu?", "joko.sapa": "Ada yang bisa Bapak bantu, Nak?", "joko.tanya": "Tanya soal debuff", "joko.lain": "Urusan lain",
     "joko.pembuka": "Makhluk-makhluk berkabut bisa meninggalkan penyakit di tubuhmu. Dengarkan baik-baik, ada lima macam.",
     "joko.dari": "Biasanya dari: {daftar}.",
     "joko.penutup": "Semuanya hilang sendiri setelah beberapa detik, atau langsung sembuh di zona aman dekat mesin teleport. Mau jamu penawar? Bantu Bapak cari daun sambiloto.",
@@ -300,7 +300,7 @@ const TEKS = {
     "fs.aplikasi": "The game is running as an installed app, so it is already full screen.",
     "fs.tidakBisa": "This browser does not support full screen yet. On iPhone, install the game via Share › Add to Home Screen to play full screen.",
     "fs.ketuk": "Tap the screen once to go full screen again.",
-    "joko.sapa": "Anything I can help you with, child?", "joko.tanya": "Ask about debuffs", "joko.lain": "Something else",
+    "dlg.sapaUmum": "Anything I can help with?", "joko.sapa": "Anything I can help you with, child?", "joko.tanya": "Ask about debuffs", "joko.lain": "Something else",
     "joko.pembuka": "Mist creatures can leave ailments in your body. Listen closely, there are five kinds.",
     "joko.dari": "Usually from: {daftar}.",
     "joko.penutup": "They all wear off after a few seconds, or are cured at once in a safe zone near a teleport beacon. Want antidote jamu? Help me find sambiloto leaves.",

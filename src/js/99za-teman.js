@@ -100,15 +100,14 @@ function pulangkanTeman() {
     }
     const T0 = TEMAN[npc.id];
     if (T0 && !npc.kind && S && T0.syarat() && dataTeman() !== npc.id && !ceritaPerluNpc(npc.id)) {
-      return openDialog(npc.name, Lx(["Ada yang bisa kubantu?", "Anything I can help with?"]), [
-        { label: "🤝 " + Lx(["Ajak bertualang", "Invite to adventure"]), primary: true, run: () => {
+      return titipOpsi(npc, [
+        { label: "🤝 " + Lx(["Ajak bertualang", "Invite to adventure"]), run: () => {
           openDialog(npc.name, Lx(T0.ajak) + (dataTeman() ? Lx([` (${npcById(dataTeman()).name} akan pulang.)`, ` (${npcById(dataTeman()).name} will head home.)`]) : ""), [
             { label: Lx(["Ayo berangkat!", "Let's go!"]), primary: true, run: () => { closeDialog(); if (dataTeman()) pulangkanTeman(); ajakTeman(npc.id); } },
             { label: t("dlg.nanti"), run: closeDialog },
           ]);
         } },
-        { label: Lx(["Urusan lain", "Something else"]), run: () => { closeDialog(); asli(npc, lewat); } },
-      ]);
+      ], () => asli(npc, lewat));
     }
     return asli(npc, lewat);
   };

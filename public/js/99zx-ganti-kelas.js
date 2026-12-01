@@ -56,7 +56,7 @@ Object.assign(TEKS.en, {
 });
 
 // ---------- NPC Windah ----------
-NPC_DATA.push({ id: GANTI_KELAS.npc, name: "Windah", area: "desa", x: 15.5 * T, y: 10.4 * T, color: "#3b3f8f", accent: "#ff9f43", hair: "#1f1a24", face: Math.PI / 2, diam: true,
+NPC_DATA.push({ id: GANTI_KELAS.npc, name: "Windah", area: "desa", x: 15.5 * T, y: 10.4 * T, color: "#3b3f8f", accent: "#ff9f43", hair: "#1f1a24", face: Math.PI / 2,
   obrolan: ["Hehe, semua jalan pendekar sudah kucoba. Golok, panah, palu, sihir... semuanya seru!", "Bosan dengan caramu bertarung? Datang saja padaku."],
   obrolanEn: ["Hehe, I've tried every warrior's path. Machete, bow, hammer, magic... all of them are fun!", "Bored of how you fight? Just come to me."] });
 
