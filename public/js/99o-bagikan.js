@@ -52,8 +52,12 @@ function buatKartu(m) {
   g.restore();
   // judul game
   g.textAlign = "center";
-  g.font = "700 120px Teko, sans-serif"; g.textAlign = "right"; g.fillStyle = "#f7efe3"; g.fillText("Laga", 430, 150);
-  g.textAlign = "left"; g.fillStyle = "#f4b942"; g.fillText("Nusantara", 452, 150); g.textAlign = "center";
+  // "Laga" + "Nusantara" diukur dulu supaya gabungannya tepat di tengah kartu
+  g.font = "700 120px Teko, sans-serif";
+  const jeda = 22, wLaga = g.measureText("Laga").width, wNus = g.measureText("Nusantara").width;
+  const xKiri = 540 - (wLaga + jeda + wNus) / 2;
+  g.textAlign = "left"; g.fillStyle = "#f7efe3"; g.fillText("Laga", xKiri, 150);
+  g.fillStyle = "#f4b942"; g.fillText("Nusantara", xKiri + wLaga + jeda, 150); g.textAlign = "center";
   g.font = "800 30px Nunito, sans-serif"; g.fillStyle = "rgba(247,239,227,0.75)";
   g.fillText(Lx(["Petualangan aksi bertema Nusantara", "An Indonesian-folklore action adventure"]), 540, 200);
   // momen
@@ -68,9 +72,12 @@ function buatKartu(m) {
   g.font = "800 38px Nunito, sans-serif"; g.fillStyle = "#f7efe3";
   g.fillText(`${C.name} · Lv ${S.lv}${gelar}`, 540, 975);
   // ajakan + tautan
-  g.fillStyle = "#e5484d"; roundRect(g, 250, 1000, 580, 56, 28); g.fill();
-  g.font = "800 28px Nunito, sans-serif"; g.fillStyle = "#fff";
-  g.fillText(Lx(["Main gratis: ", "Play free: "]) + "hilmyaceng.github.io/laga-nusantara", 540, 1038);
+  // pita merah selebar tulisannya (+ bantalan), tidak lebih sempit dari teks
+  const ajak = Lx(["Main gratis: ", "Play free: "]) + "hilmyaceng.github.io/laga-nusantara";
+  g.font = "800 28px Nunito, sans-serif";
+  const wPita = Math.min(1000, g.measureText(ajak).width + 64);
+  g.fillStyle = "#e5484d"; roundRect(g, 540 - wPita / 2, 1000, wPita, 56, 28); g.fill();
+  g.fillStyle = "#fff"; g.fillText(ajak, 540, 1038);
   return c;
 }
 

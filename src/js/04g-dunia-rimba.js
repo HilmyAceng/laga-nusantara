@@ -266,7 +266,7 @@ Object.assign(AREAS, {
       fillRect(0, 0, MW - 1, MH - 1, WALL);
       fillRect(1, 1, MW - 2, MH - 2, SALJU);
       fillRect(23, 35, 25, 35, SALJU);
-      fillRect(2, 19, MW - 3, 19, WALL); if (tekaBeres("kelirWayang")) fillRect(22, 19, 26, 19, SALJU);
+      fillRect(1, 19, MW - 2, 19, WALL); if (tekaBeres("kelirWayang")) fillRect(22, 19, 26, 19, SALJU);   // tembok penuh sampai tepi (dulu bolong di x=1 & x=46)
       fillRect(4, 1, MW - 5, 2, WALL);                       // tiang kelir
       for (const [x, y] of [[4, 6], [43, 6], [4, 15], [43, 15], [8, 28], [39, 28]]) setT(x, y, WALL);
     },

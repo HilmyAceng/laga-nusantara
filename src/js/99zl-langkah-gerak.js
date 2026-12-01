@@ -282,6 +282,19 @@ for (const l of CERITA) {
   buildArea = function (id) {
     asli(id);
     const lunak = new Set([TREE, ROCK, REED]);
-    for (const [x, y] of TITIK_GERAK[id] || []) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (lunak.has(tileAt(x + dx, y + dy))) setT(x + dx, y + dy, area.salju ? SALJU : area.sabana ? RUMPUT_KERING : G);
+    // Tembok/pagar buatan peta = deretan ≥3 petak padat lurus. Itu JANGAN dibersihkan
+    // (dulu titik jejak Bab 19 di [24,15] membolongi tembok Tugu Angin di Puncak).
+    const padat = (x, y) => SOLID.has(tileAt(x, y));
+    const deret = (x, y, ax, ay) => { let n = 1; for (let k = 1; k < 3 && padat(x + ax * k, y + ay * k); k++) n++; for (let k = 1; k < 3 && padat(x - ax * k, y - ay * k); k++) n++; return n; };
+    const bagianTembok = (x, y) => deret(x, y, 1, 0) >= 3 || deret(x, y, 0, 1) >= 3;
+    const ganti = area.salju ? SALJU : area.sabana ? RUMPUT_KERING : G;
+    const bersihkan = [];
+    for (const [x, y] of TITIK_GERAK[id] || []) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const tx = x + dx, ty = y + dy;
+      if (tx <= 0 || ty <= 0 || tx >= MW - 1 || ty >= MH - 1 || !lunak.has(tileAt(tx, ty))) continue;
+      if ((dx || dy) && bagianTembok(tx, ty)) continue;   // tetangga yang bagian tembok: biarkan
+      bersihkan.push([tx, ty]);
+    }
+    for (const [tx, ty] of bersihkan) setT(tx, ty, ganti);
   };
 }
