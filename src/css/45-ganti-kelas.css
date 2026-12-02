@@ -9,3 +9,9 @@
 #btnGantiKelas:disabled { opacity: 0.55; cursor: not-allowed; }
 .gk-panel .head { flex-wrap: nowrap; align-items: flex-start; gap: 10px; }
 @media (max-width: 640px) { .gk-panel h1 { font-size: 1.7rem; line-height: 1.05; } }
+#btnKeWindah.terkunci { opacity: 0.6; }
+/* surat Kotak: baris baru & tombol aksi (js/99r-kotak-pesan.js) */
+.kt-pesan p { white-space: pre-line; }
+.kt-pesan .kt-aksi { margin: 2px 0 8px; }
+/* tombol aksi di catatan pembaruan (js/99f-info.js) */
+.info-aksi { margin-top: 6px; }

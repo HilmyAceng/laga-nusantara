@@ -5,11 +5,13 @@
 //    (koin, serpih, jamu, kosmetik, gelar). Kaki popup: kolom Kode Hadiah (99s).
 //  - Tab lain didaftarkan fitur lain lewat daftarkanTabKotak({...}) (mis. Harian, 99t).
 // Fitur lain mengirim surat dengan kirimPesan({ id, dari, judul, isi, hadiah }).
-// Simpanan: S.pesan = [{ id, t, dari, judul, isi, hadiah, baca, klaim }]
+// Simpanan: S.pesan = [{ id, t, dari, judul, isi, hadiah, aksi, baca, klaim }]
 // =====================================================================
 "use strict";
 
 const TAB_KOTAK = [];
+// Tombol aksi di surat: p.aksi = { id, label: [id, en] }; fiturnya mendaftarkan AKSI_PESAN[id] = () => {...}
+const AKSI_PESAN = {};
 function daftarkanTabKotak(tab) { if (!TAB_KOTAK.some((x) => x.id === tab.id)) TAB_KOTAK.push(tab); }
 const dataPesan = () => (S.pesan = S.pesan || []);
 function kirimPesan(p) {
@@ -82,6 +84,7 @@ function isiTabPesan(el) {
     daftar.map((p) => `<div class="kt-pesan${p.baca ? "" : " baru"}${p.klaim ? " klaim" : ""}">
       <div class="kt-kepala"><b>${Lx(p.judul)}</b><small>${Lx(p.dari || ["Laga Nusantara", "Laga Nusantara"])} · ${tgl(p.t)}</small></div>
       <p>${Lx(p.isi)}</p>
+      ${p.aksi && AKSI_PESAN[p.aksi.id] ? `<button type="button" class="go alt kecil kt-aksi" data-aksi-pesan="${p.aksi.id}">${Lx(p.aksi.label)}</button>` : ""}
       ${p.hadiah ? `<div class="kt-hadiah"><span>${teksHadiahPesan(p.hadiah)}</span>${p.klaim ? `<em>✓ ${Lx(["Diklaim", "Claimed"])}</em>` : `<button type="button" class="go kecil" data-klaim="${p.id}">${Lx(["Klaim", "Claim"])}</button>`}</div>` : ""}
     </div>`).join("");
   // dibuka = dibaca
@@ -92,6 +95,8 @@ hudBtnKotak.addEventListener("click", () => bukaKotak());
 popKotak.el.addEventListener("click", (e) => {
   const tb = e.target.closest("[data-tab-kotak]");
   if (tb) { tabKotak = tb.dataset.tabKotak; sfx.click(); return isiKotak(); }
+  const ak = e.target.closest("[data-aksi-pesan]");
+  if (ak && AKSI_PESAN[ak.dataset.aksiPesan]) { sfx.click(); popKotak.tutup(); return AKSI_PESAN[ak.dataset.aksiPesan](); }
   const k = e.target.closest("[data-klaim]");
   if (k) { klaimPesan(dataPesan().find((p) => p.id === k.dataset.klaim)); return isiKotak(); }
   if (e.target.closest("[data-klaim-semua]")) {

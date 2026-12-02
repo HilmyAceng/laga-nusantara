@@ -14,7 +14,9 @@
 // =====================================================================
 "use strict";
 
-const GANTI_KELAS = { harga: 10000, npc: "windah" };
+const GANTI_KELAS = { harga: 10000, npc: "windah", lv: 50 };
+// syarat buka: Lv 50 DAN cerita pertama (Bab 10) sudah tamat
+const gantiTerbuka = () => !!S && S.lv >= GANTI_KELAS.lv && S.cerita.idx >= AKHIR_ARC1;
 
 Object.assign(TEKS.id, {
   "gk.menu": "Ganti Karakter",
@@ -34,6 +36,7 @@ Object.assign(TEKS.id, {
   "gk.misiPerintah": "Temui Windah di Desa Wanasari untuk mengganti karakter",
   "gk.toastCari": "Temui Windah di Desa Wanasari. Ikuti panah!",
   "gk.toastGanti": "Kini kau seorang {kelas}!",
+  "gk.terkunci": "Ganti Karakter terbuka di Lv {lv} setelah Bab 10 tamat.",
 });
 Object.assign(TEKS.en, {
   "gk.menu": "Change Character",
@@ -53,6 +56,7 @@ Object.assign(TEKS.en, {
   "gk.misiPerintah": "Meet Windah in Wanasari Village to change your character",
   "gk.toastCari": "Meet Windah in Wanasari Village. Follow the arrow!",
   "gk.toastGanti": "You are now a {kelas}!",
+  "gk.terkunci": "Change Character unlocks at Lv {lv} after finishing Chapter 10.",
 });
 
 // ---------- NPC Windah ----------
@@ -67,7 +71,7 @@ const pernahKelas = (id) => id === S.cls || !!(S.jurusKelas && S.jurusKelas[id])
 const fmtKoin = (n) => n.toLocaleString(bahasa === "en" ? "en-US" : "id-ID");
 
 function gantiKelas(cls) {
-  if (!S || !CLASSES[cls] || cls === S.cls) return false;
+  if (!S || !CLASSES[cls] || cls === S.cls || !gantiTerbuka()) return false;
   const maxHpLama = maxHp();   // dihitung sebelum kelas berganti
   const G = dataGanti(), harga = hargaGanti();
   if (S.gold < harga) return false;
@@ -160,6 +164,13 @@ $("btnGantiKelas").addEventListener("click", () => {
 // ---------- Bicara dengan Windah ----------
 function bicaraWindah(npc) {
   const G = dataGanti(); G.cari = false; refreshHud(true);
+  if (!gantiTerbuka()) {
+    const kurang = [];
+    if (S.lv < GANTI_KELAS.lv) kurang.push(Lx([`capai Lv ${GANTI_KELAS.lv} (sekarang Lv ${S.lv})`, `reach Lv ${GANTI_KELAS.lv} (now Lv ${S.lv})`]));
+    if (S.cerita.idx < AKHIR_ARC1) kurang.push(Lx(["tamatkan Bab 10", "finish Chapter 10"]));
+    return openDialog(npc.name, Lx(["Hehe, aku Windah. Aku bisa mengajarimu jalan pendekar lain, tapi kau harus menguasai jalanmu sendiri dulu. Kembalilah setelah kau ", "Hehe, I'm Windah. I can teach you another warrior's path, but you must master your own first. Come back once you "]) + kurang.join(Lx([" dan ", " and "])) + ".",
+      [{ label: t("dlg.tutup"), primary: true, run: closeDialog }]);
+  }
   const salam = G.kali
     ? ["Mau ganti jalan lagi? Boleh saja. Ongkosnya 10.000 koin, buat beli bakso. Hehe.", "Changing paths again? Sure. It's 10,000 coins, for meatballs. Hehe."]
     : ["Halo, pendekar! Aku Windah. Semua jalan pendekar sudah kucoba. Kalau kau ingin bertarung dengan cara lain, aku bisa membantumu.", "Hello, warrior! I'm Windah. I've tried every warrior's path. If you want to fight another way, I can help."];
@@ -173,7 +184,7 @@ function bicaraWindah(npc) {
   const talkAsli = talk;
   talk = function (npc, lewat) { if (npc.id === GANTI_KELAS.npc && !ceritaMauBicara(npc)) return bicaraWindah(npc); return talkAsli(npc, lewat); };
   const tandaAsli = tandaNpc;
-  tandaNpc = function (n) { if (n.id === GANTI_KELAS.npc && S && dataGanti().cari) return { mark: "!", warna: "#f4b942" }; return tandaAsli(n); };
+  tandaNpc = function (n) { if (n.id === GANTI_KELAS.npc && S && dataGanti().cari && gantiTerbuka()) return { mark: "!", warna: "#f4b942" }; return tandaAsli(n); };
 }
 // langkah cerita yang melibatkan Windah (belum ada) tetap didahulukan
 function ceritaMauBicara(npc) { const l = langkahCerita(); return !!(l && l.tipe === "bicara" && l.npc === npc.id); }
@@ -183,16 +194,21 @@ function ceritaMauBicara(npc) { const l = langkahCerita(); return !!(l && l.tipe
   const asli = daftarMisi;
   daftarMisi = function () {
     const d = asli();
-    if (S && S.gantiKelas && S.gantiKelas.cari) d.unshift({ id: "windah", jenis: t("gk.misiJenis"), judul: t("gk.misiJudul"), perintah: t("gk.misiPerintah"), hadiah: "", selesai: false, target: () => tempatNpc(GANTI_KELAS.npc) });
+    if (S && S.gantiKelas && S.gantiKelas.cari && gantiTerbuka()) d.unshift({ id: "windah", jenis: t("gk.misiJenis"), judul: t("gk.misiJudul"), perintah: t("gk.misiPerintah"), hadiah: "", selesai: false, target: () => tempatNpc(GANTI_KELAS.npc) });
     return d;
   };
 }
-$("btnKeWindah").addEventListener("click", () => {
+// tandai misi "Temui Windah" (dipakai tombol menu jeda & tombol di surat Kotak)
+function cariWindah() {
   if (!S) return;
+  if (!gantiTerbuka()) { sfx.hurt(); toast(t("gk.terkunci", { lv: GANTI_KELAS.lv }), true); return; }
   dataGanti().cari = true; S.lacak = "windah"; saveSoon();
-  togglePause(); showUI(); refreshHud(true);
+  if (mode !== "play") { mode = "play"; showUI(); }
+  refreshHud(true);
   toast(t("gk.toastCari"), true);
-});
+}
+$("btnKeWindah").addEventListener("click", () => { if (mode === "pause") togglePause(); cariWindah(); });   // menu ditutup dulu supaya toast terbaca
+AKSI_PESAN.keWindah = cariWindah;
 
 // ---------- Tampilkan / sembunyikan panel ----------
 {
@@ -200,3 +216,34 @@ $("btnKeWindah").addEventListener("click", () => {
   showUI = function () { asli(); $("gantiBox").hidden = mode !== "ganti"; };
 }
 addEventListener("keydown", (e) => { if (mode === "ganti" && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); tutupGantiKelas(); } }, true);
+
+// tombol menu tampak terkunci sampai syarat terpenuhi (tetap bisa diklik untuk melihat syaratnya)
+{
+  const asli = showUI;
+  showUI = function () { asli(); const b = $("btnKeWindah"); if (b && S) { b.classList.toggle("terkunci", !gantiTerbuka()); b.textContent = (gantiTerbuka() ? "" : "🔒 ") + t("gk.menu"); } };
+}
+
+// ---------- Catatan pembaruan di Info (ikon i) ----------
+// Item boleh punya elemen ke-3 { aksi, label }: tombol di catatan (lihat isiInfo di 99f-info.js).
+CATATAN_RILIS.unshift({
+  versi: "0.10.1-beta", tanggal: ["2 Desember 2026", "December 2, 2026"],
+  judul: ["Ganti Karakter & Cerita Lebih Kaya", "Change Character & Richer Story"],
+  baru: [
+    ["Ganti Karakter tanpa kehilangan progres: temui Windah di Desa Wanasari (atau Menu › Ganti Karakter). Terbuka di Lv 50 setelah Bab 10 tamat. Ganti pertama gratis, selanjutnya 10.000 koin. Level, koin, barang, cerita, jimat, dan kosmetik tetap; jurus dan Jalan Jurus tersimpan untuk tiap kelas.",
+      "Change Character without losing progress: meet Windah in Wanasari Village (or Menu › Change Character). Unlocks at Lv 50 after finishing Chapter 10. The first change is free, then 10,000 coins. Level, coins, items, story, charms, and cosmetics stay; skills and Skill Path are saved per class.",
+      { aksi: "keWindah", label: ["📍 Temui Windah", "📍 Meet Windah"] }],
+    ["Bab 1–10 lebih kaya: setiap bos punya cutscene setelah dikalahkan, ada cutscene di tengah bab, pertanyaan tambahan di dialog penting, dan satu misi bergerak baru per bab (memandu, membuntuti, mengikuti jejak).",
+      "Chapters 1–10 are richer: every boss has a cutscene after defeat, there are mid-chapter cutscenes, follow-up questions in key dialogues, and one new moving quest per chapter (guiding, tailing, tracking)."],
+  ],
+  ubah: [
+    ["Teks percakapan di cutscene kini menunggu kamu mengetuk untuk lanjut, jadi tidak ada yang terlewat.", "Cutscene dialogue now waits for your tap to continue, so you never miss a line."],
+    ["Menu bicara NPC kini satu menu berisi semua pilihan (ajak bertualang, kisah lama, tanya debuff, misi), tanpa \"Urusan lain\" bertingkat.", "NPC talk menus now show every option in one menu (invite, old tales, debuff questions, quests), without nested \"Something else\"."],
+    ["Sosok yang dibuntuti kini menunggu sampai kamu cukup dekat sebelum mulai berjalan.", "Figures you tail now wait until you're close enough before they start walking."],
+    ["Kartu Bagikan: judul game tepat di tengah dan pita tautan selebar tulisannya.", "Share card: the game title is centered and the link ribbon fits its text."],
+  ],
+  baik: [
+    ["Tembok di Kelir Beku dan tembok Tugu Angin di Puncak Salju Abadi tidak lagi bolong, jadi teka-tekinya tidak bisa dilewati.", "The walls at the Frozen Screen and the Wind Monument wall at Everlasting Snow Peak no longer have gaps, so their puzzles can't be skipped."],
+    ["NPC tidak lagi tampil ganda saat memandu jalan, di cutscene, atau saat ikut bertarung (mis. Pak Tenggo di Gua Es Bernyanyi).", "NPCs no longer appear twice while guiding, in cutscenes, or when fighting alongside you (e.g. Pak Tenggo in the Singing Ice Cave)."],
+  ],
+});
+hudInfo();

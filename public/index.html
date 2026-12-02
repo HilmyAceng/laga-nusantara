@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hilmyaceng.github.io/laga-nusantara/icons/og.jpg">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}[hidden]{display:none!important}</style>
-<script>window.LAGA_BUILD="20261201215932";</script>
+<script>window.LAGA_BUILD="20261202083301";</script>
 </head><body>
 <title>Laga Nusantara</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -876,6 +876,12 @@ h1 span { color: var(--gold); }
 #btnGantiKelas:disabled { opacity: 0.55; cursor: not-allowed; }
 .gk-panel .head { flex-wrap: nowrap; align-items: flex-start; gap: 10px; }
 @media (max-width: 640px) { .gk-panel h1 { font-size: 1.7rem; line-height: 1.05; } }
+#btnKeWindah.terkunci { opacity: 0.6; }
+/* surat Kotak: baris baru & tombol aksi (js/99r-kotak-pesan.js) */
+.kt-pesan p { white-space: pre-line; }
+.kt-pesan .kt-aksi { margin: 2px 0 8px; }
+/* tombol aksi di catatan pembaruan (js/99f-info.js) */
+.info-aksi { margin-top: 6px; }
 </style>
 
 <!-- LAYAR MUAT: tampil seketika, bar maju tiap script game termuat (data-jumlah diisi build.sh). Sisanya: js/99zd-layar-muat.js -->
@@ -1701,14 +1707,14 @@ h1 span { color: var(--gold); }
 <script src="js/99zk-npc-hidup.js"></script>
 <script src="js/99zl-langkah-gerak.js"></script>
 <script src="js/99zm-bantuan-bos.js"></script>
-<script src="js/99zw-npc-tunggal.js"></script>
-<script src="js/99zx-ganti-kelas.js"></script>
 <script src="js/99zn-jimat-legenda-baru.js"></script>
 <script src="js/99zp-arc2-lain.js"></script>
 <script src="js/99zr-rupa-gerbang.js"></script>
 <script src="js/99zs-tanda-interaksi.js"></script>
 <script src="js/99zt-cuaca-cerita.js"></script>
 <script src="js/99zu-cuaca-acak.js"></script>
+<script src="js/99zw-npc-tunggal.js"></script>
+<script src="js/99zx-ganti-kelas.js"></script>
 <script src="js/100-main.js"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 </body></html>

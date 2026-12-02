@@ -130,12 +130,15 @@ function tutupInfo() {
   $("infoBox").hidden = true;
   if (mode === "info") { mode = "play"; showUI(); }
 }
+// tombol di catatan: item [id, en, { aksi, label }] → AKSI_PESAN[aksi] (99r-kotak-pesan.js)
+const tombolAksiInfo = (a) => (a && typeof AKSI_PESAN !== "undefined" && AKSI_PESAN[a.aksi]
+  ? `<br><button type="button" class="go alt kecil info-aksi" data-aksi-info="${a.aksi}">${Lx(a.label)}</button>` : "");
 function isiInfo() {
   $("infoDaftar").innerHTML = CATATAN_RILIS.map((c, i) => `<button type="button" class="ev-item ${i === infoPilih ? "pilih" : ""}" data-info="${i}">
     <b>v${c.versi}</b><small>${Lx(c.judul)}</small></button>`).join("");
   const c = CATATAN_RILIS[infoPilih];
   const bagian = (kunci, kelas, label) => c[kunci] && c[kunci].length
-    ? `<h4><span class="info-label ${kelas}">${Lx(label)}</span></h4><ul>${c[kunci].map((x) => `<li>${Lx(x)}</li>`).join("")}</ul>` : "";
+    ? `<h4><span class="info-label ${kelas}">${Lx(label)}</span></h4><ul>${c[kunci].map((x) => `<li>${Lx(x)}${tombolAksiInfo(x[2])}</li>`).join("")}</ul>` : "";
   $("infoDetail").innerHTML = `<h3>v${c.versi} · ${Lx(c.judul)}</h3><p class="info-tgl">${Lx(c.tanggal)}</p>
     ${bagian("baru", "baru", ["Baru", "New"])}${bagian("ubah", "ubah", ["Perubahan", "Changes"])}${bagian("baik", "baik", ["Perbaikan", "Fixes"])}`;
   $("infoDetail").scrollTop = 0;
@@ -143,6 +146,10 @@ function isiInfo() {
 }
 $("btnInfoHud").addEventListener("click", bukaInfo);
 $("btnInfoTutup").addEventListener("click", () => { sfx.click(); tutupInfo(); });
+$("infoDetail").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-aksi-info]"); if (!b || typeof AKSI_PESAN === "undefined" || !AKSI_PESAN[b.dataset.aksiInfo]) return;
+  sfx.click(); tutupInfo(); AKSI_PESAN[b.dataset.aksiInfo]();
+});
 $("infoDaftar").addEventListener("click", (e) => { const b = e.target.closest("[data-info]"); if (!b) return; infoPilih = +b.dataset.info; sfx.click(); isiInfo(); });
 addEventListener("keydown", (e) => { if (mode === "info" && e.key === "Escape") { e.stopImmediatePropagation(); tutupInfo(); } }, true);
 hudInfo();
