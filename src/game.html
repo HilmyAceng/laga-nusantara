@@ -55,6 +55,7 @@
         <button class="icon-btn pintas ev-hud" id="btnEventHud" type="button" data-ta="h.event" aria-label="Event" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.8l6.1-.7Z" fill="#f4b942" stroke="#8a5a12" stroke-width="1.2" stroke-linejoin="round"/></svg><b class="pintas-poin ev-tanda">!</b></button>
         <button class="icon-btn pintas" id="btnJurusHud" type="button" data-ta="h.jurusMenu" aria-label="Jurus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5 20.5 3.5 20.5 9.5 9 21 3 15Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6.5 13.5 10.5 17.5M3 21l3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b class="pintas-poin" id="poinHud" hidden>0</b></button>
         <button class="icon-btn pintas" id="btnJimatHud" type="button" data-ta="h.jimatMenu" aria-label="Jimat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l4 5-9 11L3 9Z" fill="#8fd3ff" stroke="#2d6a96" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 9h18M9 4 12 20 15 4" fill="none" stroke="#2d6a96" stroke-width="1.2" stroke-linejoin="round"/></svg></button>
+        <button class="icon-btn pintas hud-tutup" id="btnTasHud" type="button" data-ta="h.tas" aria-label="Tas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7" fill="none" stroke="#7a4a1e" stroke-width="1.8"/><rect x="4" y="7" width="16" height="14" rx="3.5" fill="#c98a4a" stroke="#7a4a1e" stroke-width="1.5"/><rect x="7.5" y="12" width="9" height="5.5" rx="1.5" fill="#a86a32" stroke="#7a4a1e" stroke-width="1.2"/><rect x="11" y="11" width="2" height="3" rx="0.6" fill="#f4c542"/></svg><b class="pintas-poin" hidden>!</b></button>
         <button class="icon-btn pintas" id="btnStatus" type="button" data-ta="h.statusMenu" aria-label="Status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5Z" fill="currentColor"/></svg></button>
         <span class="chip" data-ta="h.koin" aria-label="Koin"><i class="coin"></i><span id="gold">0</span></span>
         <span class="chip" data-ta="h.jamu" aria-label="Jamu"><i class="jamu"></i><span id="pots">0</span></span>
@@ -548,6 +549,25 @@
   </div>
 
   <!-- Tantangan bos di cermin gaib (js/34-tantangan-bos.js) -->
+  <!-- Tas petualang: barang misi & benda pusaka (js/99zy-tas.js) -->
+  <div class="overlay" id="tasBox" hidden>
+    <div class="panel tas-panel">
+      <div class="head">
+        <div>
+          <p class="eyebrow" id="tasEyebrow">Tas</p>
+          <h1 id="tasJudul">Barang bawaanmu</h1>
+        </div>
+        <button class="icon-btn" id="btnTasTutup" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <div class="tas-soket-baris" id="tasSoket" hidden></div>
+      <div class="tas-tab" id="tasTab" role="group"><button type="button" data-tab="misi">Barang Misi</button><button type="button" data-tab="pusaka">Benda Pusaka</button></div>
+      <div class="tas-isi">
+        <div class="tas-grid" id="tasGrid"></div>
+        <div class="tas-detail" id="tasDetail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ganti karakter lewat NPC Windah (js/99zx-ganti-kelas.js) -->
   <div class="overlay" id="gantiBox" hidden>
     <div class="panel gk-panel">
@@ -836,4 +856,6 @@
 <script src="js/99zu-cuaca-acak.js"></script>
 <script src="js/99zw-npc-tunggal.js"></script>
 <script src="js/99zx-ganti-kelas.js"></script>
+<script src="js/99zy-tas.js"></script>
+<script src="js/99zz-kisah-lawan.js"></script>
 <script src="js/100-main.js"></script>

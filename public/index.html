@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hilmyaceng.github.io/laga-nusantara/icons/og.jpg">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}[hidden]{display:none!important}</style>
-<script>window.LAGA_BUILD="20261204132922";</script>
+<script>window.LAGA_BUILD="20261204190959";</script>
 </head><body>
 <title>Laga Nusantara</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -883,10 +883,49 @@ h1 span { color: var(--gold); }
 .kt-pesan .kt-aksi { margin: 2px 0 8px; }
 /* tombol aksi di catatan pembaruan (js/99f-info.js) */
 .info-aksi { margin-top: 6px; }
+/* Tas petualang: barang misi & benda pusaka (js/99zy-tas.js) */
+#tasBox { overflow: hidden; }
+.tas-panel { width: min(100%, 760px); height: min(560px, calc(100vh - 40px)); height: min(560px, calc(100dvh - 40px)); display: flex; flex-direction: column; box-sizing: border-box; }
+.tas-panel .head { flex-wrap: nowrap; align-items: flex-start; gap: 10px; }
+.tas-panel h1 { font-size: clamp(1.4rem, 4vw, 2.2rem); line-height: 1.05; }
+.tas-tab { display: flex; gap: 6px; }
+.tas-tab button { flex: 1; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: inherit; font: inherit; font-weight: 800; cursor: pointer; position: relative; }
+.tas-tab button[aria-pressed="true"] { background: var(--gold); color: #2a1a06; border-color: var(--gold); }
+.tas-tab button.ada-baru::after { content: "!"; position: absolute; top: -6px; right: -4px; width: 16px; height: 16px; border-radius: 50%; background: #e5484d; color: #fff; font-size: 0.7rem; line-height: 16px; }
+.tas-isi { display: grid; grid-template-columns: 1fr minmax(200px, 38%); gap: 12px; min-height: 0; flex: 1 1 auto; }
+.tas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; align-content: start; overflow-y: auto; min-height: 0; padding: 4px; }
+.tas-slot { position: relative; aspect-ratio: 1; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 40%, rgba(255,255,255,0.10), rgba(0,0,0,0.18)); cursor: pointer; padding: 0; }
+.tas-slot:hover { border-color: var(--gold); }
+.tas-slot.dipilih { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold) inset; }
+.tas-slot.kosong { opacity: 0.55; cursor: default; }
+.tas-slot.terpakai { opacity: 0.35; }
+.tas-slot b { position: absolute; right: 4px; bottom: 2px; font-size: 0.72rem; font-weight: 800; color: #fff; text-shadow: 0 1px 2px #000; }
+.tas-slot.baru::after { content: ""; position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%; background: #e5484d; }
+.tas-slot.goyang { animation: tasGoyang 0.35s; }
+@keyframes tasGoyang { 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+.tas-detail { overflow-y: auto; min-height: 0; padding: 10px 12px; border-radius: 14px; background: rgba(0,0,0,0.18); border: 1px solid var(--line); }
+.tas-detail p { margin: 8px 0 0; font-size: 0.9rem; line-height: 1.4; }
+.tas-kepala { display: flex; gap: 10px; align-items: center; }
+.tas-kepala b { display: block; font-size: 1.05rem; }
+.tas-kepala small { color: var(--gold); font-weight: 800; font-size: 0.75rem; }
+.tas-guna { color: #9fe0a0; font-weight: 700; }
+.tas-petunjuk { opacity: 0.8; }
+.tas-salah { margin: 0 0 8px !important; padding: 6px 8px; border-radius: 10px; background: rgba(229,72,77,0.18); color: #ffb3b5; font-weight: 800; }
+.tas-kosong { grid-column: 1 / -1; opacity: 0.75; text-align: center; }
+.tas-soket-baris { display: flex; gap: 10px; justify-content: center; }
+.tas-soket { width: 42px; height: 42px; border-radius: 50%; border: 2px dashed var(--gold); display: grid; place-items: center; font-weight: 800; color: var(--gold); }
+.tas-soket.terisi { border-style: solid; background: rgba(244,185,66,0.15); animation: tasMasuk 0.35s; }
+@keyframes tasMasuk { from { transform: scale(1.4); } to { transform: scale(1); } }
+@media (max-width: 640px), (max-height: 480px) {
+  .tas-isi { grid-template-columns: 1fr minmax(160px, 42%); }
+  .tas-grid { grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 6px; }
+  .tas-panel .head { gap: 6px; }
+}
+@media (max-width: 480px) { .tas-isi { grid-template-columns: 1fr; grid-template-rows: 1fr auto; } .tas-detail { max-height: 32vh; } }
 </style>
 
 <!-- LAYAR MUAT: tampil seketika, bar maju tiap script game termuat (data-jumlah diisi build.sh). Sisanya: js/99zd-layar-muat.js -->
-<div id="muat" role="button" tabindex="0" aria-label="Laga Nusantara" data-jumlah="183">
+<div id="muat" role="button" tabindex="0" aria-label="Laga Nusantara" data-jumlah="185">
   <div class="mu-bara" aria-hidden="true"><b style="left:8%;animation-duration:7s;animation-delay:0s;--gx:30px"></b><b style="left:21%;animation-duration:9s;animation-delay:2s;--gx:-24px"></b><b style="left:34%;animation-duration:6.5s;animation-delay:3.4s;--gx:18px"></b><b style="left:52%;animation-duration:8s;animation-delay:1s;--gx:-30px"></b><b style="left:66%;animation-duration:7.5s;animation-delay:4.2s;--gx:26px"></b><b style="left:79%;animation-duration:9.5s;animation-delay:0.6s;--gx:-18px"></b><b style="left:91%;animation-duration:6.8s;animation-delay:2.8s;--gx:22px"></b></div>
   <div class="mu-isi">
     <svg class="mu-gunungan" viewBox="0 0 100 130" aria-hidden="true">
@@ -935,6 +974,7 @@ h1 span { color: var(--gold); }
         <button class="icon-btn pintas ev-hud" id="btnEventHud" type="button" data-ta="h.event" aria-label="Event" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 8.8l6.1-.7Z" fill="#f4b942" stroke="#8a5a12" stroke-width="1.2" stroke-linejoin="round"/></svg><b class="pintas-poin ev-tanda">!</b></button>
         <button class="icon-btn pintas" id="btnJurusHud" type="button" data-ta="h.jurusMenu" aria-label="Jurus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5 20.5 3.5 20.5 9.5 9 21 3 15Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6.5 13.5 10.5 17.5M3 21l3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b class="pintas-poin" id="poinHud" hidden>0</b></button>
         <button class="icon-btn pintas" id="btnJimatHud" type="button" data-ta="h.jimatMenu" aria-label="Jimat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l4 5-9 11L3 9Z" fill="#8fd3ff" stroke="#2d6a96" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 9h18M9 4 12 20 15 4" fill="none" stroke="#2d6a96" stroke-width="1.2" stroke-linejoin="round"/></svg></button>
+        <button class="icon-btn pintas hud-tutup" id="btnTasHud" type="button" data-ta="h.tas" aria-label="Tas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7" fill="none" stroke="#7a4a1e" stroke-width="1.8"/><rect x="4" y="7" width="16" height="14" rx="3.5" fill="#c98a4a" stroke="#7a4a1e" stroke-width="1.5"/><rect x="7.5" y="12" width="9" height="5.5" rx="1.5" fill="#a86a32" stroke="#7a4a1e" stroke-width="1.2"/><rect x="11" y="11" width="2" height="3" rx="0.6" fill="#f4c542"/></svg><b class="pintas-poin" hidden>!</b></button>
         <button class="icon-btn pintas" id="btnStatus" type="button" data-ta="h.statusMenu" aria-label="Status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5Z" fill="currentColor"/></svg></button>
         <span class="chip" data-ta="h.koin" aria-label="Koin"><i class="coin"></i><span id="gold">0</span></span>
         <span class="chip" data-ta="h.jamu" aria-label="Jamu"><i class="jamu"></i><span id="pots">0</span></span>
@@ -1428,6 +1468,25 @@ h1 span { color: var(--gold); }
   </div>
 
   <!-- Tantangan bos di cermin gaib (js/34-tantangan-bos.js) -->
+  <!-- Tas petualang: barang misi & benda pusaka (js/99zy-tas.js) -->
+  <div class="overlay" id="tasBox" hidden>
+    <div class="panel tas-panel">
+      <div class="head">
+        <div>
+          <p class="eyebrow" id="tasEyebrow">Tas</p>
+          <h1 id="tasJudul">Barang bawaanmu</h1>
+        </div>
+        <button class="icon-btn" id="btnTasTutup" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <div class="tas-soket-baris" id="tasSoket" hidden></div>
+      <div class="tas-tab" id="tasTab" role="group"><button type="button" data-tab="misi">Barang Misi</button><button type="button" data-tab="pusaka">Benda Pusaka</button></div>
+      <div class="tas-isi">
+        <div class="tas-grid" id="tasGrid"></div>
+        <div class="tas-detail" id="tasDetail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ganti karakter lewat NPC Windah (js/99zx-ganti-kelas.js) -->
   <div class="overlay" id="gantiBox" hidden>
     <div class="panel gk-panel">
@@ -1716,6 +1775,8 @@ h1 span { color: var(--gold); }
 <script src="js/99zu-cuaca-acak.js"></script>
 <script src="js/99zw-npc-tunggal.js"></script>
 <script src="js/99zx-ganti-kelas.js"></script>
+<script src="js/99zy-tas.js"></script>
+<script src="js/99zz-kisah-lawan.js"></script>
 <script src="js/100-main.js"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 </body></html>

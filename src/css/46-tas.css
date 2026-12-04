@@ -1,0 +1,39 @@
+/* Tas petualang: barang misi & benda pusaka (js/99zy-tas.js) */
+#tasBox { overflow: hidden; }
+.tas-panel { width: min(100%, 760px); height: min(560px, calc(100vh - 40px)); height: min(560px, calc(100dvh - 40px)); display: flex; flex-direction: column; box-sizing: border-box; }
+.tas-panel .head { flex-wrap: nowrap; align-items: flex-start; gap: 10px; }
+.tas-panel h1 { font-size: clamp(1.4rem, 4vw, 2.2rem); line-height: 1.05; }
+.tas-tab { display: flex; gap: 6px; }
+.tas-tab button { flex: 1; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: inherit; font: inherit; font-weight: 800; cursor: pointer; position: relative; }
+.tas-tab button[aria-pressed="true"] { background: var(--gold); color: #2a1a06; border-color: var(--gold); }
+.tas-tab button.ada-baru::after { content: "!"; position: absolute; top: -6px; right: -4px; width: 16px; height: 16px; border-radius: 50%; background: #e5484d; color: #fff; font-size: 0.7rem; line-height: 16px; }
+.tas-isi { display: grid; grid-template-columns: 1fr minmax(200px, 38%); gap: 12px; min-height: 0; flex: 1 1 auto; }
+.tas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; align-content: start; overflow-y: auto; min-height: 0; padding: 4px; }
+.tas-slot { position: relative; aspect-ratio: 1; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 40%, rgba(255,255,255,0.10), rgba(0,0,0,0.18)); cursor: pointer; padding: 0; }
+.tas-slot:hover { border-color: var(--gold); }
+.tas-slot.dipilih { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold) inset; }
+.tas-slot.kosong { opacity: 0.55; cursor: default; }
+.tas-slot.terpakai { opacity: 0.35; }
+.tas-slot b { position: absolute; right: 4px; bottom: 2px; font-size: 0.72rem; font-weight: 800; color: #fff; text-shadow: 0 1px 2px #000; }
+.tas-slot.baru::after { content: ""; position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%; background: #e5484d; }
+.tas-slot.goyang { animation: tasGoyang 0.35s; }
+@keyframes tasGoyang { 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+.tas-detail { overflow-y: auto; min-height: 0; padding: 10px 12px; border-radius: 14px; background: rgba(0,0,0,0.18); border: 1px solid var(--line); }
+.tas-detail p { margin: 8px 0 0; font-size: 0.9rem; line-height: 1.4; }
+.tas-kepala { display: flex; gap: 10px; align-items: center; }
+.tas-kepala b { display: block; font-size: 1.05rem; }
+.tas-kepala small { color: var(--gold); font-weight: 800; font-size: 0.75rem; }
+.tas-guna { color: #9fe0a0; font-weight: 700; }
+.tas-petunjuk { opacity: 0.8; }
+.tas-salah { margin: 0 0 8px !important; padding: 6px 8px; border-radius: 10px; background: rgba(229,72,77,0.18); color: #ffb3b5; font-weight: 800; }
+.tas-kosong { grid-column: 1 / -1; opacity: 0.75; text-align: center; }
+.tas-soket-baris { display: flex; gap: 10px; justify-content: center; }
+.tas-soket { width: 42px; height: 42px; border-radius: 50%; border: 2px dashed var(--gold); display: grid; place-items: center; font-weight: 800; color: var(--gold); }
+.tas-soket.terisi { border-style: solid; background: rgba(244,185,66,0.15); animation: tasMasuk 0.35s; }
+@keyframes tasMasuk { from { transform: scale(1.4); } to { transform: scale(1); } }
+@media (max-width: 640px), (max-height: 480px) {
+  .tas-isi { grid-template-columns: 1fr minmax(160px, 42%); }
+  .tas-grid { grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 6px; }
+  .tas-panel .head { gap: 6px; }
+}
+@media (max-width: 480px) { .tas-isi { grid-template-columns: 1fr; grid-template-rows: 1fr auto; } .tas-detail { max-height: 32vh; } }

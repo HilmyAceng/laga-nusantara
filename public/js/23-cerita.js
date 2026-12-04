@@ -71,7 +71,7 @@ function cekOtomatis() {
   if (!l) return;
   if (l.tipe === "teka" && S.teka[l.id]) selesaiLangkah();
   else if (l.tipe === "datang" && l.area === areaId && mode === "play") selesaiLangkah();
-  else if (l.tipe === "collect" && (S.items[l.item] || 0) >= l.need) { S.items[l.item] -= l.need; selesaiLangkah(); }
+  else if (l.tipe === "collect" && (S.items[l.item] || 0) >= l.need) { if (!l.simpan) S.items[l.item] -= l.need; selesaiLangkah(); }
   else if (l.tipe === "bos" && S.bos[l.monster]) selesaiLangkah();
 }
 
@@ -100,7 +100,7 @@ function ceritaItem(item) {             // saat memungut barang
   const l = langkahCerita();
   if (!l || l.tipe !== "collect" || l.item !== item) return;
   const n = S.items[item] || 0;
-  if (n >= l.need) { S.items[item] -= l.need; selesaiLangkah(); }
+  if (n >= l.need) { if (!l.simpan) S.items[item] -= l.need; selesaiLangkah(); }   // simpan: barang tetap di Tas sampai diserahkan (99zy-tas.js)
   else notifItem(`${t("item." + item)} ${n} / ${l.need}`);
 }
 function ceritaTeka(id) {               // 25-teka-teki.js
