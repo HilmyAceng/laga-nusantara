@@ -87,7 +87,7 @@ function gantiKelas(cls) {
   // hero baru dengan nyawa sebanding & posisi yang sama
   const lama = P, rasio = lama && lama.hp > 0 ? lama.hp / Math.max(1, maxHpLama) : 1;
   P = makePlayer();
-  if (lama) { P.x = lama.x; P.y = lama.y; P.face = lama.face; }
+  if (lama) { P.x = lama.x; P.y = lama.y; P.face = lama.face; P.tenaga = lama.tenaga || 0; }   // tenaga pamungkas milik pemain, ikut terbawa
   P.hp = Math.max(1, Math.round(maxHp() * Math.min(1, rasio))); P.inv = 1.5;
   saveSoon(); refreshHud(true);
   return { baru };
@@ -138,7 +138,7 @@ function gambarGantiKelas(ms) {
     const sel = id === gkPilih; e.moving = sel; e.run = time * 10;
     const ph = (time * 0.9) % 1.6; e.swing = sel && ph < 0.3 ? 0.3 - ph : 0;
     // kosmetik ikut tampil (kosmetik milik pemain, bukan milik kelas)
-    const look = typeof lookPemain === "function" ? (() => { const simpan = S.cls; S.cls = id; const L = lookPemain(); S.cls = simpan; return L; })() : { color: C.color, accent: C.accent, weapon: C.weapon };
+    const look = typeof lookPemain === "function" ? (() => { const simpan = S.cls; S.cls = id; try { return lookPemain(); } finally { S.cls = simpan; } })() : { color: C.color, accent: C.accent, weapon: C.weapon };
     drawPerson(c, e, look, time, { preview: true });
   });
   gkRaf = requestAnimationFrame(gambarGantiKelas);
@@ -217,10 +217,13 @@ AKSI_PESAN.keWindah = cariWindah;
 }
 addEventListener("keydown", (e) => { if (mode === "ganti" && e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); tutupGantiKelas(); } }, true);
 
+function labelTombolWindah() { const b = $("btnKeWindah"); if (!b) return; const buka = gantiTerbuka(); b.classList.toggle("terkunci", !!S && !buka); b.textContent = (S && !buka ? "🔒 " : "") + t("gk.menu"); }
 // tombol menu tampak terkunci sampai syarat terpenuhi (tetap bisa diklik untuk melihat syaratnya)
 {
   const asli = showUI;
-  showUI = function () { asli(); const b = $("btnKeWindah"); if (b && S) { b.classList.toggle("terkunci", !gantiTerbuka()); b.textContent = (gantiTerbuka() ? "" : "🔒 ") + t("gk.menu"); } };
+  showUI = function () { asli(); labelTombolWindah(); };
+  const bhs = setBahasa;
+  setBahasa = function (b) { const r = bhs(b); labelTombolWindah(); return r; };
 }
 
 // ---------- Catatan pembaruan di Info (ikon i) ----------

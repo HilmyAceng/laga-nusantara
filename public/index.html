@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hilmyaceng.github.io/laga-nusantara/icons/og.jpg">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}[hidden]{display:none!important}</style>
-<script>window.LAGA_BUILD="20261202083301";</script>
+<script>window.LAGA_BUILD="20261204132922";</script>
 </head><body>
 <title>Laga Nusantara</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -866,8 +866,9 @@ h1 span { color: var(--gold); }
   .ik-detail img { width: 96px; height: 64px; }
 }
 /* Panel ganti karakter lewat NPC Windah (js/99zx-ganti-kelas.js) */
-.gk-panel { width: min(96vw, 980px); max-height: 92vh; display: flex; flex-direction: column; }
-.gk-heroes { overflow-y: auto; min-height: 0; padding: 2px; }
+.gk-panel { width: min(100%, 980px); max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); display: flex; flex-direction: column; box-sizing: border-box; }
+#gantiBox { overflow: hidden; }
+.gk-heroes { overflow-y: auto; overflow-x: hidden; min-height: 0; flex: 1 1 auto; padding: 2px; }
 .gk-hero .gk-status { font-size: 0.72rem; font-weight: 800; color: var(--gold); }
 .gk-hero.gk-kini { opacity: 0.7; cursor: default; border-style: dashed; }
 .gk-hero .desc { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
@@ -1159,7 +1160,7 @@ h1 span { color: var(--gold); }
         <div class="menu">
           <button class="go" id="btnResume" type="button" data-t="h.lanjut">Lanjut</button>
           <button class="go alt" type="button" data-go="gameplay" data-t="h.gameplay">Gameplay</button>
-          <button class="go alt" type="button" id="btnKeWindah" data-t="gk.menu">Ganti Karakter</button>
+          <button class="go alt" type="button" id="btnKeWindah">Ganti Karakter</button>
           <button class="go alt" type="button" data-go="settings" data-t="h.pengaturan">Pengaturan</button>
           <button class="go alt" type="button" id="btnMasukan" data-t="h.masukan">Kirim Masukan</button>
           <button class="go alt" type="button" data-go="credit" data-t="h.credit">Credit</button>

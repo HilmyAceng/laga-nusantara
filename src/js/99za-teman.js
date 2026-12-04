@@ -91,6 +91,8 @@ function pulangkanTeman() {
 {
   const asli = talk;
   talk = function (npc, lewat) {
+    // langkah cerita "bicara dengan X" saat X sedang ikut bertualang → percakapan cerita tetap jalan
+    if (npc === teman && ceritaPerluNpc(teman.temanDari)) return asli(Object.assign(npcById(teman.temanDari), { x: teman.x, y: teman.y }), lewat);
     if (npc === teman) {
       const T0 = TEMAN[teman.temanDari];
       return openDialog(teman.name, Lx(T0.obrolan[Math.floor(Math.random() * T0.obrolan.length)]), [
@@ -112,7 +114,7 @@ function pulangkanTeman() {
     return asli(npc, lewat);
   };
   const tandaAsli = tandaNpc;
-  tandaNpc = function (n) { if (n === teman) return null; return tandaAsli(n); };
+  tandaNpc = function (n) { if (n === teman) return ceritaPerluNpc(teman.temanDari) ? tandaAsli(npcById(teman.temanDari)) : null; return tandaAsli(n); };
 }
 // NPC aslinya tidak ada di rumah selama ikut bertualang; teman ikut pindah area
 SAAT_MASUK_AREA.push((id) => {

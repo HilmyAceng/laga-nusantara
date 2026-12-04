@@ -1,6 +1,7 @@
 /* Panel ganti karakter lewat NPC Windah (js/99zx-ganti-kelas.js) */
-.gk-panel { width: min(96vw, 980px); max-height: 92vh; display: flex; flex-direction: column; }
-.gk-heroes { overflow-y: auto; min-height: 0; padding: 2px; }
+.gk-panel { width: min(100%, 980px); max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); display: flex; flex-direction: column; box-sizing: border-box; }
+#gantiBox { overflow: hidden; }
+.gk-heroes { overflow-y: auto; overflow-x: hidden; min-height: 0; flex: 1 1 auto; padding: 2px; }
 .gk-hero .gk-status { font-size: 0.72rem; font-weight: 800; color: var(--gold); }
 .gk-hero.gk-kini { opacity: 0.7; cursor: default; border-style: dashed; }
 .gk-hero .desc { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }

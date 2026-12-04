@@ -92,7 +92,9 @@ function selesaiGerak() {
 // langkah cerita berganti (mis. setelah percakapan) → siapkan langkah berikutnya
 {
   const asli = selesaiLangkah;
-  selesaiLangkah = function (putar) { asli(putar); setTimeout(() => { if (mode === "play" || mode === "dialog") siapkanGerak(); }, 50); };
+  // (kalau cutscene sedang diputar, tunggu sampai selesai; dulu langkahnya tidak disiapkan sampai keluar-masuk area)
+  const coba = () => { if (mode === "adegan") return setTimeout(coba, 300); if (mode === "play" || mode === "dialog") siapkanGerak(); };
+  selesaiLangkah = function (putar) { asli(putar); setTimeout(coba, 50); };
 }
 
 // ---------- Bicara untuk memulai (pandu & kawal) ----------

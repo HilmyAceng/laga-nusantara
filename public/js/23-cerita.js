@@ -125,14 +125,15 @@ function migrasiCerita() {
   S.buka = S.buka || {}; S.cermin = S.cermin || {};
   if (S.ceritaV === VERSI_CERITA) return;
   const lama = S.cerita.idx;
-  let i = -1;
+  let i = -1, langkahSama = false;
   if (S.ceritaV === 2) {
     i = CERITA.findIndex((c) => c.v2 === lama);
     if (i < 0) i = CERITA.length;   // sudah tamat semua langkah v2
+    langkahSama = true;             // langkahnya tetap sama, hanya nomornya bergeser
   } else {
     i = lama >= 18 ? CERITA.findIndex((c) => c.lama === 17) + 1 : CERITA.findIndex((c) => c.lama === lama);
   }
-  if (i >= 0) { S.cerita.idx = i; S.cerita.prog = 0; }
+  if (i >= 0) { S.cerita.idx = i; if (!langkahSama) S.cerita.prog = 0; }
   S.ceritaV = VERSI_CERITA;
 }
 

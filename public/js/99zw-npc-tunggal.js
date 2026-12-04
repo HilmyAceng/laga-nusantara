@@ -54,7 +54,11 @@ function rapikanNpcGanda() {
     for (const h of npcDisembunyikan) {
       const sekarang = tampil.get(h.aslinya);
       if (sekarang && sekarang !== h.n) { h.salinan = sekarang; h.pos = posPemandu(sekarang) || h.pos; sisa.push(h); continue; }
-      if (h.asli && h.pos && !solidAt(h.pos.x, h.pos.y)) { h.n.x = h.pos.x; h.n.y = h.pos.y; h.n.face = h.pos.face; }   // muncul di tempat pemandu berhenti
+      if (h.asli && h.pos && !solidAt(h.pos.x, h.pos.y)) {
+        if (!h.n.posAsalKunjungan) h.n.posAsalKunjungan = { x: h.n.x, y: h.n.y, face: h.n.face };
+        h.n.x = h.pos.x; h.n.y = h.pos.y; h.n.face = h.pos.face;
+        h.n.posPinjaman = { x: h.pos.x, y: h.pos.y };
+      }   // muncul di tempat pemandu berhenti
       if (!h.asli && !salinanMasihDipakai(h.n)) continue;   // salinan yang sudah dibuang pemiliknya: jangan dihidupkan lagi
       if (!NPCS.includes(h.n)) NPCS.push(h.n);
     }
@@ -63,4 +67,13 @@ function rapikanNpcGanda() {
 }
 GAMBAR_TANAH.unshift(rapikanNpcGanda);
 UPDATE_TAMBAHAN.push(rapikanNpcGanda);
+// posisi pinjaman (tempat pemandu berhenti) hanya untuk kunjungan itu; pindah area → kembali ke tempat semula
+// (hanya kalau NPC-nya masih berdiri di posisi pinjaman; kalau sudah dipindah jadwal/cerita, biarkan)
+function pulihkanPosisiPinjaman() {
+  for (const n of NPC_DATA) if (n.posAsalKunjungan) {
+    if (n.posPinjaman && n.x === n.posPinjaman.x && n.y === n.posPinjaman.y) Object.assign(n, n.posAsalKunjungan);
+    delete n.posAsalKunjungan; delete n.posPinjaman;
+  }
+}
+SAAT_MASUK_AREA.unshift(() => pulihkanPosisiPinjaman());
 SAAT_MASUK_AREA.push(() => { npcDisembunyikan = []; rapikanNpcGanda(); });
