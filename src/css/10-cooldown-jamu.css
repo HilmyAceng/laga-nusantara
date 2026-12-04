@@ -23,5 +23,5 @@
 /* jamu: slot desktop bisa diklik; tombol HP punya lencana jumlah / hitung mundur (js/65-jamu-jeda.js) */
 .slot.jamu { pointer-events: auto; cursor: pointer; background: rgba(90, 209, 122, 0.28); }
 .slot.jamu.habis { opacity: 0.45; }
-#bPot span { transform: translateY(-6px); }
-#bPot::before { content: attr(data-jamu); position: absolute; z-index: 3; left: 50%; bottom: 5px; transform: translateX(-50%); min-width: 22px; padding: 1px 4px; border-radius: 8px; background: rgba(5, 3, 12, 0.75); border: 1px solid #5ad17a; font: 900 0.68rem/1 var(--font-display, sans-serif); color: #8ff0a8; text-align: center; }
+#bPot span { transform: translateY(-8px); }
+#bPot::before { content: attr(data-jamu); position: absolute; z-index: 3; left: 50%; bottom: 7px; transform: translateX(-50%); min-width: 22px; padding: 1px 4px; border-radius: 8px; background: rgba(5, 3, 12, 0.75); border: 1px solid #5ad17a; font: 900 0.68rem/1 var(--font-display, sans-serif); color: #8ff0a8; text-align: center; }

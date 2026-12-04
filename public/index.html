@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hilmyaceng.github.io/laga-nusantara/icons/og.jpg">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}[hidden]{display:none!important}</style>
-<script>window.LAGA_BUILD="20261204190959";</script>
+<script>window.LAGA_BUILD="20261204194831";</script>
 </head><body>
 <title>Laga Nusantara</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -85,7 +85,9 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .fade-card span { font-size: 0.9rem; color: var(--ink-dim); }
 .chips { display: flex; gap: 6px; align-items: center; }
 .chip { display: flex; align-items: center; gap: 5px; height: 32px; padding: 0 9px; border-radius: 9px; background: var(--panel); border: 1px solid var(--line); font-weight: 800; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-.coin { width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.25); }
+.coin { position: relative; display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #f4b942; }
+/* sama dengan koin yang dijatuhkan monster (16-gambar.js): lingkaran emas + garis terang di tengah */
+.coin::after { content: ""; position: absolute; left: 40%; top: 20%; width: 20%; height: 40%; background: #ffe08a; }
 .jamu { width: 11px; height: 15px; border-radius: 3px 3px 4px 4px; background: #c0563a; box-shadow: inset 0 3px 0 #e9d3a9; }
 .icon-btn { pointer-events: auto; width: 44px; height: 44px; border-radius: 12px; cursor: pointer; background: var(--panel); border: 1px solid var(--line); font-weight: 800; font-size: 1.05rem; }
 .hud .icon-btn { width: 32px; height: 32px; border-radius: 9px; font-size: 0.8rem; }
@@ -255,10 +257,11 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .tb {
   position: absolute; width: 60px; height: 60px; border-radius: 50%; pointer-events: auto; touch-action: none;
   border: 2px solid rgba(255, 255, 255, 0.25); background: rgba(20, 14, 34, 0.62);
-  font-weight: 800; font-size: 0.7rem; display: grid; place-items: center; overflow: hidden;
+  font-weight: 800; font-size: 0.7rem; display: grid; place-items: center; overflow: hidden; padding: 1px 3px;
 }
 .tb.pressed { background: rgba(244, 185, 66, 0.45); }
-.tb span { position: relative; z-index: 1; }
+.tb span { position: relative; z-index: 1; justify-self: center; max-width: 100%; text-align: center; line-height: 1.08; }
+/* nama jurus yang terlalu panjang dikecilkan otomatis supaya tetap di tengah (js/99zz-teks-tombol.js) */
 .tb.atk { width: 84px; height: 84px; right: 0; bottom: 0; background: rgba(229, 72, 77, 0.6); font-size: 0.85rem; }
 .tb.skill { right: 92px; bottom: 2px; background: rgba(61, 139, 253, 0.55); }
 /* susunan: Jurus 1 & Jurus 2 dekat Serang, Pamungkas di atas Serang, Jamu di atas Pamungkas, Hindar di kiri bawah */
@@ -272,8 +275,8 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 /* lapis hindar (js/50-hindar-tangkis.js): kotak PC = angka di pojok; tombol HP = lencana di bawah tulisan
    (pojok tombol bulat terpotong lingkaran, jadi di HP angkanya ditaruh di tengah bawah) */
 #sRoll::before { content: attr(data-lapis); position: absolute; z-index: 3; top: 3px; right: 6px; font: 900 0.72rem/1 var(--font-display, sans-serif); color: var(--gold); text-shadow: 0 1px 2px #000; }
-#bRoll span { transform: translateY(-7px); }
-#bRoll::before { content: attr(data-lapis); position: absolute; z-index: 3; left: 50%; bottom: 7px; transform: translateX(-50%); min-width: 26px; padding: 2px 5px; border-radius: 9px; background: rgba(5, 3, 12, 0.75); border: 1px solid var(--gold); font: 900 0.8rem/1 var(--font-display, sans-serif); color: var(--gold); text-align: center; }
+#bRoll span { transform: translateY(-9px); }   /* tulisan + lencana ×3 sebagai satu kelompok di tengah tombol */
+#bRoll::before { content: attr(data-lapis); position: absolute; z-index: 3; left: 50%; bottom: 10px; transform: translateX(-50%); min-width: 26px; padding: 2px 5px; border-radius: 9px; background: rgba(5, 3, 12, 0.75); border: 1px solid var(--gold); font: 900 0.8rem/1 var(--font-display, sans-serif); color: var(--gold); text-align: center; }
 #bRoll.habis { opacity: 0.6; }
 #bRoll.masih::after, #sRoll.masih::after { background: conic-gradient(rgba(5, 3, 12, 0.4) calc(var(--cd, 0) * 360deg), transparent 0); }
 .tb.cd::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(rgba(5, 3, 12, 0.72) calc(var(--cd, 0) * 360deg), transparent 0); }
@@ -302,8 +305,8 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 /* jamu: slot desktop bisa diklik; tombol HP punya lencana jumlah / hitung mundur (js/65-jamu-jeda.js) */
 .slot.jamu { pointer-events: auto; cursor: pointer; background: rgba(90, 209, 122, 0.28); }
 .slot.jamu.habis { opacity: 0.45; }
-#bPot span { transform: translateY(-6px); }
-#bPot::before { content: attr(data-jamu); position: absolute; z-index: 3; left: 50%; bottom: 5px; transform: translateX(-50%); min-width: 22px; padding: 1px 4px; border-radius: 8px; background: rgba(5, 3, 12, 0.75); border: 1px solid #5ad17a; font: 900 0.68rem/1 var(--font-display, sans-serif); color: #8ff0a8; text-align: center; }
+#bPot span { transform: translateY(-8px); }
+#bPot::before { content: attr(data-jamu); position: absolute; z-index: 3; left: 50%; bottom: 7px; transform: translateX(-50%); min-width: 22px; padding: 1px 4px; border-radius: 8px; background: rgba(5, 3, 12, 0.75); border: 1px solid #5ad17a; font: 900 0.68rem/1 var(--font-display, sans-serif); color: #8ff0a8; text-align: center; }
 /* pintasan Status / Jurus / Jimat di HUD + halaman status (js/66-status-karakter.js) */
 .hud .icon-btn.pintas { position: relative; display: grid; place-items: center; padding: 0; line-height: 0; color: var(--ink); }
 .hud .icon-btn.pintas svg { width: 62%; height: 62%; display: block; }
@@ -925,7 +928,7 @@ h1 span { color: var(--gold); }
 </style>
 
 <!-- LAYAR MUAT: tampil seketika, bar maju tiap script game termuat (data-jumlah diisi build.sh). Sisanya: js/99zd-layar-muat.js -->
-<div id="muat" role="button" tabindex="0" aria-label="Laga Nusantara" data-jumlah="185">
+<div id="muat" role="button" tabindex="0" aria-label="Laga Nusantara" data-jumlah="186">
   <div class="mu-bara" aria-hidden="true"><b style="left:8%;animation-duration:7s;animation-delay:0s;--gx:30px"></b><b style="left:21%;animation-duration:9s;animation-delay:2s;--gx:-24px"></b><b style="left:34%;animation-duration:6.5s;animation-delay:3.4s;--gx:18px"></b><b style="left:52%;animation-duration:8s;animation-delay:1s;--gx:-30px"></b><b style="left:66%;animation-duration:7.5s;animation-delay:4.2s;--gx:26px"></b><b style="left:79%;animation-duration:9.5s;animation-delay:0.6s;--gx:-18px"></b><b style="left:91%;animation-duration:6.8s;animation-delay:2.8s;--gx:22px"></b></div>
   <div class="mu-isi">
     <svg class="mu-gunungan" viewBox="0 0 100 130" aria-hidden="true">
@@ -1777,6 +1780,7 @@ h1 span { color: var(--gold); }
 <script src="js/99zx-ganti-kelas.js"></script>
 <script src="js/99zy-tas.js"></script>
 <script src="js/99zz-kisah-lawan.js"></script>
+<script src="js/99zz-teks-tombol.js"></script>
 <script src="js/100-main.js"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 </body></html>

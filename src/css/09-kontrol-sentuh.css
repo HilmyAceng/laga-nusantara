@@ -11,10 +11,11 @@
 .tb {
   position: absolute; width: 60px; height: 60px; border-radius: 50%; pointer-events: auto; touch-action: none;
   border: 2px solid rgba(255, 255, 255, 0.25); background: rgba(20, 14, 34, 0.62);
-  font-weight: 800; font-size: 0.7rem; display: grid; place-items: center; overflow: hidden;
+  font-weight: 800; font-size: 0.7rem; display: grid; place-items: center; overflow: hidden; padding: 1px 3px;
 }
 .tb.pressed { background: rgba(244, 185, 66, 0.45); }
-.tb span { position: relative; z-index: 1; }
+.tb span { position: relative; z-index: 1; justify-self: center; max-width: 100%; text-align: center; line-height: 1.08; }
+/* nama jurus yang terlalu panjang dikecilkan otomatis supaya tetap di tengah (js/99zz-teks-tombol.js) */
 .tb.atk { width: 84px; height: 84px; right: 0; bottom: 0; background: rgba(229, 72, 77, 0.6); font-size: 0.85rem; }
 .tb.skill { right: 92px; bottom: 2px; background: rgba(61, 139, 253, 0.55); }
 /* susunan: Jurus 1 & Jurus 2 dekat Serang, Pamungkas di atas Serang, Jamu di atas Pamungkas, Hindar di kiri bawah */
@@ -28,8 +29,8 @@
 /* lapis hindar (js/50-hindar-tangkis.js): kotak PC = angka di pojok; tombol HP = lencana di bawah tulisan
    (pojok tombol bulat terpotong lingkaran, jadi di HP angkanya ditaruh di tengah bawah) */
 #sRoll::before { content: attr(data-lapis); position: absolute; z-index: 3; top: 3px; right: 6px; font: 900 0.72rem/1 var(--font-display, sans-serif); color: var(--gold); text-shadow: 0 1px 2px #000; }
-#bRoll span { transform: translateY(-7px); }
-#bRoll::before { content: attr(data-lapis); position: absolute; z-index: 3; left: 50%; bottom: 7px; transform: translateX(-50%); min-width: 26px; padding: 2px 5px; border-radius: 9px; background: rgba(5, 3, 12, 0.75); border: 1px solid var(--gold); font: 900 0.8rem/1 var(--font-display, sans-serif); color: var(--gold); text-align: center; }
+#bRoll span { transform: translateY(-9px); }   /* tulisan + lencana ×3 sebagai satu kelompok di tengah tombol */
+#bRoll::before { content: attr(data-lapis); position: absolute; z-index: 3; left: 50%; bottom: 10px; transform: translateX(-50%); min-width: 26px; padding: 2px 5px; border-radius: 9px; background: rgba(5, 3, 12, 0.75); border: 1px solid var(--gold); font: 900 0.8rem/1 var(--font-display, sans-serif); color: var(--gold); text-align: center; }
 #bRoll.habis { opacity: 0.6; }
 #bRoll.masih::after, #sRoll.masih::after { background: conic-gradient(rgba(5, 3, 12, 0.4) calc(var(--cd, 0) * 360deg), transparent 0); }
 .tb.cd::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(rgba(5, 3, 12, 0.72) calc(var(--cd, 0) * 360deg), transparent 0); }

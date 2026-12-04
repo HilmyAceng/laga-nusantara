@@ -9,7 +9,9 @@
 .fade-card span { font-size: 0.9rem; color: var(--ink-dim); }
 .chips { display: flex; gap: 6px; align-items: center; }
 .chip { display: flex; align-items: center; gap: 5px; height: 32px; padding: 0 9px; border-radius: 9px; background: var(--panel); border: 1px solid var(--line); font-weight: 800; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-.coin { width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.25); }
+.coin { position: relative; display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #f4b942; }
+/* sama dengan koin yang dijatuhkan monster (16-gambar.js): lingkaran emas + garis terang di tengah */
+.coin::after { content: ""; position: absolute; left: 40%; top: 20%; width: 20%; height: 40%; background: #ffe08a; }
 .jamu { width: 11px; height: 15px; border-radius: 3px 3px 4px 4px; background: #c0563a; box-shadow: inset 0 3px 0 #e9d3a9; }
 .icon-btn { pointer-events: auto; width: 44px; height: 44px; border-radius: 12px; cursor: pointer; background: var(--panel); border: 1px solid var(--line); font-weight: 800; font-size: 1.05rem; }
 .hud .icon-btn { width: 32px; height: 32px; border-radius: 9px; font-size: 0.8rem; }
