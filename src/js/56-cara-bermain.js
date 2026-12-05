@@ -49,7 +49,9 @@ GAMBAR_MONSTER.boneka = function (m, time, w) {
 const latihanQ = () => SAMPINGAN.find((q) => q.id === "latihan");
 function teksLangkah(id) {
   const L = (a) => { const k = KONTROL[a][0]; return KEY_LABEL[k] || (k.length === 1 ? k.toUpperCase() : k); };
-  return t("latihan." + id + (isTouch ? "T" : ""), { serang: L("serang"), jurus: L("jurus"), hindar: L("hindar"), jamu: L("jamu"), peta: L("peta"), misi: L("misi"), jeda: L("jeda") });
+  const jSlot = S && S.jurus && JURUS[S.cls] && JURUS[S.cls].find((j) => j.id === S.jurus.slot[0]);
+  const nj = jSlot ? (bahasa === "en" && jSlot.en ? jSlot.en.name : jSlot.name) : t("h.jurus");
+  return t("latihan." + id + (isTouch ? "T" : ""), { nj, serang: L("serang"), jurus: L("jurus"), hindar: L("hindar"), jamu: L("jamu"), peta: L("peta"), misi: L("misi"), jeda: L("jeda") });
 }
 function latihanAksi(jenis) {
   if (!S || !S.side) return;

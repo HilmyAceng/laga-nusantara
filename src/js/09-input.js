@@ -56,14 +56,14 @@ function stickMove(e) {
   const l = Math.hypot(dx, dy) / max;
   stick.x = l > 0.2 ? dx / max : 0; stick.y = l > 0.2 ? dy / max : 0;
 }
-stickEl.addEventListener("pointerdown", (e) => { stickId = e.pointerId; stickEl.setPointerCapture(e.pointerId); stickMove(e); });
+stickEl.addEventListener("pointerdown", (e) => { stickId = e.pointerId; try { stickEl.setPointerCapture(e.pointerId); } catch (err) {} stickMove(e); });
 stickEl.addEventListener("pointermove", (e) => { if (e.pointerId === stickId) stickMove(e); });
 const stickEnd = (e) => { if (e.pointerId !== stickId) return; stickId = null; stick.x = stick.y = 0; knob.style.transform = ""; };
 stickEl.addEventListener("pointerup", stickEnd); stickEl.addEventListener("pointercancel", stickEnd);
 
 function bindBtn(id, down, up) {
   const el = $(id);
-  el.addEventListener("pointerdown", (e) => { e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add("pressed"); down(); });
+  el.addEventListener("pointerdown", (e) => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (err) {} el.classList.add("pressed"); down(); });   // capture bisa gagal kalau jari sudah terangkat: ketukan tetap jalan
   const end = () => { el.classList.remove("pressed"); up && up(); };
   el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
   el.addEventListener("contextmenu", (e) => e.preventDefault());
@@ -76,7 +76,7 @@ bindBtn("bPot", () => (press.potion = true));
 // supaya sentuhan yang sama tidak "tembus" ke popup yang langsung muncul.
 (() => {
   const el = $("bTalk");
-  el.addEventListener("pointerdown", (e) => { e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add("pressed"); });
+  el.addEventListener("pointerdown", (e) => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (err) {} el.classList.add("pressed"); });
   el.addEventListener("pointerup", (e) => {
     el.classList.remove("pressed");
     const r = el.getBoundingClientRect();

@@ -9,10 +9,9 @@
 
 (() => {
   let box = null;
-  // bahasa dibaca langsung dari simpanan (file bahasa belum dimuat saat ini)
-  let en = false;
-  try { en = JSON.parse(localStorage.getItem("laga.bahasa")) === "en"; } catch (e) {}
-  const T = en
+  // bahasa dibaca saat galat muncul (pemain bisa saja mengganti bahasa setelah halaman dimuat)
+  const pakaiEn = () => { try { if (typeof bahasa === "string") return bahasa === "en"; } catch (e) {} try { return JSON.parse(localStorage.getItem("laga.bahasa")) === "en"; } catch (e) { return false; } };
+  const teks = (en) => en
     ? { judul: "Oops, something went wrong", isi: "Usually the game files are incomplete after an update. Your progress is safe.", fix: "Fix &amp; reload", tutup: "Close", gagal: "Failed to load " }
     : { judul: "Ups, game bermasalah", isi: "Biasanya karena file game belum lengkap setelah update. Progresmu aman.", fix: "Perbaiki &amp; muat ulang", tutup: "Tutup", gagal: "Gagal memuat " };
   async function perbaiki() {
@@ -24,6 +23,7 @@
   }
   function tampil(pesan) {
     if (!document.body) { addEventListener("DOMContentLoaded", () => tampil(pesan)); return; }
+    const T = teks(pakaiEn());
     if (!box) {
       box = document.createElement("div");
       box.setAttribute("role", "alert");
@@ -43,7 +43,7 @@
   addEventListener("error", (e) => {
     // file .js gagal dimuat (404 / offline) juga ditangkap di sini
     const t = e.target;
-    if (t && t.tagName === "SCRIPT") tampil(T.gagal + (t.src || "").split("/").pop());
+    if (t && t.tagName === "SCRIPT") tampil(teks(pakaiEn()).gagal + (t.src || "").split("/").pop());
     else tampil((e.message || "Error") + (e.filename ? " (" + e.filename.split("/").pop() + ":" + e.lineno + ")" : ""));
   }, true);
   addEventListener("unhandledrejection", (e) => tampil("Error: " + (e.reason && e.reason.message || e.reason)));

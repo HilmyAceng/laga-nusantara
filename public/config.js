@@ -1024,11 +1024,11 @@ const LATIHAN = [
 ];
 MONSTERS.boneka = { name: "Boneka Latihan", nameEn: "Training Dummy", lv: 1, hp: 99999, atk: 0, speed: 0, r: 14, h: 50, exp: 0, gold: [0, 0], range: 46, wind: 1, cd: 3, aggro: 170, ai: "boneka", latihan: true };
 SAMPINGAN.unshift({ id: "latihan", npc: "sabda", panduan: true, title: "Latihan Dasar", type: "latihan", need: LATIHAN.length,
-  offer: "Kisanak baru di sini? Sebelum keluar desa, berlatihlah dulu dengan bonekaku. Kuajari empat dasar: bergerak, menyerang, jurus, dan berguling. Sisanya akan kau pelajari di perjalanan.",
-  done: "Bagus sekali! Kau sudah siap menghadapi dunia luar. Ingat: musuh yang kuat bisa dikalahkan dengan sabar membaca gerakannya.",
+  offer: "Kisanak baru di sini? Sebelum keluar desa, berlatihlah dulu dengan bonekaku. Kuajari empat dasar: bergerak, menyerang, jurus, dan menghindar. Sisanya akan kau pelajari di perjalanan.",
+  done: "Bagus sekali! Kau sudah siap menghadapi dunia luar. Ingat: musuh yang kuat bisa dikalahkan dengan sabar membaca gerakannya. Sekarang temuilah Ki Lurah di balai desa, sejak pagi beliau mencarimu.",
   reward: { gold: 60, exp: 30, potion: 3, jimat: "gelangBesi" },
-  en: { title: "Basic Training", offer: "New around here? Before leaving the village, train with my dummy first. I'll teach you four basics: moving, attacking, skills, and rolling. The rest you'll learn on the road.",
-    done: "Excellent! You're ready for the outside world. Remember: strong foes can be beaten by patiently reading their moves." } });
+  en: { title: "Basic Training", offer: "New around here? Before leaving the village, train with my dummy first. I'll teach you four basics: moving, attacking, skills, and dodging. The rest you'll learn on the road.",
+    done: "Excellent! You're ready for the outside world. Remember: strong foes can be beaten by patiently reading their moves. Now go see Ki Lurah at the village hall, he has been looking for you since morning." } });
 
 // ---------------------------------------------------------------------
 // 13. WARUNG & TUKANG PAHAT (70-warung-pahat.js): misi panduan di Desa Wanasari.

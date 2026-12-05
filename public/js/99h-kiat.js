@@ -89,7 +89,7 @@ const KIAT = [
 // ---------- Kartu kiat ----------
 let kiatAktif = null, kiatJeda = 3, sorotT = 0;
 function tampilKiat(k) {
-  kiatAktif = k; S.kiat[k.id] = true; saveSoon();
+  kiatAktif = k; S.kiat[k.id] = true; saveSoon(); kiatTenang = 0;
   $("kiatJudul").textContent = Lx(k.judul);
   $("kiatIsi").innerHTML = Lx(k.isi());
   sorotKiat(k.sorot);
@@ -119,13 +119,28 @@ addEventListener("keydown", (e) => {
 }
 
 // ---------- Pemicu ----------
+// Tiga jenis kiat:
+//  - SEGERA (jamu, baca serangan): justru berguna di tengah pertarungan → langsung tampil.
+//  - KONTEKS (teleport, cermin): hanya saat syaratnya masih benar (pemain berdiri di dekatnya).
+//  - lainnya: syarat "dicatat" begitu terpenuhi, lalu kartunya menunggu sampai suasana tenang
+//    (tidak ada musuh yang mengejar di dekat pemain) dan sudah lewat KIAT_SELANG detik sejak
+//    kiat terakhir, supaya pemain baru tidak dihujani kartu beruntun.
+const KIAT_SEGERA = new Set(["jamu", "bacaSerangan"]), KIAT_KONTEKS = new Set(["teleport", "cermin"]);
+const KIAT_SELANG = 25;
+const kiatTercatat = {};
+let kiatTenang = KIAT_SELANG;   // detik sejak kiat terakhir tampil (game berhenti selama kartu terbuka)
+const musuhMengejar = () => monsters.some((m) => !m.dead && !m.d.latihan && (m.aggro || m.state === "windup" || m.state === "chase") && dist(m, P) < 460);
 SAAT_MASUK_AREA.push(() => { kiatJeda = Math.max(kiatJeda, 1.5); });
 UPDATE_TAMBAHAN.push((dt) => {
   if (sorotT > 0) { sorotT -= dt; if (sorotT <= 0) { sorotKiat([]); sorotT = 0; } }
   if (!S || !S.kiat || !P) return;
-  kiatJeda -= dt; if (kiatJeda > 0) return;
   if (mode !== "play" || adegan || (S.panduanKontrol === false && !isTouch) || dekatBos()) return;   // hanya saat bermain biasa (bukan catur, mancing, dll.); kartu kontrol keyboard hanya di komputer
-  for (const k of KIAT) if (!S.kiat[k.id] && k.syarat()) { tampilKiat(k); return; }
+  kiatTenang += dt;
+  for (const k of KIAT) if (!S.kiat[k.id] && !KIAT_SEGERA.has(k.id) && !KIAT_KONTEKS.has(k.id) && !kiatTercatat[k.id] && k.syarat()) kiatTercatat[k.id] = true;
+  kiatJeda -= dt; if (kiatJeda > 0) return;
+  for (const k of KIAT) if (!S.kiat[k.id] && KIAT_SEGERA.has(k.id) && k.syarat()) { tampilKiat(k); return; }
+  if (kiatTenang < KIAT_SELANG || musuhMengejar()) return;
+  for (const k of KIAT) if (!S.kiat[k.id] && (kiatTercatat[k.id] || (KIAT_KONTEKS.has(k.id) && k.syarat()))) { tampilKiat(k); return; }
 });
 
 // progres baru → kiat aktif (simpanan lama tidak punya S.kiat)

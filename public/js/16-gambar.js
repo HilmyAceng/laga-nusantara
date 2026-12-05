@@ -320,8 +320,11 @@ function render(now) {
   cam.x += (tx - cam.x) * 0.12; cam.y += (ty - cam.y) * 0.12;
   if (mode === "select") { cam.x = tx; cam.y = ty; }
   // kalau peta lebih kecil dari layar (misalnya gua), peta ditaruh di tengah
-  const cx = MW * T <= vw ? MW * T / 2 : clamp(cam.x, vw / 2, MW * T - vw / 2);
-  const cy = MH * T <= vh ? MH * T / 2 : clamp(cam.y, vh / 2, MH * T - vh / 2);
+  // kamera boleh melewati tepi peta sedikit (petak di luar peta tergambar sebagai tepi: pohon/dinding),
+  // supaya hero di pojok peta (mis. gerbang ke Hutan) tidak tertutup peta mini, kotak misi, atau tombol sentuh
+  const lebihX = Math.min(110 / scale, vw * 0.18), lebihY = Math.min(80 / scale, vh * 0.2);
+  const cx = MW * T <= vw ? MW * T / 2 : clamp(cam.x, vw / 2 - lebihX, MW * T - vw / 2 + lebihX);
+  const cy = MH * T <= vh ? MH * T / 2 : clamp(cam.y, vh / 2 - lebihY, MH * T - vh / 2 + lebihY);
   kameraTerakhir = { cx, cy, scale };
   let sx = 0, sy = 0;
   if (shake > 0) { sx = rand(-7, 7) * shake; sy = rand(-7, 7) * shake; }
