@@ -1,0 +1,46 @@
+/* Peringkat musiman & Duel Bayangan (js/99zz-peringkat.js) */
+#rankBox .ev-detail { display: grid; gap: 10px; align-content: start; }
+.rk-kepala { display: flex; align-items: center; gap: 14px; }
+.rk-kepala small { display: block; font-size: 0.75rem; color: var(--ink-dim); font-weight: 700; }
+.rk-poin { font-family: var(--font-display); font-size: 2.6rem; font-weight: 700; line-height: 0.85; color: var(--ink); }
+.rk-lencana { display: inline-grid; justify-items: center; gap: 1px; padding: 5px 10px 3px; border-radius: 10px; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; line-height: 1; color: #1b1208; background: var(--rk); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.rk-lencana i { font-style: normal; font-size: 0.6rem; letter-spacing: 1px; opacity: 0.75; }
+.rk-lencana.besar { min-width: 92px; padding: 10px 14px 6px; font-size: 1.7rem; border-radius: 14px; }
+.rk-lencana.besar i { font-size: 0.8rem; }
+.rk-bar { height: 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); border: 1px solid var(--line); overflow: hidden; }
+.rk-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #e5484d, #f4b942); transition: width 0.4s ease; }
+.rk-sub { margin: 0; font-size: 0.78rem; font-weight: 800; color: var(--ink-dim); }
+.rk-info { margin: 0; font-size: 0.8rem; line-height: 1.4; color: var(--ink-dim); }
+#rkCari { justify-self: start; }
+.rk-lawan { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.rk-kartu { display: grid; gap: 4px; justify-items: start; text-align: left; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.05); color: var(--ink); font: inherit; cursor: pointer; }
+.rk-kartu:hover, .rk-kartu:focus-visible { border-color: var(--gold); background: rgba(244, 185, 66, 0.1); }
+.rk-kartu b { font-size: 0.86rem; } .rk-kartu small { font-size: 0.72rem; color: var(--ink-dim); font-weight: 700; }
+.rk-taruhan { font-size: 0.78rem; font-weight: 800; } .rk-taruhan i { font-style: normal; }
+.naik { color: #5ad17a; } .turun { color: #ff8b8e; }
+.rk-kartu .go.kecil { margin-top: 2px; pointer-events: none; }
+.rk-hasil { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 1px solid; }
+.rk-hasil.menang { border-color: rgba(90, 209, 122, 0.6); background: rgba(90, 209, 122, 0.12); }
+.rk-hasil.kalah { border-color: rgba(255, 139, 142, 0.5); background: rgba(229, 72, 77, 0.1); }
+.rk-hasil b { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; line-height: 0.9; }
+.rk-hasil span { font-size: 0.78rem; font-weight: 700; color: var(--ink-dim); }
+.rk-hasil em { font-style: normal; font-weight: 800; color: var(--gold); font-size: 0.85rem; }
+.rk-papan, .rk-riwayat, .rk-hadiah { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.rk-baris { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); font-size: 0.82rem; }
+.rk-baris:nth-child(-n+3) .rk-no { color: #1b1208; background: var(--gold); }
+.rk-baris.saya { background: rgba(244, 185, 66, 0.16); outline: 1px solid var(--gold); }
+.rk-no { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-weight: 800; font-size: 0.75rem; background: rgba(255, 255, 255, 0.1); }
+.rk-nama { min-width: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rk-nama small { margin-left: 6px; color: var(--ink-dim); font-size: 0.7rem; }
+.rk-nilai { font-variant-numeric: tabular-nums; }
+.rk-sela { text-align: center; color: var(--ink-dim); line-height: 0.8; }
+.rk-riwayat li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); font-size: 0.78rem; font-weight: 700; }
+.rk-riwayat li.menang b { color: #5ad17a; } .rk-riwayat li.kalah b { color: #ff8b8e; }
+.rk-hadiah li { display: grid; grid-template-columns: 96px 46px 1fr; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); font-size: 0.76rem; }
+.rk-hadiah li.saya { outline: 1px solid var(--gold); background: rgba(244, 185, 66, 0.12); }
+.rk-hadiah small { color: var(--ink-dim); font-weight: 800; }
+.rk-catatan { font-size: 0.72rem; color: var(--ink-dim); line-height: 1.35; }
+@media (max-height: 480px) {
+  .rk-poin { font-size: 2rem; } .rk-lencana.besar { min-width: 76px; font-size: 1.35rem; padding: 7px 10px 4px; }
+  .rk-hadiah li { grid-template-columns: 84px 40px 1fr; }
+}

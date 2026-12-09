@@ -41,7 +41,7 @@ function mulaiDuelCatur(opsi, selesai) {
     opsi, selesai, pemainMenyerang, tingkat: opsi.tingkat,
     p: buatPetarung("kiri", pB.cls, pB.t, true, true, opsi.tingkat),
     k: buatPetarung("kanan", kB.cls, kB.t, false, false, opsi.tingkat),
-    peluru: [], efek: [], waktu: ARENA.waktu, fase: "intro", faseT: opsi.tutor ? 3.2 : 1.4, hasil: null,
+    peluru: [], efek: [], waktu: opsi.waktu || ARENA.waktu, fase: "intro", faseT: opsi.tutor ? 3.2 : 1.4, hasil: null,
   };
   $("caturBox").hidden = true; $("ctHud").hidden = true; zoomTuju = 1;   // papan di tanah disembunyikan selama duel
   mode = "duel"; showUI(); $("hud").hidden = true;
@@ -194,6 +194,7 @@ function detakDuel(dt) {
 }
 function akhiriDuel() {
   const D = duel; duel = null;
+  if (D.opsi.kembali) return D.opsi.kembali(D.hasil);   // duel di luar catur (mis. Duel Bayangan, 99zz-peringkat.js)
   mode = "catur"; showUI(); $("hud").hidden = true; tampilLayarCatur($("caturBox").dataset.layar || "papan");   // kembali ke papan di tanah
   D.selesai(D.hasil.penyerangMenang);
 }
@@ -237,33 +238,33 @@ function gambarDuel(time) {
   // HUD duel (ukuran layar)
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   const bar = (f, x, kanan) => {
-    const w = Math.min(260, W * 0.34), y = 14, nama = `${namaBidak(f.tp)} · ${f.C.name}`;
+    const w = Math.min(260, W * 0.34), y = 14, nama = D.opsi.nama ? D.opsi.nama(f) : `${namaBidak(f.tp)} · ${f.C.name}`;
     ctx.fillStyle = "rgba(10,6,20,0.75)"; ctx.fillRect(kanan ? x - w : x, y + 18, w, 12);
     ctx.fillStyle = f.pemain ? "#5ad17a" : "#e5484d"; const isi = w * Math.max(0, f.hp / f.maxHp); ctx.fillRect(kanan ? x - isi : x, y + 19, isi, 10);
     ctx.font = "800 13px Nunito, sans-serif"; ctx.textAlign = kanan ? "right" : "left"; ctx.fillStyle = "#f7efe3";
     const warnaPutih = f.pemain === (D.opsi.pemainPutih !== false);   // warna bidak sebenarnya
-    ctx.fillText((warnaPutih ? "⚪ " : "⚫ ") + nama, x, y + 12);
+    ctx.fillText((D.opsi.nama ? "" : warnaPutih ? "⚪ " : "⚫ ") + nama, x, y + 12);
   };
   bar(D.p, 16, false); bar(D.k, W - 16, true);
   ctx.font = "700 30px Teko, sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = D.waktu < 5 ? "#ff8b8e" : "#f4b942";
   ctx.fillText(Math.max(0, Math.ceil(D.waktu)), W / 2, 38);
   ctx.font = "700 12px Nunito, sans-serif"; ctx.fillStyle = "#c9bfd6";
-  ctx.fillText(t(D.pemainMenyerang ? "duel.kamuMenyerang" : "duel.kamuBertahan"), W / 2, 54);
+  ctx.fillText(D.opsi.teksAtas ? D.opsi.teksAtas() : t(D.pemainMenyerang ? "duel.kamuMenyerang" : "duel.kamuBertahan"), W / 2, 54);
   if (!isTouch) ctx.fillText(t("duel.kontrol"), W / 2, H - 14);
   // intro & akhir
   if (D.fase !== "tarung") {
     ctx.fillStyle = "rgba(5,3,12,0.55)"; ctx.fillRect(0, 0, W, H);
     ctx.textAlign = "center"; ctx.font = "700 64px Teko, sans-serif"; ctx.fillStyle = "#f4b942";
     if (D.fase === "intro") {
-      ctx.fillText(D.opsi.takhta ? t("duel.takhta") : "DUEL!", W / 2, H / 2 - 10);
+      ctx.fillText(D.opsi.judulIntro || (D.opsi.takhta ? t("duel.takhta") : "DUEL!"), W / 2, H / 2 - 10);
       ctx.font = "800 16px Nunito, sans-serif"; ctx.fillStyle = "#f7efe3";
-      ctx.fillText(`${namaBidak(D.p.tp)} (${D.p.C.name})  vs  ${namaBidak(D.k.tp)} (${D.k.C.name})`, W / 2, H / 2 + 24);
-      if (D.opsi.tutor) { ctx.font = "700 14px Nunito, sans-serif"; ctx.fillStyle = "#c9bfd6"; ctx.fillText(t(isTouch ? "duel.tutorSentuh" : "duel.tutorKey"), W / 2, H / 2 + 52); ctx.fillText(t("duel.tutorAturan"), W / 2, H / 2 + 72); }
+      ctx.fillText(D.opsi.subIntro ? D.opsi.subIntro() : `${namaBidak(D.p.tp)} (${D.p.C.name})  vs  ${namaBidak(D.k.tp)} (${D.k.C.name})`, W / 2, H / 2 + 24);
+      if (D.opsi.tutor) { ctx.font = "700 14px Nunito, sans-serif"; ctx.fillStyle = "#c9bfd6"; ctx.fillText(t(isTouch ? "duel.tutorSentuh" : "duel.tutorKey"), W / 2, H / 2 + 52); ctx.fillText(D.opsi.teksAturan || t("duel.tutorAturan"), W / 2, H / 2 + 72); }
     } else {
       ctx.fillStyle = D.hasil.pemainMenang ? "#5ad17a" : "#ff8b8e";
       ctx.fillText(t(D.hasil.pemainMenang ? "duel.menang" : "duel.kalah"), W / 2, H / 2);
       ctx.font = "800 15px Nunito, sans-serif"; ctx.fillStyle = "#f7efe3";
-      ctx.fillText(t(D.hasil.penyerangMenang ? "duel.termakan" : "duel.gagalMakan"), W / 2, H / 2 + 30);
+      ctx.fillText(D.opsi.subAkhir ? D.opsi.subAkhir(D.hasil) : t(D.hasil.penyerangMenang ? "duel.termakan" : "duel.gagalMakan"), W / 2, H / 2 + 30);
     }
   }
 }

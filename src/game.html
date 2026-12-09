@@ -144,6 +144,61 @@
     </div>
   </div>
 
+  <!-- LOBI UTAMA: tampil setelah "Ketuk untuk mulai", sebelum pilih hero (js/99zz-lobi.js) -->
+  <div class="lobi" id="lobi" hidden>
+    <div class="lobi-kiri">
+      <p class="eyebrow lobi-eyebrow" data-t="lobi.eyebrow">Petualangan aksi cerita rakyat</p>
+      <h1 class="lobi-judul">Laga <span>Nusantara</span></h1>
+      <p class="lobi-sub" id="lobiSub"></p>
+      <div class="lobi-menu">
+        <button class="go lobi-utama" id="lobiLanjut" type="button"><span id="lobiLanjutTeks">Lanjutkan</span><small id="lobiLanjutKecil"></small></button>
+        <button class="go alt" id="lobiBaru" type="button">Petualangan Baru</button>
+        <button class="go alt" id="lobiRank" type="button" data-t="rank.tombol">🏆 Peringkat</button>
+        <div class="lobi-baris">
+          <button class="go alt kecil" id="lobiKode" type="button" data-t="h.kodeSave">Kode Save</button>
+          <button class="go alt kecil" id="lobiAtur" type="button" data-t="h.pengaturan">Pengaturan</button>
+          <button class="go alt kecil" id="lobiInfo" type="button" data-t="lobi.baru">Yang Baru</button>
+        </div>
+      </div>
+      <!-- konfirmasi petualangan baru saat sudah ada save -->
+      <div class="lobi-kotak" id="lobiYakin" hidden>
+        <b data-t="lobi.yakinJudul">Mulai dari awal?</b>
+        <p id="lobiYakinIsi"></p>
+        <div class="lobi-baris">
+          <button class="go kecil" id="lobiYakinYa" type="button" data-t="lobi.yakinYa">Ya, pilih hero</button>
+          <button class="go alt kecil" id="lobiYakinKode" type="button" data-t="h.kodeSave">Kode Save</button>
+          <button class="go alt kecil" id="lobiYakinBatal" type="button" data-t="lobi.batal">Batal</button>
+        </div>
+      </div>
+      <!-- pengaturan singkat -->
+      <div class="lobi-kotak" id="lobiPengaturan" hidden>
+        <div class="lobi-set"><span data-t="h.bahasa">Bahasa</span>
+          <div class="lobi-pilih">
+            <button class="go alt kecil pick" type="button" data-bahasa="id" lang="id" aria-pressed="false">Indonesia</button>
+            <button class="go alt kecil pick" type="button" data-bahasa="en" lang="en" aria-pressed="false">English</button>
+          </div>
+        </div>
+        <div class="lobi-set"><span data-t="lobi.musik">Musik</span><button class="go alt kecil pick" type="button" id="lobiMusik" aria-pressed="true"></button></div>
+        <div class="lobi-set"><span data-t="lobi.efek">Efek suara</span><button class="go alt kecil pick" type="button" id="lobiEfek" aria-pressed="true"></button></div>
+        <div class="lobi-baris">
+          <button class="go alt kecil" id="lobiMasukan" type="button" data-t="h.masukan">Kirim Masukan</button>
+          <button class="go kecil" id="lobiAturTutup" type="button" data-t="lobi.selesai">Selesai</button>
+        </div>
+      </div>
+    </div>
+    <div class="lobi-kanan">
+      <div class="lobi-panggung">
+        <canvas id="lobiHero"></canvas>
+        <div class="lobi-kartu">
+          <p class="lobi-kartu-atas" id="lobiKartuAtas"></p>
+          <b id="lobiKartuNama"></b>
+          <span id="lobiKartuInfo"></span>
+        </div>
+      </div>
+    </div>
+    <p class="lobi-versi versi-game"></p>
+  </div>
+
   <!-- Cutscene: pita film, teks, judul, layar gelap, tombol Lewati (js/78-sutradara.js) -->
   <div class="adegan" id="adegan" hidden>
     <div class="adegan-gelap" id="adeganGelap"></div>
@@ -860,4 +915,6 @@
 <script src="js/99zz-kisah-lawan.js"></script>
 <script src="js/99zz-teks-tombol.js"></script>
 <script src="js/99zz-awal-main.js"></script>
+<script src="js/99zz-lobi.js"></script>
+<script src="js/99zz-peringkat.js"></script>
 <script src="js/100-main.js"></script>
