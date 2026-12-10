@@ -44,3 +44,5 @@
   .rk-poin { font-size: 2rem; } .rk-lencana.besar { min-width: 76px; font-size: 1.35rem; padding: 7px 10px 4px; }
   .rk-hadiah li { grid-template-columns: 84px 40px 1fr; }
 }
+/* Gelanggang Bayangan (js/99zz-laga-dunia.js): jamu tidak bisa dipakai */
+body.di-gelanggang #sPot, body.di-gelanggang #bPot { display: none !important; }

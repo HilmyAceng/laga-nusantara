@@ -35,7 +35,8 @@
 .ct-info { display: grid; gap: 6px; font-size: 0.8rem; }
 .ct-dimakan { display: flex; flex-wrap: wrap; gap: 1px; min-height: 22px; } .ct-dimakan svg { width: 22px; height: 22px; }
 .ct-log { display: grid; gap: 2px; color: var(--ink-dim); font-size: 0.74rem; }
-#touch.mode-duel #bPot, #touch.mode-duel #bSkill2, #touch.mode-duel #bUlt, #touch.mode-duel #bTalk { display: none !important; }
+#touch.mode-duel #bPot, #touch.mode-duel:not(.kit-lengkap) #bSkill2, #touch.mode-duel:not(.kit-lengkap) #bUlt, #touch.mode-duel #bTalk { display: none !important; }
+#skills.mode-duel #sPot, #skills.mode-duel:not(.kit-lengkap) #sSkill2, #skills.mode-duel:not(.kit-lengkap) #sUlt { display: none !important; }
 #touch.mode-duel #bRoll::before { display: none; }
 .ct-tip { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(90%, 520px); margin: 0; padding: 8px 12px; border-radius: 10px; background: rgba(12, 8, 22, 0.95); border: 1px solid var(--gold); font-size: 0.82rem; font-weight: 700; text-align: center; z-index: 2; }
 .ct-tutor-isi { min-height: 4.5em; font-size: 0.9rem; line-height: 1.45; }

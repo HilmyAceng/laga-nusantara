@@ -3,9 +3,9 @@
 // Dibuka dari lobi (tombol 🏆 Peringkat) atau Menu jeda › Peringkat.
 //
 // MUSIM = satu bulan kalender (mis. "2026-12"). Tiap musim:
-//  - DUEL BAYANGAN: ranked melawan "bayangan" pendekar lain (dikendalikan AI) memakai mesin duel
-//    Catur Laga (99e-catur-duel.js). Semua hero disetarakan (level & jimat tidak dihitung), jadi yang
-//    menentukan adalah keterampilan. Tiga ronde 30 detik, menang 2 ronde = menang laga. Poin pakai
+//  - DUEL BAYANGAN: ranked melawan "bayangan" pendekar lain (dikendalikan AI) di Gelanggang Bayangan,
+//    arena di dunia petualangan (99zz-laga-dunia.js): jurus, rank jurus, slot, & pamungkas pemain sama
+//    persis dengan petualangan; kekuatan lawan menyesuaikan kekuatan hero. Tiga ronde 30 detik, menang 2 ronde = menang laga. Poin pakai
 //    sistem Elo (mulai 1000). Tingkat: Perunggu < 1100 ≤ Perak < 1300 ≤ Emas < 1500 ≤ Mustika < 1700 ≤ Legenda.
 //    Lawan makin tinggi poinnya → AI makin cepat bereaksi, sering menghindar, dan pukulannya makin sakit.
 //  - PAPAN BERTAHAN: gelombang terbanyak di Mode Bertahan (99v) musim ini.
@@ -165,40 +165,17 @@ const deltaKalah = (rp, rl) => -Math.max(5, Math.round(RANK.k * peluangMenang(rp
 const gelapkan = (hex, k = 0.45) => { const n = parseInt(hex.slice(1), 16), c = (s) => Math.round(((n >> s) & 255) * (1 - k) + 0x2b * k); return `rgb(${c(16)},${c(8)},${c(0)})`; };
 const rupaBayangan = (cls) => { const C = CLASSES[cls]; return { color: gelapkan(C.color), accent: "#b48cff", weapon: C.weapon }; };
 
-let laga = null;   // { lawan, ronde, sp, sl, asal }
+let laga = null;   // laga yang sedang berjalan: lihat 99zz-laga-dunia.js (arena di dunia petualangan)
 function mulaiLaga(lawan) {
   if (!S) return;
+  if (laga) { toast(Lx(["Laga masih berjalan.", "A match is already running."]), false); return; }
   if (typeof bt !== "undefined" && bt || typeof bosHidup === "function" && P && bosHidup()) { toast(Lx(["Selesaikan pertarunganmu dulu.", "Finish your current fight first."]), false); return; }
-  laga = { lawan, ronde: 0, sp: 0, sl: 0, asal: mode === "peringkat" ? "play" : mode };
   tutupPeringkat(true);
-  rondeBerikut();
+  mulaiLagaDunia(lawan);   // 99zz-laga-dunia.js
 }
-function rondeBerikut() {
-  const L = laga; L.ronde++;
-  AI_DUEL.rank = aiDariRating(L.lawan.nilai);
-  const namaSaya = `${Lx(["Kamu", "You"])} · ${CLASSES[S.cls].name}`, namaLawan = `👤 ${namaRival(L.lawan)} · ${CLASSES[L.lawan.cls].name}`;
-  mulaiDuelCatur({
-    penyerang: { cls: S.cls, t: "r", putih: true }, bertahan: { cls: L.lawan.cls, t: "r", putih: false }, tingkat: "rank", waktu: RANK.waktuRonde,
-    tutor: L.ronde === 1 && !(dataRank().main), ranked: true,
-    teksAturan: Lx([`${RANK.waktuRonde} detik per ronde · menang 2 ronde · waktu habis = persen nyawa terbanyak menang`, `${RANK.waktuRonde} seconds per round · win 2 rounds · time up = most health % wins`]),
-    nama: (f) => (f.pemain ? namaSaya : namaLawan),
-    teksAtas: () => Lx([`Ronde ${L.ronde} · ${L.sp} – ${L.sl}`, `Round ${L.ronde} · ${L.sp} – ${L.sl}`]),
-    judulIntro: Lx([`RONDE ${L.ronde}`, `ROUND ${L.ronde}`]),
-    subIntro: () => `${namaSaya}  vs  ${namaLawan} (${L.lawan.nilai})`,
-    subAkhir: (h) => Lx([`Skor ${L.sp + (h.pemainMenang ? 1 : 0)} – ${L.sl + (h.pemainMenang ? 0 : 1)}`, `Score ${L.sp + (h.pemainMenang ? 1 : 0)} – ${L.sl + (h.pemainMenang ? 0 : 1)}`]),
-    kembali: (h) => selesaiRonde(h.pemainMenang),
-  }, () => {});
-  duel.p.look = typeof lookPemain === "function" ? lookPemain() : duel.p.look;
-  duel.k.look = rupaBayangan(L.lawan.cls);
-}
-function selesaiRonde(menang) {
-  const L = laga; menang ? L.sp++ : L.sl++;
-  const perlu = Math.ceil(RANK.ronde / 2);
-  if (L.sp < perlu && L.sl < perlu) return rondeBerikut();
-  akhiriLaga(L.sp > L.sl);
-}
-function akhiriLaga(menang) {
-  const L = laga, R = dataRank(); laga = null;
+// catat hasil laga: poin, riwayat, koin (tanpa pindah tempat)
+function catatHasilLaga(L, menang) {
+  const R = dataRank();
   const sebelum = R.rating, tkLama = tingkatDari(sebelum);
   const delta = menang ? deltaMenang(sebelum, L.lawan.nilai) : deltaKalah(sebelum, L.lawan.nilai);
   R.rating = Math.max(0, sebelum + delta); R.main++;
@@ -209,14 +186,18 @@ function akhiriLaga(menang) {
   SUMBER_PERINGKAT.kirimHasil({ musim: R.musim, lawan: L.lawan.id, menang, skor: [L.sp, L.sl] });
   const tkBaru = tingkatDari(R.rating);
   hasilTerakhir = { menang, delta, skor: `${L.sp}–${L.sl}`, nama: namaRival(L.lawan), naik: tkBaru.min > tkLama.min ? tkBaru : null, turun: tkBaru.min < tkLama.min ? tkBaru : null };
-  // kembali ke tempat asal (lobi atau petualangan), lalu buka lagi papan peringkat dengan hasilnya
-  mode = L.asal === "play" ? "play" : "select"; showUI();
-  if (P && mode === "play") refreshHud(true);
-  if (menang) victory();
   simpanRank();
+}
+// laga selesai: catat, lalu kembali (ke lobi bila dimulai dari lobi, ke petualangan bila dari Menu jeda) & buka lagi papan peringkat
+function akhiriLaga(menang) {
+  const L = laga; laga = null;
+  catatHasilLaga(L, menang);
+  if (menang) victory();
   tabRank = "duel"; calonLawan = null;
-  bukaPeringkat();
-  if (hasilTerakhir.naik) setTimeout(() => toast(Lx([`🏆 Naik ke ${Lx(hasilTerakhir.naik.nama)}!`, `🏆 Promoted to ${Lx(hasilTerakhir.naik.nama)}!`]), true), 300);
+  kembaliDariLaga(L, () => {   // 99zz-laga-dunia.js
+    bukaPeringkat();
+    if (hasilTerakhir && hasilTerakhir.naik) setTimeout(() => toast(Lx([`🏆 Naik ke ${Lx(hasilTerakhir.naik.nama)}!`, `🏆 Promoted to ${Lx(hasilTerakhir.naik.nama)}!`]), true), 300);
+  });
 }
 
 // ---------- Popup ----------
@@ -275,7 +256,7 @@ function isiPeringkat() {
       <div class="rk-kepala">${lencanaTingkat(tk, true)}<div><b class="rk-poin">${R.rating}</b><small>${Lx(["poin", "points"])} · ${Lx(["puncak", "peak"])} ${R.puncak}</small></div></div>
       <div class="rk-bar"><i style="width:${persen}%"></i></div>
       <p class="rk-sub">${nx ? Lx([`${nx.min - R.rating} poin lagi ke ${Lx(nx.nama)}`, `${nx.min - R.rating} points to ${Lx(nx.nama)}`]) : Lx(["Tingkat tertinggi!", "Top tier!"])} · ${R.main} ${Lx(["laga", R.main === 1 ? "match" : "matches"])} · ${R.menang} ${Lx(["menang", R.menang === 1 ? "win" : "wins"])}${R.beruntun > 1 ? ` · 🔥 ${R.beruntun}` : ""}</p>
-      <p class="rk-info">${Lx(["Duel 1 lawan 1 melawan bayangan pendekar lain. Semua hero disetarakan, jadi yang menentukan adalah keterampilanmu. Menang 2 dari 3 ronde (30 detik); waktu habis = nyawa (persen) terbanyak menang.", "1-on-1 duels against other warriors' shadows. All heroes are equalized, so your skill decides. Win 2 of 3 rounds (30 seconds); when time runs out, the higher health percentage wins."])}</p>
+      <p class="rk-info">${Lx(["Duel 1 lawan 1 melawan bayangan pendekar lain di Gelanggang Bayangan. Kamu memakai jurus, slot, dan pamungkas yang kamu pasang di petualangan; kekuatan lawan menyesuaikan kekuatan heromu. Jamu & tas tidak bisa dipakai. Menang 2 dari 3 ronde (30 detik); waktu habis = nyawa (persen) terbanyak menang.", "1-on-1 duels against other warriors' shadows in the Shadow Arena. You use the skills, slots, and ultimate you equipped in your adventure; your opponent's strength scales to your hero. Jamu & bag are disabled. Win 2 of 3 rounds (30 seconds); when time runs out, the higher health percentage wins."])}</p>
       ${lawan}${riwayat}`;
   } else if (tabRank === "bertahan" || tabRank === "kilat") {
     const nilai = tabRank === "bertahan" ? R.bertahan : poinKilat(R), p = daftarPapan(tabRank, nilai);
@@ -303,7 +284,7 @@ popRank.el.addEventListener("click", (e) => {
 // Duel Bayangan memakai lagu bos
 {
   const pilihAsli = pickMusic;
-  pickMusic = function () { const id = pilihAsli(); return id && !jingle && mode === "duel" && duel && duel.opsi.ranked ? "bos" : id; };
+  pickMusic = function () { const id = pilihAsli(); return id && !jingle && laga && areaId === "gelanggang" ? "bos" : id; };
 }
 
 // ---------- Tombol: Menu jeda ----------
@@ -322,6 +303,6 @@ terapkanHTML();
 {
   const r = CATATAN_RILIS.find((c) => c.versi === "0.10.2-beta");
   if (r) r.baru.push(
-    ["Peringkat musiman (🏆 di lobi & Menu jeda): Duel Bayangan ranked (tiga ronde, poin Elo, tingkat Perunggu sampai Legenda), Papan Bertahan, dan Papan Kilat Bos. Hadiah dikirim tiap akhir musim. Sementara lawannya pendekar bayangan (AI); mode online menyusul.", "Seasonal Leaderboard (🏆 in the lobby & pause menu): ranked Shadow Duel (best of three, Elo points, Bronze to Legend tiers), a Survival board, and a Boss Blitz board. Rewards arrive every season end. Opponents are AI shadow warriors for now; online mode comes later."],
+    ["Peringkat musiman (🏆 di lobi & Menu jeda): Duel Bayangan ranked (tiga ronde, poin Elo, tingkat Perunggu sampai Legenda; di arena dunia petualangan dengan jurus, slot, dan pamungkas milikmu sendiri), Papan Bertahan, dan Papan Kilat Bos. Hadiah dikirim tiap akhir musim. Sementara lawannya pendekar bayangan (AI); mode online menyusul.", "Seasonal Leaderboard (🏆 in the lobby & pause menu): ranked Shadow Duel (best of three, Elo points, Bronze to Legend tiers; in an adventure-world arena with your own equipped skills, slots, and ultimate), a Survival board, and a Boss Blitz board. Rewards arrive every season end. Opponents are AI shadow warriors for now; online mode comes later."],
   );
 }
